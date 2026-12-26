@@ -1,0 +1,38 @@
+{
+  "_comment": "Canonical Market Intelligence driver vocabulary, shared by the dashboard and Hermes. registry: the dashboard's driver ids (drivers.slug), seeded once with these names; renaming a driver in the dashboard keeps its slug. hermes: every driver id Hermes's market_intel_config.json may emit, and the registry drivers it links to (an empty list means known but linked only through keyword rules or the review queue). Hermes ids that are not listed here are reported by `python -m market_intelligence.hermes --check-config`.",
+  "version": 1,
+  "registry": [
+    {"slug": "us_iran_ceasefire", "name": "US–Iran ceasefire", "category": "geopolitical", "direction": "bearish"},
+    {"slug": "us_iran_peace_agreement", "name": "US–Iran peace agreement", "category": "geopolitical", "direction": "bearish"},
+    {"slug": "us_iran_regime_change", "name": "US–Iran regime-change policy", "category": "geopolitical", "direction": "uncertain"},
+    {"slug": "us_iran_military_escalation", "name": "US–Iran military escalation", "category": "geopolitical", "direction": "bullish"},
+    {"slug": "hormuz_normalization", "name": "Hormuz normalization", "category": "geopolitical", "direction": "bearish"},
+    {"slug": "tanker_attacks", "name": "Tanker attacks", "category": "geopolitical", "direction": "bullish"},
+    {"slug": "oil_infrastructure_damage", "name": "Oil infrastructure damage", "category": "geopolitical", "direction": "bullish"},
+    {"slug": "iran_exports_blockade", "name": "Iranian exports/blockade", "category": "geopolitical", "direction": "mixed"},
+    {"slug": "global_supply_glut", "name": "Global supply glut", "category": "supply", "direction": "bearish"},
+    {"slug": "opec_plus_supply", "name": "OPEC+ supply", "category": "supply", "direction": "uncertain"},
+    {"slug": "us_production", "name": "US production", "category": "supply", "direction": "bearish"},
+    {"slug": "spr_depletion", "name": "SPR depletion", "category": "supply", "direction": "bullish"},
+    {"slug": "chinese_demand", "name": "Chinese demand", "category": "demand", "direction": "uncertain"},
+    {"slug": "commercial_inventories", "name": "Commercial inventories", "category": "supply", "direction": "bearish"}
+  ],
+  "hermes": {
+    "opec_production_policy": ["opec_plus_supply"],
+    "opec_compliance": ["opec_plus_supply"],
+    "us_crude_production": ["us_production"],
+    "us_inventories": ["commercial_inventories"],
+    "iran_sanctions": ["iran_exports_blockade"],
+    "macro_demand_china": ["chinese_demand"],
+    "strategic_reserves": ["spr_depletion"],
+    "geopolitical_supply_risk": [],
+    "russia_ukraine_conflict": [],
+    "transit_strait_risk": ["tanker_attacks", "hormuz_normalization"],
+    "refinery_operations": [],
+    "tanker_shipping": [],
+    "macro_demand_global": [],
+    "weather_seasonal_demand": [],
+    "venezuela_libya_production": [],
+    "india_buying_patterns": []
+  }
+}

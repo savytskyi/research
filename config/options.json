@@ -1,0 +1,217 @@
+{
+  "ibkr": {
+    "host": "127.0.0.1",
+    "port": 7496,
+    "client_id": 61,
+    "readonly": true,
+    "connect_timeout_seconds": 10,
+    "connect_attempts": 3,
+    "require_live_account": true,
+    "market_data_type": 1,
+    "request_timeout_seconds": 45,
+    "request_attempts": 3,
+    "paper_ports": [
+      7497,
+      4002
+    ]
+  },
+  "collection": {
+    "max_market_data_lines": 100,
+    "reserved_lines": 10,
+    "batch_size": 80,
+    "batch_min_wait_seconds": 3,
+    "batch_quiet_seconds": 2,
+    "batch_timeout_seconds": 15,
+    "retry_failed_passes": 1,
+    "retry_timeout_seconds": 20,
+    "retry_quiet_seconds": 5,
+    "retry_missing_quotes_pct": 0.1,
+    "stall_reconnects": 2,
+    "option_generic_ticks": "100,101,104,106,221",
+    "future_generic_ticks": "221,588",
+    "stale_run_hours": 1,
+    "raw_storage": "residual",
+    "validation": {
+      "min_data_share": 0.5,
+      "near_money_pct": 0.05,
+      "min_near_money_quote_share": 0.8
+    }
+  },
+  "pipeline": {
+    "timezone": "America/New_York",
+    "weekdays": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "windows": [
+      {
+        "name": "morning",
+        "start": "09:45",
+        "end": "11:15"
+      },
+      {
+        "name": "post_settlement",
+        "start": "13:30",
+        "end": "14:10"
+      }
+    ],
+    "cadence": {
+      "enabled": true,
+      "interval_hours": 3,
+      "session_start": "08:00",
+      "session_end": "13:30",
+      "latest_start": "14:10",
+      "window_minutes": 45,
+      "since": "2026-11-11",
+      "note": "since = first exchange date collected on this cadence (set it to the deploy date): the heatmap marks missed slots only from then. Replaces windows while enabled: snapshot slots at session_start, session_end and evenly between, about every interval_hours (2, 3, 4 or 6), America/New_York, no slot on CME holidays. 3 h -> 08:00, 10:45, 13:30 ET. latest_start caps the exchange slot. The host-local IBKR window additionally reserves 25 minutes for a CL collection. See OPTIONS_GAMMA_HEATMAP.md"
+    },
+    "collect_retries": 2,
+    "retry_wait_seconds": 60
+  },
+  "underlyings": {
+    "CL": {
+      "months": 6,
+      "option_trading_classes": null,
+      "max_expiries_per_future": null,
+      "max_days_to_expiry": null,
+      "strike_range_pct": null,
+      "volatility": {
+        "strike_range_pct": 0.5
+      }
+    },
+    "MCL": {
+      "months": 6,
+      "option_trading_classes": null,
+      "max_expiries_per_future": null,
+      "max_days_to_expiry": null,
+      "strike_range_pct": null
+    },
+    "NG": {"months": 3, "monthly_only": true, "short_dated": true, "exercise_styles": {"LNE": "European"}, "max_expiries_per_future": 2, "max_days_to_expiry": 120, "strike_range_pct": 0.18, "max_strikes_per_expiry": 15, "snapshot_windows": [{"name": "midday", "start": "11:30", "end": "12:45"}]},
+    "HG": {"months": 3, "monthly_only": true, "short_dated": true, "max_expiries_per_future": 2, "max_days_to_expiry": 120, "strike_range_pct": 0.18, "max_strikes_per_expiry": 15, "snapshot_windows": [{"name": "midday", "start": "11:30", "end": "12:45"}]},
+    "GC": {"months": 3, "monthly_only": true, "short_dated": true, "max_expiries_per_future": 2, "max_days_to_expiry": 120, "strike_range_pct": 0.18, "max_strikes_per_expiry": 15, "snapshot_windows": [{"name": "midday", "start": "11:30", "end": "12:45"}]},
+    "SI": {"months": 3, "monthly_only": true, "short_dated": true, "max_expiries_per_future": 2, "max_days_to_expiry": 120, "strike_range_pct": 0.18, "max_strikes_per_expiry": 15, "snapshot_windows": [{"name": "midday", "start": "11:30", "end": "12:45"}]},
+    "ZC": {"months": 3, "monthly_only": true, "short_dated": true, "max_expiries_per_future": 2, "max_days_to_expiry": 120, "strike_range_pct": 0.18, "max_strikes_per_expiry": 15, "snapshot_windows": [{"name": "midday", "start": "11:30", "end": "12:45"}]},
+    "ZW": {"months": 3, "monthly_only": true, "short_dated": true, "max_expiries_per_future": 2, "max_days_to_expiry": 120, "strike_range_pct": 0.18, "max_strikes_per_expiry": 15, "snapshot_windows": [{"name": "midday", "start": "11:30", "end": "12:45"}]},
+    "ZS": {"months": 3, "monthly_only": true, "short_dated": true, "max_expiries_per_future": 2, "max_days_to_expiry": 120, "strike_range_pct": 0.18, "max_strikes_per_expiry": 15, "snapshot_windows": [{"name": "midday", "start": "11:30", "end": "12:45"}]},
+    "ES": {"months": 1, "monthly_only": true, "short_dated": true, "max_days_to_expiry": 0, "strike_range_pct": 0.03, "max_strikes_per_expiry": 41, "snapshot_windows": [{"name": "morning", "start": "08:00", "end": "08:45"}, {"name": "intraday_1045", "start": "10:45", "end": "11:30"}, {"name": "post_settlement", "start": "13:30", "end": "14:10"}]}
+  },
+  "volatility": {
+    "contracts": 6,
+    "spare_futures": 1,
+    "discounting": "premium_paid_upfront",
+    "min_time_to_expiry_hours": 1,
+    "stale_run_minutes": 10,
+    "rates": {
+      "providers": [
+        {
+          "type": "publisher_csv",
+          "dataset": "treasury_bill_3m_daily",
+          "column": "DTB3",
+          "basis": "bank_discount",
+          "maturity_days": 91,
+          "max_age_days": 10
+        },
+        {
+          "type": "fixed",
+          "rate": 0.04,
+          "source": "configured_fallback"
+        }
+      ]
+    },
+    "quotes": {
+      "require_positive_bid": true,
+      "max_quote_age_seconds": 600,
+      "max_relative_spread": 1.5,
+      "accepted_market_data_types": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "strip": {
+      "consecutive_missing_stop": 2,
+      "min_strikes_per_side": 2,
+      "min_total_strikes": 6,
+      "monotonic_wings": true
+    },
+    "quality": {
+      "min_dte_days": 2,
+      "max_stale_share": 0.2,
+      "max_underlying_move_pct": 1.0
+    },
+    "diagnostics": {
+      "store_strip": true,
+      "store_chain": true
+    },
+    "publish": {
+      "history_days": 365,
+      "intraday_days": 3
+    },
+    "metrics": {
+      "rv_windows": [5, 10, 20, 60],
+      "reference_rv": 20,
+      "focus_min_dte_days": 7,
+      "constant_maturity_days": 30,
+      "constant_maturity_min_dte_days": 7,
+      "constant_maturity_max_flat_days": 10,
+      "rank_windows": [
+        {"id": "1y", "label": "1 year", "days": 365, "min_observations": 200},
+        {"id": "all", "label": "All history", "days": null, "min_observations": 60}
+      ],
+      "vol_of_vol_window": 20,
+      "settlement_product": "CL",
+      "skew": {"target_delta": 0.25, "max_delta_gap": 0.2},
+      "ovx": {"dataset": "ovx_daily", "column": "OVXCLS"}
+    },
+    "settlement_backfill": {
+      "enabled": true,
+      "product": "CL",
+      "contracts": 7,
+      "lookback_sessions": 61,
+      "duration": "1 Y",
+      "bases": [
+        {"what_to_show": "TRADES", "use_rth": false},
+        {"what_to_show": "TRADES", "use_rth": true}
+      ],
+      "min_overlap": 5,
+      "min_interval_hours": 12,
+      "client_id": 65
+    }
+  },
+  "catalog": {
+    "client_id": 66,
+    "max_age_days": 7
+  },
+  "analytics": {
+    "volume_lookback": 20,
+    "volume_time_tolerance_minutes": 60,
+    "session_close": "17:00",
+    "volume_min_periods": 5,
+    "min_baseline_volume": 1.0,
+    "smile_atm_band": 0.01,
+    "gex_move": 0.01,
+    "term_atm_window": 0.1
+  },
+  "portfolio": {
+    "products": [
+      "CL",
+      "MCL"
+    ],
+    "client_id": 62,
+    "connect_attempts": 1,
+    "request_attempts": 1,
+    "connect_timeout_seconds": 8,
+    "request_timeout_seconds": 15,
+    "generic_ticks": "",
+    "wait": {
+      "min_wait_seconds": 2,
+      "quiet_seconds": 1.5,
+      "timeout_seconds": 10
+    },
+    "live_max_age_minutes": 30
+  }
+}

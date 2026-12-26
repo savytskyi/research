@@ -1,0 +1,60 @@
+{
+  "portfolio": {
+    "default_source": "latest",
+    "stale_after_sessions": 1,
+    "live_max_age_minutes": 30
+  },
+  "pricing": {
+    "model": "black76",
+    "min_vol": 0.03,
+    "max_vol": 5.0,
+    "delta_bump": 0.05
+  },
+  "scenarios": {
+    "price": [-10, -5, 5, 10],
+    "vol": [-10, -5, 5, 10],
+    "days": [1, 7],
+    "combined": [
+      {"id": "upside_shock", "label": "Upside supply shock", "price": 10, "vol": 10, "days": 1,
+       "narrative": "CL +$10 with implied volatility +10 points over one day: a disruption-style move where calls and volatility reprice together."},
+      {"id": "demand_shock", "label": "Demand / risk-off shock", "price": -10, "vol": 12, "days": 1,
+       "narrative": "CL -$10 with implied volatility +12 points over one day: a sell-off where put skew and volatility expand."},
+      {"id": "grind_higher", "label": "Grind higher, vol compresses", "price": 5, "vol": -5, "days": 7,
+       "narrative": "CL +$5 over a week while implied volatility falls 5 points."},
+      {"id": "grind_lower", "label": "Grind lower, vol steady", "price": -5, "vol": 0, "days": 7,
+       "narrative": "CL -$5 over a week with unchanged implied volatility."},
+      {"id": "quiet_week", "label": "Quiet week", "price": 0, "vol": -3, "days": 7,
+       "narrative": "Unchanged price, implied volatility -3 points, one week of decay."}
+    ],
+    "ladder": {"min": -15, "max": 15, "step": 1, "days": [0, 7]},
+    "matrix": {"price": [-10, -5, -2.5, 0, 2.5, 5, 10], "vol": [-10, -5, 0, 5, 10], "days": 0},
+    "custom_limits": {"price": 200, "vol": 40, "days": 120}
+  },
+  "positioning": {
+    "dataset": "data/clean/cftc/cl_nymex.csv",
+    "windows_years": [1, 3, 5],
+    "crowded_high": 85,
+    "crowded_low": 15,
+    "leaning_high": 70,
+    "leaning_low": 30,
+    "history_years": 3,
+    "divergence_weeks": 4,
+    "correlation_weeks": 52,
+    "max_price_lag_days": 3,
+    "min_history": 52
+  },
+  "volatility": {
+    "artifact": "data/derived/options/volatility_cl.json",
+    "spot_csv": "data/clean/eia/pricing_wti_spot.csv",
+    "stale_after_sessions": 1,
+    "rv_windows": [20, 60],
+    "gamma": true
+  },
+  "intelligence": {
+    "near_money_sigma": 1.0,
+    "expiry_days": 7,
+    "pin_band_pct": 3.0,
+    "catalyst_days": 14,
+    "convexity_gap_share": 0.15
+  }
+}

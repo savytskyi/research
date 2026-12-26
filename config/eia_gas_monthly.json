@@ -1,0 +1,191 @@
+{
+  "gas_dry_production": {
+    "description": "Dry production",
+    "route": "natural-gas/prod/sum",
+    "series_id": "N9070US2",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "production",
+    "catalog_scope": "dry"
+  },
+  "gas_total_consumption": {
+    "description": "Total consumption",
+    "route": "natural-gas/cons/sum",
+    "series_id": "N9140US2",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "consumption",
+    "catalog_scope": "total"
+  },
+  "gas_power_consumption": {
+    "description": "Electric power",
+    "route": "natural-gas/cons/sum",
+    "series_id": "N3045US2",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "consumption",
+    "catalog_scope": "power"
+  },
+  "gas_residential_consumption": {
+    "description": "Residential",
+    "route": "natural-gas/cons/sum",
+    "series_id": "N3010US2",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "consumption",
+    "catalog_scope": "residential"
+  },
+  "gas_commercial_consumption": {
+    "description": "Commercial",
+    "route": "natural-gas/cons/sum",
+    "series_id": "N3020US2",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "consumption",
+    "catalog_scope": "commercial"
+  },
+  "gas_industrial_consumption": {
+    "description": "Industrial",
+    "route": "natural-gas/cons/sum",
+    "series_id": "N3035US2",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "consumption",
+    "catalog_scope": "industrial"
+  },
+  "gas_lng_exports": {
+    "description": "LNG exports",
+    "route": "natural-gas/move/expc",
+    "series_id": "N9133US2",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng"
+  },
+  "gas_pipeline_imports": {
+    "description": "Pipeline imports",
+    "route": "natural-gas/move/impc",
+    "series_id": "N9102US2",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "imports",
+    "catalog_scope": "pipeline"
+  },
+  "gas_pipeline_exports": {
+    "description": "Pipeline exports",
+    "route": "natural-gas/move/expc",
+    "series_id": "N9132US2",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "pipeline"
+  },
+  "gas_lng_yspl": {
+    "description": "Sabine Pass",
+    "group": "terminal",
+    "route": "natural-gas/move/poe2",
+    "series_id": "NGM_EPG0_ENG_YSPL-Z00_MMCF",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng_terminal"
+  },
+  "gas_lng_ycrp": {
+    "description": "Corpus Christi",
+    "group": "terminal",
+    "route": "natural-gas/move/poe2",
+    "series_id": "NGM_EPG0_ENG_YCRP-Z00_MMCF",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng_terminal"
+  },
+  "gas_lng_yfpt": {
+    "description": "Freeport",
+    "group": "terminal",
+    "route": "natural-gas/move/poe2",
+    "series_id": "NGM_EPG0_ENG_YFPT-Z00_MMCF",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng_terminal"
+  },
+  "gas_lng_ycam": {
+    "description": "Cameron",
+    "group": "terminal",
+    "route": "natural-gas/move/poe2",
+    "series_id": "NGM_EPG0_ENG_YCAM-Z00_MMCF",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng_terminal"
+  },
+  "gas_lng_ycpt": {
+    "description": "Cove Point",
+    "group": "terminal",
+    "route": "natural-gas/move/poe2",
+    "series_id": "NGM_EPG0_ENG_YCPT-Z00_MMCF",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng_terminal"
+  },
+  "gas_lng_yelba": {
+    "description": "Elba Island",
+    "group": "terminal",
+    "route": "natural-gas/move/poe2",
+    "series_id": "NGM_EPG0_ENG_YELBA-Z00_MMCF",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng_terminal"
+  },
+  "gas_lng_yccpl": {
+    "description": "Calcasieu Pass",
+    "group": "terminal",
+    "route": "natural-gas/move/poe2",
+    "series_id": "NGM_EPG0_ENG_YCCPL-Z00_MMCF",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng_terminal"
+  },
+  "gas_lng_yplaq": {
+    "description": "Plaquemines",
+    "group": "terminal",
+    "route": "natural-gas/move/poe2",
+    "series_id": "NGM_EPG0_ENG_YPLAQ-Z00_MMCF",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng_terminal"
+  },
+  "gas_lng_ygpt": {
+    "description": "Golden Pass",
+    "group": "terminal",
+    "route": "natural-gas/move/poe2",
+    "series_id": "NGM_EPG0_ENG_YGPT-Z00_MMCF",
+    "frequency": "monthly",
+    "expected_unit": "MMCF",
+    "revision_days": 800,
+    "catalog_metric": "exports",
+    "catalog_scope": "lng_terminal"
+  }
+}

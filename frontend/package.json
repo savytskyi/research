@@ -1,0 +1,56 @@
+{
+  "name": "savytskyi-research",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/savytskyi/research.git",
+    "directory": "frontend"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && npm run build:server",
+    "build:server": "vite build --ssr server/production.ts --outDir dist-server --emptyOutDir",
+    "build:demo": "tsc -b && vite build --mode demo",
+    "serve:demo": "node --experimental-strip-types server/demo.ts",
+    "serve": "node dist-server/production.js",
+    "typecheck": "tsc -b --pretty false",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --import ./tests/setup.ts --test --test-timeout=900000 --test-concurrency=4 tests/*.test.ts",
+    "test:file": "node --experimental-strip-types --import ./tests/setup.ts --test --test-timeout=900000",
+    "test:fast": "node --experimental-strip-types --import ./tests/setup.ts --test --test-timeout=900000 --test-concurrency=4 --test-skip-pattern='end to end' tests/*.test.ts",
+    "lint": "eslint src server shared tests scripts vite.config.ts",
+    "test:browser": "node --import ./tests/setup.ts --test tests/browser/*.test.mjs",
+    "test:mobile": "node --import ./tests/setup.ts --test tests/browser/mobile-layout.test.mjs"
+  },
+  "dependencies": {
+    "@savytskyi/charts": "0.2.0",
+    "date-fns": "^4.1.0",
+    "papaparse": "^5.7.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.18.7",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.3.0",
+    "@types/papaparse": "^5.3.16",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.12.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "playwright": "^1.66.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.71.0",
+    "vite": "^7.3.8"
+  }
+}

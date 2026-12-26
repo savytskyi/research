@@ -1,0 +1,2761 @@
+{
+  "accenture_ir": {
+    "name": "Accenture Investor Relations",
+    "datasets": [
+      "Quarterly release evidence"
+    ],
+    "integration": "Equity earnings evidence or configuration; issuer-owned material",
+    "credentials": [],
+    "hosts": [
+      "newsroom.accenture.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://newsroom.accenture.com/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "aisstream": {
+    "credential_health_rows": [
+      "AISStream"
+    ],
+    "name": "AISStream",
+    "default_enabled": false,
+    "datasets": [
+      "Live Yanbu AIS and derived tanker activity"
+    ],
+    "integration": "Separate rights-gated persistent stream",
+    "credentials": [
+      "AISSTREAM_API_KEY"
+    ],
+    "hosts": [
+      "aisstream.io"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://aisstream.io/",
+    "status": "optional",
+    "terms": "https://aisstream.io/",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Reviewed 2026-12-24. The service issues no new API keys and announces that AIS data stops on 31 December 2026. Its documentation does not grant rights to archive positions, replay tracks or use them commercially."
+  },
+  "publisher_vintages": {
+    "name": "Macro publisher vintages",
+    "datasets": [
+      "Original publisher editions",
+      "Philadelphia Fed real-time research snapshots"
+    ],
+    "integration": "Publisher archives, first-party statistical releases and named research workbooks",
+    "credentials": [],
+    "hosts": [],
+    "classification": "UNKNOWN",
+    "official": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists",
+    "status": "workflow",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "independent"}
+  },
+  "api_weekly": {
+    "name": "American Petroleum Institute",
+    "datasets": [
+      "Weekly U.S. petroleum stocks and reported changes"
+    ],
+    "integration": "Manual entry and optional licensed/news evidence",
+    "credentials": [],
+    "hosts": [
+      "api.org"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.api.org/products-and-services/statistics",
+    "status": "manual",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "WSB is a subscription product via LSEG or ICE. Check subscriber rights for private entry, history and calculations. Independently licensed news and manual observations require their own provenance.",
+    "terms": "https://www.api.org/energy-insights/statistics/wsb"
+  },
+  "apple_ir": {
+    "name": "Apple Investor Relations",
+    "datasets": [
+      "Quarterly releases and earnings calendar"
+    ],
+    "integration": "Equity earnings evidence or configuration; issuer-owned material",
+    "credentials": [],
+    "hosts": [
+      "apple.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://investor.apple.com/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "australia_energy": {
+    "name": "Australia DCCEEW",
+    "datasets": [
+      "Petroleum production and stocks",
+      "reported IEA cover"
+    ],
+    "integration": "Scheduled XLSX",
+    "credentials": [],
+    "hosts": [
+      "energy.gov.au"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.energy.gov.au/copyright",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.energy.gov.au/copyright",
+    "license_note": "Credit source, link license and indicate changes. Commonwealth workbook. Check edition exceptions and third-party contributions."
+  },
+  "abs": {
+    "name": "Australian Bureau of Statistics",
+    "datasets": [
+      "Labour, CPI and GDP release calendars"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "abs.gov.au"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+    "license_note": "Credit source, link license and indicate changes. ABS calendar. Exclude marked content and third-party rights."
+  },
+  "baker_hughes": {
+    "name": "Baker Hughes",
+    "datasets": [
+      "North America and international rig counts"
+    ],
+    "integration": "Manual North America workbook upload",
+    "credentials": [],
+    "hosts": [
+      "bakerhughes.com"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://rigcount.bakerhughes.com/",
+    "status": "manual",
+    "terms": "https://rigcount.bakerhughes.com/rig-count-faqs",
+    "license_note": "Public Rig Count site FAQ allows use including downloads with Baker Hughes and site credit subject to site terms. Databricks material has a separate restrictive notice. Confirm bulk template and research product scope.",
+    "rights": {"automation": "N/A", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "bis": {
+    "name": "Bank for International Settlements",
+    "datasets": [
+      "Policy rates, credit, liquidity and banking series"
+    ],
+    "integration": "Scheduled SDMX",
+    "credentials": [],
+    "hosts": [
+      "bis.org"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.bis.org/terms_conditions.htm",
+    "terms": "https://data.bis.org/help/legal",
+    "license_note": "Cite BIS, disclose unofficial translations and avoid implied endorsement. Inclusion in commercial products must not result in any additional charge. Use current API versions within its access restrictions.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "boc": {
+    "name": "Bank of Canada",
+    "datasets": [
+      "Policy-announcement calendar"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "bankofcanada.ca"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.bankofcanada.ca/terms/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.bankofcanada.ca/terms/",
+    "license_note": "Bank permits use and copying with attribution, accuracy and change disclosure subject to exclusions. No specific automated calendar grant identified."
+  },
+  "boe": {
+    "name": "Bank of England",
+    "datasets": [
+      "Monetary Policy Committee dates and related policy references"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "bankofengland.co.uk"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.bankofengland.co.uk/legal",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "restricted", "retention": "conditional", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"},
+    "terms": "https://www.bankofengland.co.uk/legal",
+    "license_note": "MPC calendar is ordinary web content for personal or internal noncommercial use. Do not apply the statistical database OGL to these pages. Confirm automated capture."
+  },
+  "boj": {
+    "name": "Bank of Japan",
+    "datasets": [
+      "Monetary-policy meeting calendar"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "boj.or.jp"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.boj.or.jp/en/about/services/copyright.htm",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "restricted", "retention": "conditional", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"},
+    "terms": "https://www.boj.or.jp/en/copyright.htm",
+    "license_note": "Credit BOJ for noncommercial copying of meeting dates. Commercial copies and third-party or image content excluded. HTML automation unspecified."
+  },
+  "barentswatch": {
+    "name": "BarentsWatch / Norwegian Coastal Administration",
+    "datasets": [
+      "Historical Norwegian AIS tracks and tanker movements"
+    ],
+    "integration": "Optional OAuth-backed analysis",
+    "credentials": [
+      "BARENTSWATCH_CLIENT_ID",
+      "BARENTSWATCH_CLIENT_SECRET"
+    ],
+    "hosts": [
+      "barentswatch.no"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://developer.barentswatch.no/docs/AIS/historic-ais-api/",
+    "status": "optional",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.barentswatch.no/en/articles/open-data-via-barentswatch/",
+    "license_note": "Credit publisher, identify changes and respect service limits. Only open historical AIS under the registered service. Check coverage, vessel privacy and exclusions."
+  },
+  "binance": {
+    "name": "Binance",
+    "datasets": [
+      "Spot and USD/coin-margined derivatives candles",
+      "funding, open interest, basis and flow",
+      "order books and trade archives"
+    ],
+    "integration": "Scheduled REST, public archives and optional live streams",
+    "credentials": [],
+    "hosts": [
+      "binance.com",
+      "binance.vision"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://developers.binance.com/en/docs/products/spot/rest-api",
+    "terms": "https://github.com/binance/binance-public-data/blob/master/TERMS_AND_CONDITIONS.md",
+    "license_note": "Reviewed 2026-12-24. Vision archives and derived series only. CC BY-NC-SA 4.0 plus supplemental terms. Version 1.1 allows personal trading on your own account with your own funds. Confirm separate live spot, futures and depth terms.",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "bitstamp": {
+    "name": "Bitstamp",
+    "datasets": ["Public spot listings and order books"],
+    "integration": "Optional spot REST catalog and validated live depth",
+    "credentials": [],
+    "hosts": ["bitstamp.net"],
+    "classification": "UNVERIFIED",
+    "official": "https://www.bitstamp.net/api/",
+    "status": "optional",
+    "terms": "https://www.bitstamp.net/api/",
+    "license_note": "Reviewed 2026-12-24. The API documentation directs commercial users to a Data License Agreement. The general terms could not be opened, and personal storage is not addressed.",
+    "rights": {"automation": "conditional", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "blackrock_ishares": {
+    "name": "BlackRock / iShares",
+    "datasets": [
+      "Fund and holdings reference and issuer disclosures"
+    ],
+    "integration": "Indirect or configuration/reference",
+    "credentials": [],
+    "hosts": [
+      "ishares.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.ishares.com/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "retired",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Historical provenance only. No active collection or bundled history."
+  },
+  "blockchain_com": {
+    "name": "Blockchain.com",
+    "datasets": [
+      "Bitcoin historical network charts"
+    ],
+    "integration": "Scheduled public charts API",
+    "credentials": [],
+    "hosts": [
+      "blockchain.info"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.blockchain.com/explorer/api/charts_api",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "restricted", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "API retrieval of public Bitcoin aggregates is covered within permitted use. Only purpose-limited storage is allowed. Confirm keyless Charts scope, site certification, full-history cache, trading and calculations. Never transfer an API key, program or provider content to users.",
+    "terms": "https://www.blockchain.com/static/pdf/APITermsOfService_Dec-11-2026.pdf"
+  },
+  "blockchair": {
+    "name": "Blockchair",
+    "datasets": [
+      "Blockchain network statistics"
+    ],
+    "integration": "Scheduled public API",
+    "credentials": [],
+    "hosts": [
+      "blockchair.com"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://blockchair.com/api",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Public API limits identify capacity. Obtain the actual plan for persistent Ethereum blocks and statistics, private charts and trading analysis."
+  },
+  "depth_archive": {
+    "name": "User-supplied historical market depth",
+    "datasets": [
+      "Depth recordings, session replay and historical order flow"
+    ],
+    "integration": "Local Depth Import",
+    "credentials": [],
+    "hosts": [],
+    "classification": "UNKNOWN",
+    "official": null,
+    "status": "manual",
+    "license_note": "Generic archive input. Record the producer, exchange, entitlement and rights of each file. Some vendor agreements prohibit external copying, extraction, derivatives and third-party transfer, and replay permission does not establish an external-use grant.",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "anp": {
+    "name": "Brazil Agência Nacional do Petróleo",
+    "datasets": [
+      "Monthly crude production"
+    ],
+    "integration": "Scheduled open-data CSV",
+    "credentials": [],
+    "hosts": [
+      "gov.br"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm",
+    "license_note": "Production CSV under ANP dados-abertos. Machine-readable open data allow use and combination with credit. Check separately marked inputs."
+  },
+  "cer": {
+    "name": "Canada Energy Regulator",
+    "datasets": [
+      "Monthly crude exports by destination"
+    ],
+    "integration": "Scheduled CSV",
+    "credentials": [],
+    "hosts": [
+      "cer-rec.gc.ca"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.cer-rec.gc.ca/en/about/website-terms-conditions.html",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://open.canada.ca/data/en/dataset/0b7bf4b3-423a-45d0-a92b-e69be0b81ce4",
+    "license_note": "Monthly destination series under Open Government Licence Canada. Attribute CER and source. No endorsement. Confirm service limits for polling."
+  },
+  "cpc_pipeline": {
+    "name": "Caspian Pipeline Consortium",
+    "datasets": [
+      "Pipeline and terminal disruption notices"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "cpc.ru"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://www.cpc.ru/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Press index identifies the publisher. No grant located for recurring HTML capture and permanent event text. Exclude syndicated press."
+  },
+  "cboe": {
+    "name": "Cboe Global Markets",
+    "datasets": [
+      "Entitled VIX and OVX index history via an optional broker feed",
+      "options market metadata and VIX methodology"
+    ],
+    "integration": "Broker entitlements and optional operator legacy index cache import",
+    "credentials": [],
+    "hosts": [
+      "cboe.com"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.cboe.com/market_data_services/",
+    "status": "upstream",
+    "terms": "https://cdn.cboe.com/resources/membership/Market_Data_Policies.pdf",
+    "license_note": "Clear the specific Cboe feed or index, use classification, recipient entitlement and hosted approval. IBKR and other distributors impose their own additional limitations.",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "restricted", "derived": "restricted", "paid": "unknown", "source": "N/A"}
+  },
+  "cme": {
+    "name": "CME Group (CME, CBOT, NYMEX, COMEX)",
+    "datasets": [
+      "Futures and options quotes, curves and settlements via IBKR",
+      "exchange notices and research references"
+    ],
+    "integration": "Indirect, with operator-supplied exchange evidence",
+    "credentials": [],
+    "hosts": [
+      "cmegroup.com"
+    ],
+    "classification": "PROHIBITED_WITHOUT_GRANT",
+    "official": "https://www.cmegroup.com/market-data/license-data/market-data-policy-education-center.html",
+    "status": "upstream",
+    "terms": "https://www.cmegroup.com/market-data/files/cme-derived-data-license-agreement.pdf",
+    "license_note": "Subscriber, non-display and derived-product licenses are distinct. Clear the product, recipient, internal calculations and downstream uses. Standard data access supplies no public distribution grant.",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "restricted", "derived": "restricted", "paid": "unknown", "source": "N/A"}
+  },
+  "coin_metrics": {
+    "name": "Coin Metrics",
+    "datasets": [
+      "Network activity, supply, fees, valuation and reference metrics"
+    ],
+    "integration": "Scheduled Community API",
+    "credentials": [],
+    "hosts": [
+      "coinmetrics.io"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://docs.coinmetrics.io/getting-started",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://coverage.coinmetrics.io/asset-metrics/PriceUSD",
+    "license_note": "Verify Community status per metric. Flat files are CC BY-NC 4.0. No automatic extension of that version to all v4 response fields, reference markets or trading use."
+  },
+  "coingecko": {
+    "name": "CoinGecko",
+    "default_enabled": false,
+    "datasets": [
+      "Market caps, dominance and exchange/perpetual reference data"
+    ],
+    "integration": "Scheduled public API",
+    "credentials": [],
+    "hosts": [
+      "coingecko.com"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.coingecko.com/en/api/pricing",
+    "terms": "https://support.coingecko.com/articles/1043089972-what-are-the-differences-between-commercial-and-custom-licenses",
+    "license_note": "Temporary or paid active retention, attribution and display depend on plan. Raw distribution and access syndication require additional rights.",
+    "status": "optional",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "restricted", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "copernicus": {
+    "name": "Copernicus Data Space Ecosystem",
+    "datasets": [
+      "Sentinel scene metadata",
+      "cropped imagery previews"
+    ],
+    "integration": "Scheduled STAC; optional OAuth for imagery",
+    "hosts": [
+      "dataspace.copernicus.eu"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://cds.climate.copernicus.eu/licences/ec-sentinel",
+    "optional_credentials": [
+      "CDSE_CLIENT_ID",
+      "CDSE_CLIENT_SECRET"
+    ],
+    "credentials": [],
+    "terms": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+    "license_note": "Covered Sentinel products permit reproduction, distribution and adaptation. Retain the required credit and modifications. Service/process quotas and third-party layers remain separate.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "dma": {
+    "name": "Danish Maritime Authority",
+    "datasets": [
+      "Operator-supplied historical Danish AIS records"
+    ],
+    "integration": "Local historical AIS import via --source dma (disabled in source permissions)",
+    "credentials": [],
+    "hosts": [
+      "dma.dk"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.dma.dk/safety-at-sea/navigational-information/ais-data",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "manual",
+    "rights": {"automation": "N/A", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Denmark offers historical files for download and analysis under its public sector information framework. Check archive retention, privacy, vessel identification, trading and commercial reuse before enabling imports. No Danish live feed is required.",
+    "terms": "https://www.dma.dk/safety-at-sea/navigational-information/ais-data"
+  },
+  "defillama": {
+    "name": "DefiLlama",
+    "datasets": [
+      "Protocol TVL, stablecoins, yields and perpetual DEX volume"
+    ],
+    "integration": "Scheduled public APIs",
+    "credentials": [],
+    "hosts": [
+      "llama.fi"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://api-docs.defillama.com/",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "unknown", "raw": "restricted", "derived": "conditional", "paid": "restricted", "source": "independent"},
+    "terms": "https://defillama.com/terms",
+    "license_note": "Reviewed 2026-12-24. Clause 8 permits programmatic access to the official public API, which this integration uses. Personal, non-commercial use is licensed. Reselling, republishing and commercial extraction need permission. The clause also bars copying \"the materials\" without saying how that applies to a private local history."
+  },
+  "deribit": {
+    "name": "Deribit",
+    "datasets": [
+      "Options chains, surfaces, volatility index, funding context"
+    ],
+    "integration": "Scheduled REST; optional WebSocket",
+    "credentials": [],
+    "hosts": [
+      "deribit.com"
+    ],
+    "classification": "PROHIBITED_WITHOUT_GRANT",
+    "official": "https://docs.deribit.com/",
+    "terms": "https://support.deribit.com/hc/en-us/articles/25944532191645-Deribit-Exchange-Membership-Terms-Deribit-FZE",
+    "license_note": "API access and personal processing do not override the systematic extraction ban. Obtain signed approval for scheduled chains, trade backfill, DVOL and WebSocket recording. Confirm entity and retention terms.",
+    "default_enabled": false,
+    "status": "active",
+    "rights": {"automation": "restricted", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "restricted", "retention": "unknown", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"}
+  },
+  "dydx": {
+    "name": "dYdX",
+    "datasets": [
+      "Perpetual market data from chain indexer"
+    ],
+    "integration": "Scheduled indexer",
+    "credentials": [],
+    "hosts": [
+      "dydx.trade"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://docs.dydx.xyz/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Indexer reference describes v4 candles. No operator data grant found for historical storage and processing. Chain and trading interface licenses are separate."
+  },
+  "eog": {
+    "name": "Earth Observation Group / World Bank GGFR",
+    "datasets": [
+      "Satellite gas flaring workbook and site context"
+    ],
+    "integration": "Optional/discovered workbook, distributed by World Bank",
+    "credentials": [],
+    "hosts": [
+      "www.worldbank.org/en/programs/gasflaringreduction",
+      "thedocs.worldbank.org/en/doc/b34e0c054bb3fe3695e70154c28eef3f-0400072026"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.worldbank.org/en/programs/gasflaringreduction/global-flaring-data",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Credit NOAA, Payne Institute at Colorado School of Mines and World Bank/GFMR. Confirm catalog coverage of the specific 2012–25 individual-site workbook, automated discovery and third-party fields. Raw Nightfire inputs are separate.",
+    "terms": "https://datacatalog.worldbank.org/search/dataset/0037743/global-gas-flaring-database"
+  },
+  "energy_institute": {
+    "name": "Energy Institute",
+    "datasets": [
+      "Statistical Review production, consumption and bilateral oil trade"
+    ],
+    "integration": "Optional workbook, online discovery path",
+    "credentials": [],
+    "hosts": [
+      "energyinst.org"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.energyinst.org/statistical-review/resources-and-data-downloads",
+    "terms": "https://www.energyinst.org/__data/assets/pdf_file/0005/1848245/2609-SR-USER-GUIDE31c.pdf#page=16",
+    "license_note": "2026 Statistical Review data may be used and replicated with year-specific credit. Check edition-specific materials, third-party notices and service access separately.",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "enterprise_sg": {
+    "name": "Enterprise Singapore / StatLink",
+    "datasets": [
+      "Singapore weekly product inventories"
+    ],
+    "integration": "Catalog/reference; source permissions required before new automation",
+    "credentials": [],
+    "hosts": [
+      "statlink.enterprisesg.gov.sg"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://statlink.enterprisesg.gov.sg/TermsOfUse.aspx",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "entsog": {
+    "name": "ENTSOG",
+    "datasets": [
+      "Gas transmission flows, interconnections and capacity"
+    ],
+    "integration": "Scheduled Transparency Platform API",
+    "credentials": [],
+    "hosts": [
+      "entsog.eu"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://transparency.entsog.eu/",
+    "terms": "https://transparency.entsog.eu/pdf/TRA0394_20161115_ENTSOG_TP_Privacy_TC_of_Use_Rev_3.pdf",
+    "license_note": "API downloads, storage and good-faith use allowed subject to manual limits and non-disruption. Preserve notices, cite ENTSOG TP, download date and platform URL, avoid endorsement and supply requested circulation figures.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "equasis": {
+    "name": "Equasis",
+    "datasets": [
+      "Ship particulars and identifiers candidate"
+    ],
+    "integration": "Indirect or configuration/reference",
+    "credentials": [],
+    "hosts": [
+      "equasis.org"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.equasis.org/EquasisWeb/Static/MOA/FAQ/faq.html",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "eurocontrol": {
+    "name": "EUROCONTROL",
+    "default_enabled": false,
+    "datasets": [
+      "Daily European flight counts"
+    ],
+    "integration": "Scheduled API",
+    "credentials": [],
+    "hosts": [
+      "eurocontrol.int"
+    ],
+    "classification": "PROHIBITED_WITHOUT_GRANT",
+    "official": "https://ansperformance.eu/about/disclaimer/",
+    "status": "optional",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "restricted", "display": "conditional", "calculations": "unknown", "internal": "restricted", "retention": "conditional", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"},
+    "terms": "https://ansperformance.eu/about/disclaimer/",
+    "license_note": "Attributed copying without financial gain. Written permission required for modifications. Confirm Data App API scope and aggregation before use."
+  },
+  "ecb": {
+    "name": "European Central Bank",
+    "datasets": [
+      "Monetary rates/liquidity and Governing Council dates/decisions"
+    ],
+    "integration": "Scheduled SDMX and HTML",
+    "credentials": [],
+    "hosts": [
+      "ecb.europa.eu"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.ecb.europa.eu/services/disclaimer/html/index.en.html",
+    "terms": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+    "license_note": "Attribute the ECB and disclose changes. Paid publications must tell buyers before payment and each time they access ECB information that the source is available free. Clear applicable third-party copyright.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "eu_sanctions": {
+    "name": "European Union / EUR-Lex",
+    "datasets": [
+      "EU sanctions annex import"
+    ],
+    "integration": "Local EUR-Lex consolidated Annex XLII HTML import and optional list refresh (disabled in sanctions configuration)",
+    "credentials": [],
+    "hosts": [
+      "eur-lex.europa.eu"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html",
+    "status": "optional",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "license_note": "EU-owned consolidated texts use CC BY 4.0. Attribute EUR-Lex and indicate changes. Check personal data and third-party material. The separate automated refresh needs transport clearance. Use the official dated consolidated text for manual screening.",
+    "terms": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html"
+  },
+  "eurostat": {
+    "name": "Eurostat",
+    "datasets": [
+      "Comext petroleum trade",
+      "oil balances/stocks and partner series",
+      "aviation totals and release calendar"
+    ],
+    "integration": "Scheduled JSON-stat and Comext",
+    "credentials": [],
+    "hosts": [
+      "ec.europa.eu/eurostat"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "terms": "https://ec.europa.eu/eurostat/help/copyright-notice",
+    "license_note": "Commercial and noncommercial reuse of Eurostat statistics requires source credit. Check third-party and dataset exceptions and preserve access dates and change notices.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "fhwa": {
+    "name": "Federal Highway Administration",
+    "datasets": [
+      "Vehicle miles traveled (no current collection)"
+    ],
+    "integration": "Indirect or configuration/reference",
+    "credentials": [],
+    "hosts": [
+      "fhwa.dot.gov"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.fhwa.dot.gov/policyinformation/travel_monitoring/tvt.cfm",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "chicago_fed": {
+    "name": "Federal Reserve Bank of Chicago",
+    "datasets": [
+      "CFNAI and financial conditions indices (no current collection)"
+    ],
+    "integration": "Indirect or configuration/reference",
+    "credentials": [],
+    "hosts": [
+      "chicagofed.org"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.chicagofed.org/utilities/terms-of-use",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "retired",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Historical provenance only. No active collection or bundled history."
+  },
+  "nyfed": {
+    "name": "Federal Reserve Bank of New York",
+    "datasets": [
+      "SOFR and overnight Treasury reverse repo operations",
+      "Empire State Manufacturing Survey"
+    ],
+    "integration": "Scheduled Markets API and publisher CSV",
+    "credentials": [],
+    "hosts": [
+      "newyorkfed.org"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.newyorkfed.org/terms.html",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.newyorkfed.org/privacy/termsofuse",
+    "license_note": "Markets APIs expressly incorporate the site terms. Non-disruptive automated processing and personal or business copying allowed. Preserve credit, title, integrity, notices and downstream terms. Review specific rate exceptions."
+  },
+  "philadelphia_fed": {
+    "name": "Federal Reserve Bank of Philadelphia",
+    "datasets": [
+      "Manufacturing business outlook (no current collection)"
+    ],
+    "integration": "Real-Time Data Set workbooks via publisher_vintages",
+    "credentials": [],
+    "hosts": [
+      "philadelphiafed.org"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.philadelphiafed.org/surveys-and-data/regional-economic-analysis/mbos",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://www.philadelphiafed.org/about-us/privacy-notice",
+    "license_note": "Real-Time Data Set workbooks are supplied for research. Copyright caveat calls for owner permission on protected material. No specific automated archive or commercial grant located.",
+    "related_sources": [
+      "publisher_vintages"
+    ]
+  },
+  "fed": {
+    "name": "Federal Reserve Board",
+    "datasets": [
+      "FOMC calendar and target ranges",
+      "H.15, H.10, H.4.1, H.6, H.8, G.17, SLOOS and IORB"
+    ],
+    "integration": "Scheduled release XML and HTML",
+    "credentials": [],
+    "hosts": [
+      "federalreserve.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.federalreserve.gov/disclaimer.htm",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.federalreserve.gov/disclaimer.htm",
+    "license_note": "Board releases, H.10, H.15 and schedules. Credit the Board. Exclude marked third-party material. No express bot grant inferred."
+  },
+  "us_treasury": {
+    "name": "U.S. Treasury",
+    "datasets": [
+      "Nominal and real Treasury par yield curves"
+    ],
+    "integration": "Scheduled publisher CSV and historical archives",
+    "credentials": [],
+    "hosts": [
+      "home.treasury.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://home.treasury.gov/interest-rates-data-csv-archive/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://uscode.house.gov/us/usc/t17/s105/",
+    "license_note": "US federal work rule, limited to US copyright. Treasury-produced yield curve CSV and archive data. Exclude third-party inputs."
+  },
+  "fmp": {
+    "name": "Financial Modeling Prep",
+    "datasets": [
+      "Equity/ETF price history",
+      "economic calendar"
+    ],
+    "integration": "Optional key or fallback",
+    "credentials": [
+      "FMP_API_KEY"
+    ],
+    "hosts": [
+      "financialmodelingprep.com"
+    ],
+    "classification": "PROHIBITED_WITHOUT_GRANT",
+    "official": "https://site.financialmodelingprep.com/",
+    "status": "optional",
+    "terms": "https://site.financialmodelingprep.com/terms-of-service",
+    "license_note": "Standard personal permission excludes investment, trading and professional use. A separate commercial or enterprise grant is needed for those uses. Clear storage and derived display explicitly, along with exchange riders.",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "restricted", "display": "conditional", "calculations": "conditional", "internal": "restricted", "retention": "restricted", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"}
+  },
+  "finra": {
+    "name": "FINRA",
+    "default_enabled": false,
+    "datasets": [
+      "Consolidated equity short interest"
+    ],
+    "integration": "Equity ownership integration",
+    "credentials": [
+      "FINRA_API_CLIENT_ID",
+      "FINRA_API_CLIENT_SECRET"
+    ],
+    "hosts": [
+      "finra.org"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://developer.finra.org/finra-api-terms-service",
+    "terms": "https://developer.finra.org/specific-terms-equity-data",
+    "contact": "https://developer.finra.org/support",
+    "license_note": "Reviewed 2026-12-24. Off by default until you add a free Public Credential. The Equity Data terms allow non-commercial personal or professional use, derived data and free redistribution with attribution. §1.2 calls for access credentials.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "restricted", "source": "independent"}
+  },
+  "digitraffic": {
+    "name": "Fintraffic Digitraffic",
+    "datasets": [
+      "Baltic vessel positions and metadata"
+    ],
+    "integration": "Optional/supplemental AIS",
+    "credentials": [],
+    "hosts": [
+      "digitraffic.fi"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.digitraffic.fi/en/marine-traffic/",
+    "status": "optional",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.digitraffic.fi/en/terms-of-service/",
+    "license_note": "Credit source, link license and indicate changes. Finite Finnish AIS coverage. Include Fintraffic and retrieval time."
+  },
+  "ftse_russell": {
+    "name": "FTSE Russell (LSEG)",
+    "datasets": [
+      "Russell 2000 index via broker/vendor"
+    ],
+    "integration": "Indirect",
+    "credentials": [],
+    "hosts": [],
+    "classification": "UNKNOWN",
+    "official": "https://www.lseg.com/en/ftse-russell",
+    "status": "upstream",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "N/A"}
+  },
+  "foiz": {
+    "name": "Fujairah Oil Industry Zone",
+    "datasets": [
+      "Fujairah stock release reference"
+    ],
+    "integration": "Catalog/reference; restricted upstream S&P Global data may apply",
+    "credentials": [],
+    "hosts": [
+      "foiz.gov.ae"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://foiz.gov.ae/copyright/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "gie": {
+    "credential_health_rows": [
+      "GIE",
+      "GIE AGSI",
+      "GIE ALSI"
+    ],
+    "name": "Gas Infrastructure Europe",
+    "datasets": [
+      "AGSI underground gas inventories",
+      "ALSI LNG terminal stocks, sendout and receipts"
+    ],
+    "integration": "Scheduled API when configured",
+    "credentials": [
+      "GIE_API_KEY"
+    ],
+    "hosts": [
+      "gie.eu"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://agsi.gie.eu/",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "unknown", "source": "independent"},
+    "terms": "https://www.gie.eu/wp-content/uploads/filr/7928/GIE_Transparency2023.pdf#page=3",
+    "license_note": "GIE permits reuse with source credit. Register an individual API key and respect fair use. No explicit perpetual archive, trading or post-account grant located. IIP conditions alone do not govern these platforms."
+  },
+  "gacc": {
+    "name": "General Administration of Customs of China",
+    "datasets": [
+      "Oil and product trade monthly tables"
+    ],
+    "integration": "Scheduled reports/HTML; access can be interrupted",
+    "credentials": [],
+    "hosts": [
+      "customs.gov.cn"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://english.customs.gov.cn/statics/report/monthly.html",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Monthly statistics page and access interruptions do not establish scripted HTML, file retention or normalized history rights. Ask Customs for an approved export."
+  },
+  "gfw": {
+    "credential_health_rows": [
+      "gfw",
+      "gfw_shipping"
+    ],
+    "name": "Global Fishing Watch",
+    "datasets": [
+      "AIS vessel events, apparent effort and shipping activity"
+    ],
+    "integration": "Scheduled token; optional regional collector",
+    "credentials": [
+      "GFW_API_TOKEN"
+    ],
+    "hosts": [
+      "globalfishingwatch.org"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://globalfishingwatch.org/our-apis/documentation/docs/license-rate-limits",
+    "terms": "https://globalfishingwatch.org/our-apis/documentation/docs/license-rate-limits",
+    "license_note": "API CC BY-NC 4.0, with attribution, mission and use limits. Registration asks users to represent an organisation that supports sustainable ocean use. Commercial internal use requires a separate license. Verify product-specific terms and AIS redistribution limits.",
+    "status": "optional",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "restricted", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "restricted", "source": "independent"}
+  },
+  "hermes": {
+    "name": "Hermes local feed/inbox",
+    "datasets": [
+      "Research news developments and candidates for manual API weekly review"
+    ],
+    "integration": "Separate importer and local RSS-cache reader",
+    "credentials": [],
+    "hosts": [],
+    "classification": "UNKNOWN",
+    "official": "https://about.seekingalpha.com/terms",
+    "status": "optional",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Local cache provenance varies. Check RSS, social and article agreements by item before copying, classifying or retaining text."
+  },
+  "hyperliquid": {
+    "name": "Hyperliquid",
+    "datasets": [
+      "Spot/perpetual candles, funding, open interest and books/trades"
+    ],
+    "integration": "Scheduled REST and live streams",
+    "credentials": [],
+    "hosts": [
+      "hyperliquid.xyz"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api",
+    "terms": "https://hyperliquid.gitbook.io/hyperliquid-docs/historical-data",
+    "license_note": "Provider explicitly allows recording additional API history. Respect rate limits. S3 requester-pays is separate. Trading use, company rights and external supply remain unresolved.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "okx": {
+    "name": "OKX",
+    "datasets": ["Public spot listings and order books"],
+    "integration": "Optional spot REST catalog and validated live depth",
+    "credentials": [],
+    "hosts": ["okx.com"],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.okx.com/docs-v5/en/",
+    "status": "optional",
+    "terms": "https://www.okx.com/en-eu/help/okx-api-agreement",
+    "license_note": "Reviewed 2026-12-24. API Agreement §9.4 also binds users without a key. It licenses market data for personal, non-commercial trading and account management. Redistribution, display to third parties and competing data products need consent. It does not mention research or a retention period. The configured openapi.okx.com host does not serve US, AU and EU accounts.",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "unknown", "raw": "restricted", "derived": "conditional", "paid": "restricted", "source": "independent"}
+  },
+  "portwatch": {
+    "name": "IMF / Oxford PortWatch via Esri",
+    "default_enabled": false,
+    "datasets": [
+      "Daily port and chokepoint AIS calls, capacity and estimated trade"
+    ],
+    "integration": "Scheduled only after existing permission gate",
+    "credentials": [],
+    "hosts": [
+      "portwatch.imf.org",
+      "services9.arcgis.com"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://portwatch.imf.org/",
+    "status": "optional",
+    "terms": "https://www.imf.org/en/about/copyright-and-terms",
+    "license_note": "All five ArcGIS items refer to IMF terms. Written automated history clearance required for this collector, plus GDACS review for disruptions. A personal-use declaration cannot enable capture.",
+    "rights": {"automation": "restricted", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "india_dgcis": {
+    "name": "India DGCIS / TradeStat",
+    "datasets": [
+      "Monthly petroleum HS trade and national partner statistics"
+    ],
+    "integration": "Scheduled MEIDB HTML/queries",
+    "credentials": [],
+    "hosts": [
+      "tradestat.commerce.gov.in",
+      "dgciskol.gov.in"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://tradestat.commerce.gov.in/meidb/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "TradeStat provides an interactive MEIDB form. No terms located for automated submissions, bulk history or derived trade tables. Seek a licensed extract."
+  },
+  "ppac": {
+    "name": "India Petroleum Planning & Analysis Cell",
+    "default_enabled": false,
+    "datasets": [
+      "Oil production, refining, consumption and reports"
+    ],
+    "integration": "Scheduled HTML/files",
+    "credentials": [],
+    "hosts": [
+      "ppac.gov.in"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://ppac.gov.in/terms-conditions",
+    "status": "optional",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://ppac.gov.in/terms-conditions",
+    "license_note": "Accurate credited reproduction allowed here but Website Policies require permission. Resolve the specific report and bulk route before enabling."
+  },
+  "insights_global": {
+    "name": "Insights Global / PJK",
+    "datasets": [
+      "ARA oil inventories reference"
+    ],
+    "integration": "Reference only; licensed series not collected",
+    "credentials": [],
+    "hosts": [
+      "insights-global.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.insights-global.com/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "ism": {
+    "name": "Institute for Supply Management",
+    "datasets": [
+      "Manufacturing/services report schedules, releases and referenced indicators"
+    ],
+    "integration": "Operator-maintained calendar and first-release evidence",
+    "credentials": [],
+    "hosts": [
+      "ismworld.org"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.ismworld.org/terms-of-use/",
+    "terms": "https://www.ismworld.org/terms-of-use/",
+    "license_note": "Use operator-maintained evidence only when entitled. Review the actual report and calendar license and any historical scraped archive before reuse.",
+    "status": "manual",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "ibkr": {
+    "name": "Interactive Brokers",
+    "datasets": [
+      "Futures settlements and curves",
+      "daily and intraday futures",
+      "equities, ETFs and indices",
+      "options quotes and Greeks",
+      "private account positions"
+    ],
+    "integration": "Optional TWS/Gateway and remote ingest",
+    "credentials": [
+      "IBKR_HOST"
+    ],
+    "hosts": [],
+    "classification": "PROHIBITED_WITHOUT_GRANT",
+    "official": "https://www.interactivebrokers.com/",
+    "optional_credentials": [
+      "EQUITIES_IBKR_CLIENT_ID"
+    ],
+    "status": "active",
+    "terms": "https://www.interactivebrokers.com/docs/market-data/faq",
+    "license_note": "Own-account trading-related use and confidential local storage during the agreement only. No third-party display or shared drives under the standard API grant. Account positions are private and CME, Cboe, OPRA and other exchange entitlements apply.",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"}
+  },
+  "ice": {
+    "name": "Intercontinental Exchange / ICE Futures Europe",
+    "default_enabled": false,
+    "datasets": [
+      "ICE Futures Europe COT",
+      "Brent and rates contracts via IBKR",
+      "benchmark constituents in other feeds"
+    ],
+    "integration": "Scheduled COT; indirect quotes",
+    "credentials": [],
+    "hosts": [
+      "ice.com"
+    ],
+    "classification": "PROHIBITED_WITHOUT_GRANT",
+    "official": "https://www.ice.com/publicdocs/data/Market_Data_Vendor_Guide.pdf",
+    "terms": "https://www.ice.com/privacy-security-center/terms-of-use",
+    "contact": "mailto:marketregulation-europe@ice.com",
+    "license_note": "Reviewed 2026-12-24. Automated collection requires ICE's permission. The website terms prohibit robots and systematic retrieval into a database, and state no exception for the COT files. ICE describes these files as its own CFTC-style report, separate from the weekly position report that UK MAR 10.4 requires. A yearly CSV that you downloaded can be imported under Data Sources → Manual. Confirm with ICE that you may keep a compiled history.",
+    "status": "optional",
+    "rights": {"automation": "restricted", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "restricted", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"}
+  },
+  "iea": {
+    "name": "International Energy Agency",
+    "datasets": [
+      "Oil-stocks explorer and OMR references",
+      "national IEA-basis cover metrics from national agencies"
+    ],
+    "integration": "Reference only; no OMR collector",
+    "credentials": [],
+    "hosts": [
+      "iea.org"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.iea.org/terms",
+    "status": "reference",
+    "terms": "https://www.iea.org/terms",
+    "license_note": "Citation only. No provider data collected by this link.",
+    "metadata_only": true,
+    "default_enabled": false,
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"}
+  },
+  "internet_archive": {
+    "name": "Internet Archive",
+    "datasets": [
+      "Historical snapshots of publisher reports for recovery and research"
+    ],
+    "integration": "Archive/recovery; source rights survive archiving",
+    "credentials": [],
+    "hosts": [
+      "web.archive.org"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://archive.org/about/terms.php",
+    "status": "optional",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Archive terms cannot license publisher works. Confirm recovery mechanism, original edition grant and availability evidence before restoring."
+  },
+  "iraq_somo": {
+    "name": "Iraq SOMO",
+    "datasets": [
+      "Official oil marketing/operating notices"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "somooil.gov.iq"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://www.somooil.gov.iq/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Arabic news listing gives no identified permission for recurring extraction, evidence copies or derived notice histories. Request a licensed feed."
+  },
+  "japan_customs": {
+    "name": "Japan Customs",
+    "datasets": [
+      "Petroleum HS imports/exports by partner"
+    ],
+    "integration": "Scheduled downloadable tables",
+    "credentials": [],
+    "hosts": [
+      "customs.go.jp"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.customs.go.jp/english/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.customs.go.jp/copyright_e.htm",
+    "license_note": "Credit Ministry of Finance for covered tables, note edits, retain third-party exceptions. Check e-Stat delivery separately."
+  },
+  "meti": {
+    "name": "Japan METI / ANRE via e-Stat",
+    "datasets": [
+      "Petroleum production, throughput, demand, inventories and stock-cover reports"
+    ],
+    "integration": "Scheduled HTML and workbooks",
+    "credentials": [],
+    "hosts": [
+      "e-stat.go.jp",
+      "meti.go.jp"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.e-stat.go.jp/en/terms-of-use",
+    "terms": "https://www.e-stat.go.jp/terms-of-use",
+    "license_note": "Covered e-Stat contents permit commercial use with attribution and modification notes. Exclude third-party rights, logos and external API feeds with separate terms. Check the original ANRE workbook notice.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "jodi": {
+    "name": "Joint Organisations Data Initiative / IEF",
+    "datasets": [
+      "Monthly oil supply, trade, demand and stocks",
+      "primary/secondary products",
+      "vintages"
+    ],
+    "integration": "Scheduled CSV and archive tools",
+    "credentials": [],
+    "hosts": [
+      "jodidata.org",
+      "ief.org"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.jodidata.org/terms-of-use.aspx",
+    "terms": "https://www.jodidata.org/terms-of-use.aspx",
+    "license_note": "Oil CSV history is offered for download. Registered REST access is separate. Confirm recurring scripted CSV capture, edition archives, analytics and Wayback recovery with IEF. No active gas collector identified.",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "petronet": {
+    "name": "KNOC / Petronet",
+    "datasets": [
+      "Korean petroleum stocks and market statistics"
+    ],
+    "integration": "Catalog/reference or operator evidence",
+    "credentials": [],
+    "hosts": [
+      "petronet.co.kr"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.petronet.co.kr/v4/htm/popup/footer_pop03.html",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "korea_customs": {
+    "name": "Korea Customs Service via data.go.kr",
+    "datasets": [
+      "Monthly bilateral HS petroleum trade"
+    ],
+    "integration": "Scheduled API when configured",
+    "credentials": [
+      "KCS_SERVICE_KEY"
+    ],
+    "hosts": [
+      "unipass.customs.go.kr",
+      "apis.data.go.kr"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.data.go.kr/data/15100475/openapi.do",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.data.go.kr/data/15100475/openapi.do",
+    "license_note": "Portal marks this specific HS by partner API unrestricted. Use approved service key and quota. Local cap 9,000/day. Does not cover unrelated UniPass products."
+  },
+  "coinbase": {
+    "name": "Coinbase Exchange",
+    "datasets": ["Public spot listings and order books"],
+    "integration": "Optional spot REST catalog and validated live depth",
+    "credentials": [],
+    "hosts": ["exchange.coinbase.com"],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://docs.cdp.coinbase.com/exchange/",
+    "status": "optional",
+    "terms": "https://www.coinbase.com/legal/market_data",
+    "license_note": "Reviewed 2026-12-24. The terms page refused a direct read. Search extracts limit use to personal or research purposes, and bar supplying raw or derived data to third parties, creating indices and training AI models without consent. Read the current terms before enabling a listing.",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "unknown", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"}
+  },
+  "kraken": {
+    "name": "Kraken",
+    "datasets": [
+      "Spot and derivatives bars/trades",
+      "funding and liquidity",
+      "option listings",
+      "bulk spot archives"
+    ],
+    "integration": "Scheduled REST, archives and live streams",
+    "credentials": [],
+    "hosts": [
+      "kraken.com"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://docs.kraken.com/api/",
+    "terms": "https://docs-legacy.kraken.com/api/docs/guides/global-intro/#notices",
+    "license_note": "Prior permission for non-personal commercial public endpoint use. Confirm applicable regional terms for systematic spot, futures, streams and persistent archive derivatives.",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "libya_noc": {
+    "name": "Libya National Oil Corporation",
+    "datasets": [
+      "Operating disruptions and production notices"
+    ],
+    "integration": "Scheduled RSS",
+    "credentials": [],
+    "hosts": [
+      "noc.ly"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://noc.ly/",
+    "status": "active",
+    "terms": "https://noc.ly/en/terms-of-use/",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Reviewed 2026-12-24. The site publishes terms of use, but the page and the feed refused automated requests, so the wording is not confirmed. Read the terms before republishing notices."
+  },
+  "micron_ir": {
+    "name": "Micron Investor Relations",
+    "datasets": [
+      "Quarterly release and calendar evidence"
+    ],
+    "integration": "Equity earnings evidence or configuration; issuer-owned material",
+    "credentials": [],
+    "hosts": [
+      "investors.micron.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://investors.micron.com/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "microsoft_ir": {
+    "name": "Microsoft Investor Relations",
+    "datasets": [
+      "Quarterly earnings releases and schedule"
+    ],
+    "integration": "Equity earnings evidence or configuration; issuer-owned material",
+    "credentials": [],
+    "hosts": [
+      "microsoft.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.microsoft.com/en-us/Investor/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "mysteel": {
+    "name": "Mysteel / Longzhong",
+    "default_enabled": false,
+    "datasets": [
+      "Weekly China commercial gasoline and diesel inventories"
+    ],
+    "integration": "Scheduled reading of public web pages, through an open browser session when available",
+    "credentials": [],
+    "hosts": [
+      "mysteel.com",
+      "mysteel.net"
+    ],
+    "classification": "PROHIBITED_WITHOUT_GRANT",
+    "official": "https://www.mysteel.net/",
+    "status": "optional",
+    "terms": "https://www.mysteel.net/terms-conditions/",
+    "contact": "mailto:inquiries@mysteel.com",
+    "rights": {"automation": "restricted", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "restricted", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"},
+    "license_note": "Reviewed 2026-12-24. Automated collection requires authorization from Mysteel or a data access agreement. Clauses 5.3(f) and 5.3(g) of the terms bar automated gathering and extraction, including for personal use, and clause 6.3(a) bars storing pages on network-connected devices. The agreement should cover this collector's web access, saved pages and derived history. Mysteel also sells a data feed API, which this collector does not use."
+  },
+  "firms": {
+    "credential_health_rows": [
+      "firms"
+    ],
+    "name": "NASA FIRMS",
+    "datasets": [
+      "VIIRS/MODIS hotspots",
+      "area records and availability"
+    ],
+    "integration": "Scheduled API when configured",
+    "credentials": [
+      "FIRMS_MAP_KEY"
+    ],
+    "hosts": [
+      "modaps.eosdis.nasa.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://firms.modaps.eosdis.nasa.gov/api/area/",
+    "terms": "https://forum.earthdata.nasa.gov/viewtopic.php?p=18042",
+    "license_note": "Open NASA products request the FIRMS citation and LANCE notices. Verify exact product and upstream sensor terms, API key/quota and current disclaimers.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "nasdaq": {
+    "name": "Nasdaq / Nasdaq Indexes",
+    "datasets": [
+      "Nasdaq index levels and listed securities via broker or vendor"
+    ],
+    "integration": "Indirect; no direct Nasdaq API collector identified",
+    "credentials": [],
+    "hosts": [],
+    "classification": "UNKNOWN",
+    "official": "https://www.nasdaq.com/products/data/market-data-catalog",
+    "status": "upstream",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "N/A"}
+  },
+  "nber": {
+    "name": "National Bureau of Economic Research",
+    "datasets": [
+      "U.S. recession reference chronology (no current collection)"
+    ],
+    "integration": "Reference and indirect",
+    "credentials": [],
+    "hosts": [
+      "nber.org"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "retired",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Historical provenance only. No active collection or bundled history."
+  },
+  "nbs_china": {
+    "name": "National Bureau of Statistics of China",
+    "datasets": [
+      "Crude output, throughput and product output",
+      "release calendars"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "stats.gov.cn"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.stats.gov.cn/english/nbs/200701/t20070104_59236.html",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://www.stats.gov.cn/english/nbs/200701/t20070104_59236.html",
+    "license_note": "Statistical download and use allowed with credit and good-faith quotation limits. Exclude marked, third-party and reprinted material. No automatic release-page archive clearance."
+  },
+  "natural_earth": {
+    "name": "Natural Earth",
+    "datasets": [
+      "Bundled land geometry for maps"
+    ],
+    "integration": "Static asset; no runtime collector",
+    "credentials": [],
+    "hosts": [
+      "naturalearthdata.com"
+    ],
+    "classification": "VERIFIED_PERMITTED",
+    "official": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "status": "bundled",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "license_note": "Published Natural Earth map products are public domain, including commercial modification and redistribution. Preserve existing credit in the application.",
+    "metadata_only": true,
+    "default_enabled": false,
+    "rights": {"automation": "N/A", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "N/A"}
+  },
+  "nike_ir": {
+    "name": "Nike Investor Relations",
+    "datasets": [
+      "Quarterly release and calendar evidence"
+    ],
+    "integration": "Equity earnings evidence or configuration; issuer-owned material",
+    "credentials": [],
+    "hosts": [
+      "investors.nike.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://investors.nike.com/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "noaa": {
+    "name": "NOAA (NCEI, NHC, CPC and NOAA Digital Coast)",
+    "datasets": [
+      "GHCN weather",
+      "NCEP GFS operational forecasts via NOAA NODD and 1991–2020 NCEI station normals",
+      "cyclone advisories and tracks",
+      "degree days and climate outlooks",
+      "maritime context"
+    ],
+    "integration": "Scheduled downloads and supplements",
+    "credentials": [],
+    "hosts": [
+      "noaa.gov",
+      "noaa-gfs-bdp-pds.s3.amazonaws.com"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.noaa.gov/office-education/outreach-communication/faq",
+    "terms": "https://www.ncei.noaa.gov/sites/default/files/2025-04/NAO_212-15B-Data_Mgt_Handbook-2024-Oct-1_destinations_2025.pdf",
+    "license_note": "Internally generated NOAA data can be CC0. Check product metadata for incoming data and keep the NOAA/NCEI source and dates. AWS is a GFS delivery mirror.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "saxo": {
+    "name": "Saxo OpenAPI",
+    "datasets": [
+      "Listed options reference data, indicative quotes and option margin previews"
+    ],
+    "integration": "On-demand option chains and single-option order prechecks",
+    "credentials": [
+      "SAXO_ACCESS_TOKEN",
+      "SAXO_CLIENT_KEY",
+      "SAXO_ACCOUNT_KEY"
+    ],
+    "hosts": [
+      "gateway.saxobank.com"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.developer.saxo/openapi",
+    "status": "optional",
+    "terms": "https://www.developer.saxo/openapi",
+    "license_note": "Confirm OpenAPI permissions for instrument quotes, translated previews and retention. User authentication and account-specific entitlements apply.",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "sodir": {
+    "name": "Norwegian Offshore Directorate",
+    "datasets": [
+      "Monthly oil production by field"
+    ],
+    "integration": "Scheduled FactPages CSV",
+    "credentials": [],
+    "hosts": [
+      "sodir.no"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.sodir.no/en/about-us/about-this-website/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://factpages.sodir.no/",
+    "license_note": "Credit publisher, identify changes and respect service limits. FactPages field production CSV. Third-party rights excluded."
+  },
+  "imf": {
+    "name": "International Monetary Fund",
+    "default_enabled": false,
+    "datasets": [
+      "Quarterly National Economic Accounts",
+      "Primary Commodity Prices"
+    ],
+    "integration": "Opt-in direct SDMX",
+    "credentials": [
+      "IMF_MACRO_PERMISSION_REF"
+    ],
+    "hosts": [
+      "api.imf.org"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.imf.org/en/about/copyright-and-terms",
+    "terms": "https://www.imf.org/en/about/copyright-and-terms",
+    "license_note": "PCPS is named. Check QNEA source and third-party contributions. Preserve accurate IMF citations and label transformations. Full snapshots require explicit automated bulk clearance. Request any commercial reuse.",
+    "status": "optional",
+    "rights": {"automation": "restricted", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "oecd": {
+    "name": "OECD",
+    "datasets": [
+      "Long-term rates, unemployment and leading indicators"
+    ],
+    "integration": "Scheduled SDMX",
+    "credentials": [],
+    "hosts": [
+      "oecd.org"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.oecd.org/en/about/terms-conditions.html",
+    "terms": "https://www.oecd.org/en/about/terms-conditions.html",
+    "license_note": "OECD-owned public data can be used with attribution, subject to dataset and contributor exceptions. API use is subject to OECD limits and conditions.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "oilprice": {
+    "name": "OilPrice.com",
+    "datasets": [
+      "News candidate explicitly excluded in API weekly review"
+    ],
+    "integration": "Indirect or configuration/reference",
+    "credentials": [],
+    "hosts": [
+      "oilprice.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://oilprice.com/terms-and-conditions",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "opec": {
+    "name": "OPEC",
+    "datasets": [
+      "Monthly Oil Market Report PDFs, country output, balances and revisions"
+    ],
+    "integration": "Manual PDF import and local parsing",
+    "credentials": [],
+    "hosts": [
+      "opec.org"
+    ],
+    "classification": "PROHIBITED_WITHOUT_GRANT",
+    "official": "https://www.opec.org/terms-and-conditions.html",
+    "status": "manual",
+    "terms": "https://www.opec.org/assets/assetdb/momr-november-2026.pdf#page=2",
+    "license_note": "Full report copies require written permission. Credited noncommercial information use is narrower than database ingestion and transformation. Verify each edition and any third-party inputs.",
+    "rights": {"automation": "N/A", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "unknown", "internal": "restricted", "retention": "restricted", "raw": "restricted", "derived": "conditional", "paid": "restricted", "source": "independent"}
+  },
+  "oracle_ir": {
+    "name": "Oracle Investor Relations",
+    "datasets": [
+      "Quarterly release and calendar evidence"
+    ],
+    "integration": "Equity earnings evidence or configuration; issuer-owned material",
+    "credentials": [],
+    "hosts": [
+      "investor.oracle.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://investor.oracle.com/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "psmsl": {
+    "name": "Permanent Service for Mean Sea Level",
+    "datasets": [
+      "Station and tide-gauge evidence reference"
+    ],
+    "integration": "Indirect or configuration/reference",
+    "credentials": [],
+    "hosts": [
+      "psmsl.org"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://psmsl.org/data/obtaining/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "paj": {
+    "name": "Petroleum Association of Japan",
+    "datasets": [
+      "Weekly refining and stock series"
+    ],
+    "integration": "Catalog/reference or operator evidence",
+    "credentials": [],
+    "hosts": [
+      "paj.gr.jp"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://stats.paj.gr.jp/en/guidelines",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "polymarket": {
+    "name": "Polymarket",
+    "datasets": [
+      "Market discovery, odds history and order-book snapshots"
+    ],
+    "integration": "Separate Market Intelligence service",
+    "credentials": [],
+    "hosts": [
+      "polymarket.com"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://polymarket.com/tos",
+    "status": "optional",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "unknown", "internal": "conditional", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://polymarket.com/tos",
+    "license_note": "Restrictions include extraction and API data for specified capital-market clients, affiliates and distributors absent agreement. Verify eligibility, retention and sending resolution text to classifiers."
+  },
+  "pr_newswire": {
+    "name": "PR Newswire / Cision",
+    "default_enabled": false,
+    "datasets": [
+      "Syndicated issuer/ISM release and timestamp evidence"
+    ],
+    "integration": "Manually curated calendar links only",
+    "credentials": [],
+    "hosts": [
+      "prnewswire.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.prnewswire.com/terms-of-use/",
+    "status": "reference",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link.",
+    "metadata_only": true
+  },
+  "publicnode": {
+    "name": "PublicNode",
+    "datasets": [
+      "Ethereum beacon-chain staking data"
+    ],
+    "integration": "Scheduled public beacon endpoint",
+    "credentials": [],
+    "hosts": [
+      "publicnode.com"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://www.publicnode.com/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Public RPC listing does not specify automated beacon archive, validator statistics retention or trading rights. Obtain applicable node terms or use an authorized node."
+  },
+  "qatar_caa": {
+    "name": "Qatar Civil Aviation Authority via Qatar Open Data",
+    "datasets": [
+      "Monthly passengers and flight movements"
+    ],
+    "integration": "Scheduled portal API",
+    "credentials": [],
+    "hosts": [
+      "data.gov.qa"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.data.gov.qa/",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.data.gov.qa/pages/license/annexes/",
+    "license_note": "Credit source, link license and indicate changes. Air traffic dataset. Adapter checks license_url before accepting data."
+  },
+  "rba": {
+    "name": "Reserve Bank of Australia",
+    "datasets": [
+      "Policy board calendar"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "rba.gov.au"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.rba.gov.au/copyright/",
+    "terms": "https://www.rba.gov.au/copyright/",
+    "license_note": "Eligible RBA material is CC BY 4.0. Cash Rate and other financial data have specific terms and notices that must be checked for each observation and product.",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "sp_dji": {
+    "name": "S&P Dow Jones Indices",
+    "datasets": [
+      "S&P 500 and Dow Jones index levels via broker/vendor"
+    ],
+    "integration": "Indirect",
+    "credentials": [],
+    "hosts": [],
+    "classification": "UNKNOWN",
+    "official": "https://www.spglobal.com/spdji/en/licensing/",
+    "status": "upstream",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "N/A"}
+  },
+  "sp_commodity_insights": {
+    "name": "S&P Global Commodity Insights",
+    "datasets": [
+      "Fujairah stocks attribution and benchmark dependencies"
+    ],
+    "integration": "Indirect or configuration/reference",
+    "credentials": [],
+    "hosts": [],
+    "classification": "UNKNOWN",
+    "official": "https://www.spglobal.com/commodityinsights/en",
+    "status": "upstream",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "N/A"}
+  },
+  "aramco": {
+    "name": "Saudi Aramco",
+    "datasets": [
+      "Company reports and official operational notices"
+    ],
+    "integration": "Scheduled RSS and page evidence",
+    "credentials": [],
+    "hosts": [
+      "aramco.com",
+      "samref.com.sa"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.aramco.com/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "unknown", "internal": "restricted", "retention": "conditional", "raw": "unknown", "derived": "restricted", "paid": "restricted", "source": "independent"},
+    "terms": "https://www.aramco.com/en/terms-and-conditions",
+    "license_note": "Personal copies and limited attributed unchanged extracts. Recurring RSS and HTML evidence, SAMREF, transformations and commercial use need confirmation."
+  },
+  "saudi_moe": {
+    "name": "Saudi Ministry of Energy",
+    "datasets": [
+      "Official energy announcements"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "moenergy.gov.sa"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://www.moenergy.gov.sa/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Ministry news is outside the identified national open-data catalog grant. No archive or recurrent HTML permission found. Confirm announcement-specific rights."
+  },
+  "sec": {
+    "name": "SEC EDGAR",
+    "datasets": [
+      "Submissions and XBRL facts",
+      "issuer releases and filings",
+      "13F, Form 4, 13D/G",
+      "N-PORT holdings, transactions and flows"
+    ],
+    "integration": "Scheduled HTTP; filings supplied by issuers and filers",
+    "credentials": [
+      "EQUITIES_SEC_USER_AGENT"
+    ],
+    "hosts": [
+      "sec.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "terms": "https://www.sec.gov/about/webmaster-frequently-asked-questions",
+    "license_note": "SEC FAQ allows reuse of public filings and government-created content. Use a declared client and stay within the 10 requests/second guidance. Clear independent privacy, logos and third-party rights before bulk republishing filing exhibits.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "seeking_alpha": {
+    "name": "Seeking Alpha",
+    "datasets": [
+      "Market Currents headlines in operator's Hermes cache"
+    ],
+    "integration": "Indirect RSS",
+    "credentials": [],
+    "hosts": [
+      "seekingalpha.com"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://about.seekingalpha.com/terms",
+    "status": "upstream",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "N/A"}
+  },
+  "singstat": {
+    "name": "Singapore Department of Statistics",
+    "datasets": [
+      "Air passenger and airport traffic tables"
+    ],
+    "integration": "Scheduled Table Builder API",
+    "credentials": [],
+    "hosts": [
+      "singstat.gov.sg"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://data.gov.sg/open-data-licence",
+    "terms": "https://data.gov.sg/open-data-licence",
+    "license_note": "Covered data and derived analyses may be used commercially and redistributed with dataset, source, access-date and license notice. Check additional downstream and third-party restrictions.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "japan_statistics": {
+    "name": "Statistics Bureau of Japan",
+    "datasets": [
+      "Labour release dates"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "stat.go.jp"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.stat.go.jp/english/info/riyou.html",
+    "terms": "https://www.stat.go.jp/english/info/riyou.html",
+    "license_note": "Covered content requires credit and edited-data notice. Verify exceptions and third-party rights.",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "statcan": {
+    "name": "Statistics Canada",
+    "datasets": [
+      "Oil production and inventories",
+      "air traffic",
+      "indicator release calendar"
+    ],
+    "integration": "Scheduled WDS/CSV/HTML",
+    "credentials": [],
+    "hosts": [
+      "statcan.gc.ca"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.statcan.gc.ca/en/reference/licence",
+    "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+    "license_note": "Worldwide reuse and sale of eligible data or value-added products with accurate reproduction and source credit. Excludes uncovered third-party material.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "telegram": {
+    "name": "Telegram Bot API",
+    "datasets": [
+      "Outbound options-sync failure notifications"
+    ],
+    "integration": "Optional outbound delivery; no market-data ingestion",
+    "credentials": [],
+    "hosts": [
+      "api.telegram.org"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://core.telegram.org/bots/api",
+    "optional_credentials": [
+      "TELEGRAM_BOT_TOKEN",
+      "TELEGRAM_HOME_ALL_CHAT_ID"
+    ],
+    "status": "service",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "independent"}
+  },
+  "aogr": {
+    "name": "The American Oil & Gas Reporter",
+    "datasets": [
+      "Republished North American Baker Hughes rig count"
+    ],
+    "integration": "Historical provenance only",
+    "credentials": [],
+    "hosts": [
+      "aogr.com"
+    ],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.aogr.com/web-exclusives/us-rig-count",
+    "status": "retired",
+    "terms": "https://staging.aogr.com/about-us/terms-of-use",
+    "license_note": "Historical provenance only. No active collection or bundled history.",
+    "metadata_only": true,
+    "default_enabled": false,
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"}
+  },
+  "epdk": {
+    "name": "Türkiye EPDK",
+    "datasets": [
+      "Monthly petroleum-market reports and trade by partner"
+    ],
+    "integration": "Optional backfill and document parser",
+    "credentials": [],
+    "hosts": [
+      "epdk.gov.tr"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://www.epdk.gov.tr/",
+    "status": "optional",
+    "rights": {"automation": "unknown", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "license_note": "Monthly report index does not establish historical bulk PDF capture, parsing and storage rights. Verify each document and delivery channel."
+  },
+  "bea": {
+    "name": "U.S. Bureau of Economic Analysis",
+    "datasets": [
+      "NIPA real GDP and headline and core PCE price indices",
+      "Release schedule and dated NIPA editions"
+    ],
+    "integration": "Daily NIPA API with key; retained releases",
+    "credentials": [
+      "BEA_API_KEY"
+    ],
+    "hosts": [
+      "bea.gov"
+    ],
+    "classification": "VERIFIED_PERMITTED",
+    "official": "https://www.bea.gov/about/policies-and-information",
+    "terms": "https://www.bea.gov/help/faq/145",
+    "license_note": "BEA site information is public domain unless stated otherwise. Retain publisher and edition attribution.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "bls": {
+    "name": "U.S. Bureau of Labor Statistics",
+    "datasets": [
+      "CPI, core CPI, payrolls and unemployment rate",
+      "Release schedules and dated CPI and jobs editions"
+    ],
+    "integration": "Daily public flat files and registered API; retained releases",
+    "credentials": [
+      "BLS_API_KEY"
+    ],
+    "hosts": [
+      "bls.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.bls.gov/bls/linksite.htm",
+    "terms": "https://www.bls.gov/developers/termsOfService.htm",
+    "license_note": "The API terms require the BLS data and analysis disclaimer with uses of API data and request the access date. Use the registration-dependent quota and separately review non-BLS photographs and illustration rights.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "bsee": {
+    "name": "U.S. Bureau of Safety and Environmental Enforcement",
+    "datasets": [
+      "Gulf storm shut-ins and offshore outage notices"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "bsee.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.bsee.gov/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.bsee.gov/bsee/privacy-policy",
+    "license_note": "BSEE-authored shut-in data only. Exclude marked third-party material. No express bot grant inferred."
+  },
+  "bts": {
+    "name": "U.S. Bureau of Transportation Statistics",
+    "datasets": [
+      "U.S. airline passengers, freight and movements"
+    ],
+    "integration": "Scheduled Socrata API",
+    "credentials": [],
+    "hosts": [
+      "data.transportation.gov"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.bts.gov/",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://uscode.house.gov/us/usc/t17/s105/",
+    "license_note": "US federal work rule, limited to US copyright. BTS-origin Socrata observations only. Check source notes per indicator and platform throttling."
+  },
+  "census": {
+    "credential_health_rows": [
+      "Census"
+    ],
+    "name": "U.S. Census Bureau",
+    "datasets": [
+      "Petroleum imports and exports by commodity and partner",
+      "Retail sales, housing starts and permits, factory orders, business inventories and selected services revenue growth",
+      "Release schedule and dated retail and housing editions"
+    ],
+    "integration": "Scheduled trade API, Economic Indicators Time Series API and HTML",
+    "credentials": [
+      "CENSUS_API_KEY"
+    ],
+    "hosts": [
+      "census.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.census.gov/data/developers/guidance/api-user-guide.html",
+    "terms": "https://www.census.gov/data/developers/about/terms-of-service.html",
+    "license_note": "API permits services for retrieval, display and analysis. Preserve the API non-endorsement notice and separate attribution for modified data. Respect privacy and request limits.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "cftc": {
+    "name": "U.S. Commodity Futures Trading Commission",
+    "datasets": [
+      "Disaggregated futures-only and combined COT",
+      "Futures-only TFF currency and equity-index positioning",
+      "COMEX gold and silver Bank Participation futures and gross options"
+    ],
+    "integration": "Scheduled ZIP and public reporting",
+    "credentials": [],
+    "hosts": [
+      "cftc.gov"
+    ],
+    "classification": "VERIFIED_PERMITTED",
+    "official": "https://www.cftc.gov/WebPolicy/index.htm",
+    "terms": "https://www.cftc.gov/WebPolicy/index.htm",
+    "license_note": "Applies to CFTC-produced COT, FX and bank-participation material with source credit. ICE rows in combined series require separate clearance.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "dol": {
+    "name": "U.S. Department of Labor",
+    "datasets": [
+      "Seasonally adjusted initial unemployment insurance claims from weekly ETA releases",
+      "Weekly claims release schedule"
+    ],
+    "integration": "Scheduled PDF evidence and HTML schedule",
+    "credentials": [],
+    "hosts": [
+      "dol.gov",
+      "doleta.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.dol.gov/general/aboutdol/copyright",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.dol.gov/general/aboutdol/copyright",
+    "license_note": "ETA claims and calendar. Retain dated release provenance. Exclude marked third-party material. No express bot grant inferred."
+  },
+  "eia": {
+    "credential_health_rows": [
+      "EIA"
+    ],
+    "name": "U.S. Energy Information Administration",
+    "datasets": [
+      "Weekly petroleum balance and stocks",
+      "National and regional gas storage and monthly supply",
+      "EIA-930 hourly Lower 48 gas-fired electricity generation",
+      "petroleum company imports and PSM",
+      "international energy balances",
+      "STEO oil and gas editions and futures charts",
+      "spot benchmarks"
+    ],
+    "integration": "Scheduled API and report downloads",
+    "credentials": [
+      "EIA_API_KEY"
+    ],
+    "hosts": [
+      "eia.gov"
+    ],
+    "classification": "VERIFIED_PERMITTED",
+    "official": "https://www.eia.gov/about/copyrights_reuse.php",
+    "terms": "https://www.eia.gov/about/copyrights_reuse.php",
+    "license_note": "EIA-authored data may be reused and distributed. Credit EIA and the publication date and clear third-party material separately. API use and keys are governed by the separate API terms.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "usgs": {
+    "name": "U.S. Geological Survey",
+    "datasets": [
+      "Minerals statistics and palladium supply workbook"
+    ],
+    "integration": "Scheduled downloads",
+    "credentials": [],
+    "hosts": [
+      "sciencebase.gov",
+      "usgs.gov",
+      "d9-wret.s3.us-west-2.amazonaws.com"
+    ],
+    "classification": "VERIFIED_PERMITTED",
+    "official": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "license_note": "USGS-produced data are in the US public domain. Credit USGS, exclude third-party licensed content and retain the dataset edition.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "usitc": {
+    "name": "U.S. International Trade Commission",
+    "datasets": [
+      "HTS commodity-code reference used in petroleum trade configuration"
+    ],
+    "integration": "Selected HTS codes and mappings in config/petroleum_trade.json",
+    "credentials": [],
+    "hosts": [
+      "hts.usitc.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://hts.usitc.gov/",
+    "metadata_only": true,
+    "default_enabled": false,
+    "status": "bundled",
+    "rights": {"automation": "N/A", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "N/A"},
+    "terms": "https://uscode.house.gov/us/usc/t17/s105/",
+    "license_note": "US federal work rule, limited to US copyright. Selected statutory HTS lines and project mappings in petroleum_trade.json. See also 19 USC 1202."
+  },
+  "marad": {
+    "name": "U.S. Maritime Administration",
+    "datasets": [
+      "Maritime security advisories"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "maritime.dot.gov"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.maritime.dot.gov/msci-advisories",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://uscode.house.gov/us/usc/t17/s105/",
+    "license_note": "US federal work rule, limited to US copyright. MARAD-authored advisories only. Foreign and industry notices need separate review."
+  },
+  "nga": {
+    "name": "U.S. National Geospatial-Intelligence Agency",
+    "datasets": [
+      "Navigational warnings, maritime publications and security metadata"
+    ],
+    "integration": "Scheduled API/HTML and archived notices",
+    "credentials": [],
+    "hosts": [
+      "nga.mil"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://msi.nga.mil/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://uscode.house.gov/us/usc/t17/s105/",
+    "license_note": "US federal work rule, limited to US copyright. US-authored safety notices only. No blanket grant for foreign notices, chart products or systematic MSI use."
+  },
+  "tsa": {
+    "name": "U.S. Transportation Security Administration",
+    "datasets": [
+      "Daily checkpoint throughput"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "tsa.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.tsa.gov/travel/passenger-volumes",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://uscode.house.gov/us/usc/t17/s105/",
+    "license_note": "US federal work rule, limited to US copyright. TSA-produced passenger counts. No express HTML automation rule verified."
+  },
+  "treasury": {
+    "name": "U.S. Treasury Fiscal Data",
+    "datasets": [
+      "U.S. government gold reserve"
+    ],
+    "integration": "Scheduled public API",
+    "credentials": [],
+    "hosts": [
+      "fiscaldata.treasury.gov"
+    ],
+    "classification": "VERIFIED_PERMITTED",
+    "official": "https://fiscaldata.treasury.gov/api-documentation/",
+    "terms": "https://fiscaldata.treasury.gov/api-documentation/",
+    "license_note": "Fiscal Service API permits copying, adaptation, redistribution and commercial use. Keyless API. Cite the dataset and release. This applies to Fiscal Data, with other Treasury products reviewed separately.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "ofac": {
+    "name": "U.S. Treasury OFAC",
+    "datasets": [
+      "Vessel sanctions lists"
+    ],
+    "integration": "Optional tanker enrichment",
+    "credentials": [],
+    "hosts": [
+      "ofac.treasury.gov",
+      "sanctionslistservice.ofac.treas.gov"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://ofac.treasury.gov/sanctions-list-service",
+    "status": "optional",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://uscode.house.gov/us/usc/t17/s105/",
+    "license_note": "US federal work rule, limited to US copyright. OFAC-authored list entries only. Review third-party records and personal data."
+  },
+  "desnz": {
+    "name": "UK DESNZ",
+    "datasets": [
+      "Energy Trends petroleum production and stocks"
+    ],
+    "integration": "Scheduled HTML and spreadsheet",
+    "credentials": [],
+    "hosts": [
+      "assets.publishing.service.gov.uk"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.gov.uk/help/terms-conditions",
+    "license_note": "Preserve attribution and identify changes. Energy Trends section 3 spreadsheets, except credited third-party works."
+  },
+  "fcdo": {
+    "name": "UK FCDO Sanctions List",
+    "datasets": [
+      "Sanctioned vessels"
+    ],
+    "integration": "Optional tanker enrichment",
+    "credentials": [],
+    "hosts": [
+      "sanctionslist.fcdo.gov.uk"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+    "status": "optional",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"},
+    "terms": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+    "license_note": "Preserve attribution and identify changes. UK Sanctions List only. Check CSV notices and separate personal data restrictions."
+  },
+  "nsta": {
+    "name": "UK North Sea Transition Authority",
+    "datasets": [
+      "UKCS monthly production by field"
+    ],
+    "integration": "Scheduled ArcGIS service",
+    "credentials": [],
+    "hosts": [
+      "services-eu1.arcgis.com",
+      "nstauthority.co.uk"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.nstauthority.co.uk/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://www.nstauthority.co.uk/footer/terms-and-conditions/",
+    "license_note": "Accurate credited reuse of covered information. PPRS ArcGIS item dd38204275a04618ab7ddd00f87224e3 has no licenseInfo. Confirm application to service, submitted fields and bulk extraction."
+  },
+  "ons": {
+    "name": "UK Office for National Statistics",
+    "datasets": [
+      "Release timetable"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "ons.gov.uk"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.ons.gov.uk/help/terms-conditions",
+    "terms": "https://www.ons.gov.uk/help/terms-conditions",
+    "license_note": "Most ONS content is OGL, including published feed and cache use. Credit Crown copyright and ONS. Check third-party items and non-OGL exceptions.",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "ukmto": {
+    "name": "UKMTO / JMIC",
+    "datasets": [
+      "Maritime security advisories and incident notices"
+    ],
+    "integration": "Scheduled HTML",
+    "credentials": [],
+    "hosts": [
+      "ukmto.org"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.ukmto.org/",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "conditional", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"},
+    "terms": "https://www.ukmto.org/terms-and-conditions",
+    "license_note": "Preserve attribution and identify changes. Clause 20 covers UKMTO. Confirm JMIC authorship before retaining third-party notices."
+  },
+  "gdacs": {
+    "name": "UN / EU GDACS",
+    "datasets": [
+      "Disaster and cyclone alerts and exposure context"
+    ],
+    "integration": "Scheduled RSS/API",
+    "credentials": [],
+    "hosts": [
+      "gdacs.org"
+    ],
+    "classification": "UNVERIFIED",
+    "official": "https://www.gdacs.org/",
+    "terms": "https://www.gdacs.org/documents/2025/GDACS_Terms_of_use_Mar_25.pdf",
+    "license_note": "Check republication and upstream rights for hazards sourced from scientific and weather agencies. Preserve GDACS attribution and disclaimers and distinguish estimates from published observations.",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "independent"}
+  },
+  "comtrade": {
+    "credential_health_rows": [
+      "UN Comtrade"
+    ],
+    "name": "UN Statistics Division / UN Comtrade",
+    "datasets": [
+      "HS bilateral oil/product and metals flows",
+      "reporter and partner lookups"
+    ],
+    "integration": "Scheduled monthly/annual API and bounded backfills",
+    "hosts": [
+      "comtradeapi.un.org",
+      "comtradeplus.un.org",
+      "comtrade.un.org",
+      "unstats.un.org"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://uncomtrade.org/docs/policy-on-comtrade-data-use/",
+    "optional_credentials": [
+      "COMTRADE_API_KEY"
+    ],
+    "credentials": [],
+    "terms": "https://comtrade.un.org/en/license-agreement",
+    "license_note": "Reviewed 2026-12-24. The data use policy directs users to the API for automated extraction and allows internal use without permission. Sharing the data outside needs permission, with limited exceptions. License §5 has general wording against automated downloading without permission, which the more specific policy appears to address. Preview is for quick views.",
+    "status": "active",
+    "rights": {"automation": "unknown", "personal": "conditional", "trading": "unknown", "display": "conditional", "calculations": "conditional", "internal": "unknown", "retention": "unknown", "raw": "restricted", "derived": "restricted", "paid": "unknown", "source": "independent"}
+  },
+  "usda": {
+    "name": "USDA (FAS, NASS and OCE)",
+    "datasets": [
+      "WASDE forecasts",
+      "PSD balances",
+      "crop progress, export sales and optional Quick Stats"
+    ],
+    "integration": "Scheduled CSV/API with optional NASS API key",
+    "credentials": [],
+    "hosts": [
+      "usda.gov",
+      "usda.azureedge.us"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.usda.gov/policies-and-links",
+    "optional_credentials": [
+      "USDA_NASS_API_KEY"
+    ],
+    "terms": "https://www.nass.usda.gov/Data_and_Statistics/Citation_Request/",
+    "license_note": "NASS-produced public-domain information may be downloaded and reproduced with source acknowledgment. Check FAS/OCE holdings and incorporated third-party inputs per dataset and keep optional NASS API keys private.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "world_bank": {
+    "name": "World Bank",
+    "datasets": [
+      "Macro/economic indicators",
+      "commodity monthly Pink Sheet benchmarks"
+    ],
+    "integration": "Scheduled API and XLSX",
+    "credentials": [],
+    "hosts": [
+      "worldbank.org"
+    ],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://datacatalog.worldbank.org/public-licenses",
+    "terms": "https://datacatalog.worldbank.org/public-licenses",
+    "license_note": "CC BY 4.0 is the default for Bank-produced open data. Credit, indicate changes and verify every Pink Sheet or third-party series notice before redistribution.",
+    "status": "active",
+    "rights": {"automation": "conditional", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "independent"}
+  },
+  "x": {
+    "name": "X via Hermes",
+    "datasets": [
+      "Geopolitical/news evidence, subject to operator feed configuration"
+    ],
+    "integration": "Indirect only",
+    "credentials": [],
+    "hosts": [
+      "x.com"
+    ],
+    "classification": "UNKNOWN",
+    "official": "https://x.com/en/tos",
+    "status": "upstream",
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "unknown", "derived": "unknown", "paid": "unknown", "source": "N/A"}
+  },
+  "yahoo": {
+    "name": "Yahoo Finance",
+    "default_enabled": false,
+    "datasets": [
+      "Equity/ETF/index historical bars"
+    ],
+    "integration": "Unofficial fallback",
+    "credentials": [
+      "EQUITIES_YAHOO_PERMISSION_REF"
+    ],
+    "hosts": [
+      "finance.yahoo.com"
+    ],
+    "classification": "PROHIBITED_WITHOUT_GRANT",
+    "official": "https://finance.yahoo.com/",
+    "status": "optional",
+    "terms": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+    "license_note": "The unofficial chart endpoint requires authorization for automated collection. Commercial reuse and substitute archives are restricted. Upstream venue and index rights apply. The local permission reference is an operator declaration.",
+    "rights": {"automation": "restricted", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "restricted", "derived": "restricted", "paid": "restricted", "source": "independent"}
+  },
+  "anthropic": {
+    "name": "Anthropic API",
+    "datasets": [
+      "Model-generated Polymarket relevance and driver suggestions"
+    ],
+    "integration": "Optional classifier sends market questions and resolution rules via SDK",
+    "credentials": [
+      "ANTHROPIC_API_KEY"
+    ],
+    "hosts": [],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.anthropic.com/legal/commercial-terms",
+    "status": "service",
+    "metadata_only": true,
+    "default_enabled": false,
+    "terms": "https://www.anthropic.com/legal/commercial-terms",
+    "license_note": "Optional metered classifier. Customer input rights are required for Polymarket rules and prompts. Output terms and use policies apply and input license and privacy obligations survive.",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "independent"}
+  },
+  "fred": {
+    "name": "FRED (St. Louis Fed)",
+    "datasets": [
+      "Retained macro, benchmark and market series"
+    ],
+    "integration": "Retired API; legacy storage reads and reference links",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://fred.stlouisfed.org/",
+    "status": "retired",
+    "metadata_only": true,
+    "default_enabled": false,
+    "terms": null,
+    "license_note": "Historical provenance only. No active collection or bundled history.",
+    "related_sources": [
+      "us_macro"
+    ],
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"}
+  },
+  "alfred": {
+    "name": "ALFRED (St. Louis Fed)",
+    "datasets": [
+      "Retained point-in-time macro vintages"
+    ],
+    "integration": "Retired API; historical provenance",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://alfred.stlouisfed.org/",
+    "status": "retired",
+    "metadata_only": true,
+    "default_enabled": false,
+    "terms": null,
+    "license_note": "Historical provenance only. No active collection or bundled history.",
+    "related_sources": [
+      "publisher_vintages"
+    ],
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"}
+  },
+  "opra": {
+    "name": "Options Price Reporting Authority",
+    "datasets": [
+      "Listed US equity options quotes"
+    ],
+    "integration": "Upstream via broker feeds where entitled",
+    "credentials": [],
+    "hosts": [],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.opraplan.com/",
+    "status": "upstream",
+    "metadata_only": true,
+    "default_enabled": false,
+    "terms": "https://www.opraplan.com/access-quiz",
+    "license_note": "Current and historical definitions, professional status and upstream vendor rights matter. Some OPRA riders allow historical distribution, while IBKR separately prohibits redistribution of its API bars and quotes.",
+    "related_sources": [
+      "equity_options"
+    ],
+    "rights": {"automation": "N/A", "personal": "unknown", "trading": "unknown", "display": "unknown", "calculations": "unknown", "internal": "unknown", "retention": "unknown", "raw": "restricted", "derived": "restricted", "paid": "unknown", "source": "N/A"}
+  },
+  "caas": {
+    "name": "Civil Aviation Authority of Singapore",
+    "datasets": [
+      "Changi Airport aircraft departures (M650031)"
+    ],
+    "integration": "Upstream publisher via SingStat Table Builder",
+    "credentials": [],
+    "hosts": [],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://www.caas.gov.sg/",
+    "status": "upstream",
+    "metadata_only": true,
+    "default_enabled": false,
+    "related_sources": [
+      "aviation_activity"
+    ],
+    "terms": "https://data.gov.sg/open-data-licence",
+    "license_note": "Use for the covered M650031 statistics via SingStat. Credit the dataset, publisher, access date and license. No third-party or personal data rights and no downstream sublicense beyond the grant.",
+    "rights": {"automation": "N/A", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "N/A"}
+  },
+  "reuters": {
+    "name": "Reuters via Kitco",
+    "datasets": [
+      "Issuer earnings timing evidence"
+    ],
+    "integration": "Fixed link in earnings configuration",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.reuters.com/",
+    "status": "reference",
+    "metadata_only": true,
+    "default_enabled": false,
+    "related_sources": [
+      "equity_company_research"
+    ],
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "statistics_estonia": {
+    "name": "Statistics Estonia",
+    "datasets": [
+      "Intrastat methodology and reporting definitions"
+    ],
+    "integration": "Fixed reference in petroleum trade configuration",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.stat.ee/en",
+    "status": "reference",
+    "metadata_only": true,
+    "default_enabled": false,
+    "related_sources": [
+      "petroleum_trade"
+    ],
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "apeda": {
+    "name": "India APEDA",
+    "datasets": [
+      "Bilateral trade lookup reference"
+    ],
+    "integration": "Operator trade configuration references APEDA",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://apeda.gov.in/",
+    "status": "reference",
+    "metadata_only": true,
+    "default_enabled": false,
+    "related_sources": [
+      "petroleum_trade"
+    ],
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "crea": {
+    "name": "Centre for Research on Energy and Clean Air",
+    "datasets": [
+      "Russia Fossil Tracker methodology"
+    ],
+    "integration": "Fixed shipping methodology reference",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.russiafossiltracker.com/methodology/",
+    "status": "reference",
+    "metadata_only": true,
+    "default_enabled": false,
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "imo": {
+    "name": "International Maritime Organization",
+    "datasets": [
+      "Shipping definitions and knowledge centre"
+    ],
+    "integration": "Fixed shipping methodology reference",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.imo.org/",
+    "status": "reference",
+    "metadata_only": true,
+    "default_enabled": false,
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "world_gold_council": {
+    "name": "World Gold Council",
+    "datasets": [
+      "Official gold reserve dataset"
+    ],
+    "integration": "Outbound link from metals research UI",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.gold.org/goldhub/data/gold-reserves-by-country",
+    "status": "reference",
+    "metadata_only": true,
+    "default_enabled": false,
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "silver_institute": {
+    "name": "The Silver Institute",
+    "datasets": [
+      "World Silver Survey"
+    ],
+    "integration": "Outbound link from metals research UI",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://silverinstitute.org/all-world-silver-surveys-2025/",
+    "status": "reference",
+    "metadata_only": true,
+    "default_enabled": false,
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Citation only. No provider data collected by this link."
+  },
+  "ecmwf": {
+    "name": "ECMWF",
+    "datasets": [
+      "Historical IFS forecast files from a previous installation"
+    ],
+    "integration": "Prior project weather provenance; no enabled collector",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://www.ecmwf.int/en/forecasts/access-forecasts/ordering",
+    "status": "retired",
+    "metadata_only": true,
+    "default_enabled": false,
+    "terms": "https://www.ecmwf.int/en/forecasts/access-forecasts/ordering",
+    "license_note": "Historical provenance only. No active collection or bundled history.",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"}
+  },
+  "open_meteo": {
+    "name": "Open-Meteo",
+    "datasets": [
+      "Historical weather model/API candidate reference"
+    ],
+    "integration": "Weather source qualification documentation",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://open-meteo.com/en/terms",
+    "status": "reference",
+    "metadata_only": true,
+    "default_enabled": false,
+    "terms": "https://open-meteo.com/en/terms",
+    "license_note": "Citation only. No provider data collected by this link.",
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"}
+  },
+  "un_m49": {
+    "name": "UN Statistics Division M49",
+    "datasets": [
+      "Country and area classification and codes"
+    ],
+    "integration": "Previous country compilation superseded by Unicode CLDR 48",
+    "credentials": [],
+    "hosts": [],
+    "classification": "NOT_APPLICABLE",
+    "official": "https://unstats.un.org/unsd/methodology/m49/",
+    "status": "retired",
+    "metadata_only": true,
+    "default_enabled": false,
+    "rights": {"automation": "N/A", "personal": "N/A", "trading": "N/A", "display": "N/A", "calculations": "N/A", "internal": "N/A", "retention": "N/A", "raw": "N/A", "derived": "N/A", "paid": "N/A", "source": "N/A"},
+    "license_note": "Former direct compilation replaced by a build from CLDR 48. UN website terms do not establish wholesale adaptation and redistribution rights."
+  },
+  "unicode_cldr": {
+    "name": "Unicode CLDR",
+    "datasets": [
+      "Country identifiers and region mapping",
+      "Turkish territory display names"
+    ],
+    "integration": "config/countries.json and config/epdk_countries.json",
+    "credentials": [],
+    "hosts": [],
+    "classification": "PERMISSION_OR_CONDITIONS",
+    "official": "https://unicode.org/reports/tr35/",
+    "status": "bundled",
+    "metadata_only": true,
+    "default_enabled": false,
+    "terms": "https://www.unicode.org/license.txt",
+    "license_note": "CLDR 48 territory codes, containment and names plus Turkish EPDK lookup. Preserve config/licenses/CLDR-48.txt and config/CLDR-LICENSE.txt.",
+    "rights": {"automation": "N/A", "personal": "conditional", "trading": "conditional", "display": "conditional", "calculations": "conditional", "internal": "conditional", "retention": "conditional", "raw": "conditional", "derived": "conditional", "paid": "conditional", "source": "N/A"}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "initial_days": 30,
+  "revision_days": 30,
+  "chunk_days": 7,
+  "page_size": 1000,
+  "max_pages": 100,
+  "zones_file": "config/gfw_zones.json",
+  "products": {
+    "port_visits": {
+      "dataset": "public-global-port-visits-events:latest",
+      "delay_hours": 96
+    },
+    "ais_presence": {
+      "dataset": "public-global-presence:latest",
+      "delay_hours": 96
+    },
+    "sar_matched": {
+      "dataset": "public-global-sar-presence:latest",
+      "delay_hours": 120
+    },
+    "sar_unmatched": {
+      "dataset": "public-global-sar-presence:latest",
+      "delay_hours": 120
+    }
+  },
+  "report_poll_attempts": 6,
+  "report_poll_seconds": 5,
+  "history_start": "2025-09-01",
+  "max_chunks": 4
+}

@@ -1,0 +1,25 @@
+{
+  "version": "physical-disruption-v4",
+  "window_days": 7,
+  "baseline_days": 56,
+  "minimum_baseline_days": 28,
+  "minimum_current_days": 5,
+  "freshness_days": 14,
+  "official_freshness_days": 30,
+  "normal_ratio": 0.8,
+  "arrival_settle_days": 3,
+  "assets": [
+    {
+      "id": "sa_east_west_pipeline",
+      "name": "Saudi East-West Pipeline / Petroline",
+      "port_id": "port570",
+      "zone_id": "yanbu_crude_terminal",
+      "roi_ids": [
+        "yanbu_crude_terminal",
+        "yanbu_anchorage"
+      ],
+      "official_subject_pattern": "(?:the\\s+)?(?:saudi\\s+)?(?:east[-\u2013\u2014 ]west pipeline|petroline)",
+      "gfw_zone_sha256": "d75d00c57b5766ee491d423831a46480eb5c0ab227d290197ef582516675c271"
+    }
+  ]
+}

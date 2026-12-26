@@ -1,0 +1,140 @@
+{
+  "_comment": "Global Supply & Demand Intelligence (SUPPLY_DEMAND_INTELLIGENCE.md). The global balance uses one EIA STEO release at a time: world supply, world consumption, their components and the reported stock changes all come from the same release, so its identities close exactly. Country, region and group codes below are a reviewed mapping of STEO tables 3a-3e; every grouping is checked against the release's own published total and dropped with a warning when it does not reconcile. Other sources (EIA International, OPEC MOMR, JODI) are compared, never added into these totals.",
+  "steo": {
+    "world_supply": "papr_world",
+    "world_demand": "patc_world",
+    "stock_change": {"world": "t3_stchange_world", "us": "t3_stchange_us", "other_oecd": "t3_stchange_ooecd", "residual": "t3_stchange_noecd"},
+    "oecd_stocks": "pasc_oecd_t3",
+    "spare_capacity": "cops_opec",
+    "opec_crude_capacity": "copc_opec",
+    "opec_crude": "copr_opec",
+    "groups": [
+      {"id": "opec", "label": "OPEC", "code": "papr_opec", "note": "OPEC membership as defined in the release's table notes."},
+      {"id": "non_opec", "label": "Non-OPEC", "code": "papr_nonopec"},
+      {"id": "opecplus", "label": "OPEC+", "code": "papr_opecplus", "note": "OPEC members subject to the agreements plus the other participants named in table 3c."},
+      {"id": "opecplus_opec", "label": "OPEC members subject to OPEC+ agreements", "code": "papr_opecplus_opec"},
+      {"id": "opecplus_other", "label": "Other OPEC+ participants", "code": "papr_opecplus_other"},
+      {"id": "non_opecplus_xus", "label": "Non-OPEC+ excluding United States", "code": "papr_nonopecplus_xus"},
+      {"id": "us", "label": "United States", "code": "papr_us"}
+    ],
+    "supply_regions": [
+      {"id": "opec", "label": "OPEC", "code": "papr_opec"},
+      {"id": "north_america", "label": "North America (non-OPEC)", "code": "t3b_papr_r01"},
+      {"id": "central_south_america", "label": "Central & South America (non-OPEC)", "code": "t3b_papr_r02"},
+      {"id": "europe", "label": "Europe (non-OPEC)", "code": "t3b_papr_r03"},
+      {"id": "eurasia", "label": "Eurasia (non-OPEC)", "code": "t3b_papr_r04"},
+      {"id": "middle_east", "label": "Middle East (non-OPEC)", "code": "t3b_papr_r05"},
+      {"id": "africa", "label": "Africa (non-OPEC)", "code": "t3b_papr_r06"},
+      {"id": "asia_oceania", "label": "Asia & Oceania (non-OPEC)", "code": "t3b_papr_r07"}
+    ],
+    "producers": [
+      {"iso2": "DZ", "name": "Algeria", "liquids": "papr_ag", "crude": "copr_ag", "region": "opec", "opec": true, "opecplus": "subject", "momr": "Algeria"},
+      {"iso2": "CG", "name": "Congo (Brazzaville)", "liquids": "papr_cf", "crude": "copr_cf", "region": "opec", "opec": true, "opecplus": "subject", "momr": "Congo"},
+      {"iso2": "GQ", "name": "Equatorial Guinea", "liquids": "papr_ek", "crude": "copr_ek", "region": "opec", "opec": true, "opecplus": "subject", "momr": "Equatorial Guinea"},
+      {"iso2": "GA", "name": "Gabon", "liquids": "papr_gb", "crude": "copr_gb", "region": "opec", "opec": true, "opecplus": "subject", "momr": "Gabon"},
+      {"iso2": "IR", "name": "Iran", "liquids": "papr_ir", "crude": "copr_ir", "region": "opec", "opec": true, "opecplus": "exempt", "momr": "Iran"},
+      {"iso2": "IQ", "name": "Iraq", "liquids": "papr_iz", "crude": "copr_iz", "region": "opec", "opec": true, "opecplus": "subject", "momr": "Iraq"},
+      {"iso2": "KW", "name": "Kuwait", "liquids": "papr_ku", "crude": "copr_ku", "region": "opec", "opec": true, "opecplus": "subject", "momr": "Kuwait"},
+      {"iso2": "LY", "name": "Libya", "liquids": "papr_ly", "crude": "copr_ly", "region": "opec", "opec": true, "opecplus": "exempt", "momr": "Libya"},
+      {"iso2": "NG", "name": "Nigeria", "liquids": "papr_ni", "crude": "copr_ni", "region": "opec", "opec": true, "opecplus": "subject", "momr": "Nigeria"},
+      {"iso2": "SA", "name": "Saudi Arabia", "liquids": "papr_sa", "crude": "copr_sa", "region": "opec", "opec": true, "opecplus": "subject", "momr": "Saudi Arabia"},
+      {"iso2": "VE", "name": "Venezuela", "liquids": "papr_ve", "crude": "copr_ve", "region": "opec", "opec": true, "opecplus": "exempt", "momr": "Venezuela"},
+      {"iso2": "CA", "name": "Canada", "liquids": "papr_ca", "region": "north_america", "opec": false, "opecplus": null},
+      {"iso2": "MX", "name": "Mexico", "liquids": "papr_mx", "crude": "copr_mx", "region": "north_america", "opec": false, "opecplus": "other", "momr": "Mexico"},
+      {"iso2": "US", "name": "United States", "liquids": "papr_us", "crude": "coprpus", "region": "north_america", "opec": false, "opecplus": null},
+      {"iso2": "AR", "name": "Argentina", "liquids": "papr_ar", "region": "central_south_america", "opec": false, "opecplus": null},
+      {"iso2": "BR", "name": "Brazil", "liquids": "papr_br", "region": "central_south_america", "opec": false, "opecplus": null},
+      {"iso2": "CO", "name": "Colombia", "liquids": "papr_co", "region": "central_south_america", "opec": false, "opecplus": null},
+      {"iso2": "GY", "name": "Guyana", "liquids": "papr_gy", "region": "central_south_america", "opec": false, "opecplus": null},
+      {"iso2": "NO", "name": "Norway", "liquids": "papr_no", "region": "europe", "opec": false, "opecplus": null},
+      {"iso2": "GB", "name": "United Kingdom", "liquids": "papr_uk", "region": "europe", "opec": false, "opecplus": null},
+      {"iso2": "AZ", "name": "Azerbaijan", "liquids": "papr_aj", "crude": "copr_aj", "region": "eurasia", "opec": false, "opecplus": "other", "momr": "Azerbaijan"},
+      {"iso2": "KZ", "name": "Kazakhstan", "liquids": "papr_kz", "crude": "copr_kz", "region": "eurasia", "opec": false, "opecplus": "other", "momr": "Kazakhstan"},
+      {"iso2": "RU", "name": "Russia", "liquids": "papr_rs", "crude": "copr_rs", "region": "eurasia", "opec": false, "opecplus": "other", "momr": "Russia"},
+      {"iso2": "OM", "name": "Oman", "liquids": "papr_mu", "crude": "copr_mu", "region": "middle_east", "opec": false, "opecplus": "other", "momr": "Oman"},
+      {"iso2": "QA", "name": "Qatar", "liquids": "papr_qa", "region": "middle_east", "opec": false, "opecplus": null},
+      {"iso2": "AE", "name": "United Arab Emirates", "liquids": "papr_tc", "region": "middle_east", "opec": false, "opecplus": null, "momr": "United Arab Emirates"},
+      {"iso2": "BH", "name": "Bahrain", "liquids": "papr_ba", "crude": "copr_ba", "region": "middle_east", "opec": false, "opecplus": "other", "momr": "Bahrain"},
+      {"iso2": "AO", "name": "Angola", "liquids": "papr_ao", "region": "africa", "opec": false, "opecplus": null},
+      {"iso2": "EG", "name": "Egypt", "liquids": "papr_eg", "region": "africa", "opec": false, "opecplus": null},
+      {"iso2": "SS", "name": "South Sudan", "liquids": "papr_od", "crude": "copr_od", "region": "africa", "opec": false, "opecplus": "other", "momr": "South Sudan"},
+      {"iso2": "SD", "name": "Sudan", "liquids": "papr_su", "crude": "copr_su", "region": "africa", "opec": false, "opecplus": "other", "momr": "Sudan"},
+      {"iso2": "CN", "name": "China", "liquids": "papr_ch", "region": "asia_oceania", "opec": false, "opecplus": null},
+      {"iso2": "IN", "name": "India", "liquids": "papr_in", "region": "asia_oceania", "opec": false, "opecplus": null},
+      {"iso2": "ID", "name": "Indonesia", "liquids": "papr_id", "region": "asia_oceania", "opec": false, "opecplus": null},
+      {"iso2": "MY", "name": "Malaysia", "liquids": "papr_my", "crude": "copr_my", "region": "asia_oceania", "opec": false, "opecplus": "other", "momr": "Malaysia"},
+      {"iso2": "BN", "name": "Brunei", "liquids": "papr_bx", "crude": "copr_bx", "region": "asia_oceania", "opec": false, "opecplus": "other", "momr": "Brunei"}
+    ],
+    "demand_components": {
+      "_comment": "Table 3a splits world consumption into eleven non-overlapping parts. Four of them contain a separately published country (table 3e); that country is shown on its own and the rest of its part as 'excluding' it, by subtraction within the same release.",
+      "oecd": "patc_oecd",
+      "non_oecd": "patc_non_oecd",
+      "parts": [
+        {"id": "us", "label": "United States", "code": "patc_us", "bloc": "oecd"},
+        {"id": "ca", "label": "Canada", "code": "patc_ca", "bloc": "oecd"},
+        {"id": "oecd_europe", "label": "OECD Europe", "code": "patc_oecd_europe", "bloc": "oecd"},
+        {"id": "jp", "label": "Japan", "code": "patc_ja", "bloc": "oecd"},
+        {"id": "us_territories", "label": "U.S. Territories", "code": "patc_ust", "bloc": "oecd"},
+        {"id": "other_oecd", "label": "Other OECD", "code": "patc_other_oecd", "bloc": "oecd", "split": {"id": "mx", "label": "Mexico", "code": "patc_mx"}},
+        {"id": "cn", "label": "China", "code": "patc_ch", "bloc": "non_oecd"},
+        {"id": "eurasia", "label": "Eurasia", "code": "patc_fsu", "bloc": "non_oecd", "split": {"id": "ru", "label": "Russia", "code": "patc_rs"}},
+        {"id": "non_oecd_europe", "label": "Non-OECD Europe", "code": "patc_nonoecd_europe", "bloc": "non_oecd"},
+        {"id": "other_asia", "label": "Other Asia", "code": "patc_other_asia", "bloc": "non_oecd", "split": {"id": "in", "label": "India", "code": "patc_in"}},
+        {"id": "other_non_oecd", "label": "Other non-OECD", "code": "patc_other_nonoecd", "bloc": "non_oecd", "split": {"id": "br", "label": "Brazil", "code": "patc_br"}}
+      ],
+      "regions": [
+        {"id": "north_america", "label": "North America", "code": "patc_r01"},
+        {"id": "central_south_america", "label": "Central & South America", "code": "patc_r02"},
+        {"id": "europe", "label": "Europe", "code": "patc_r03"},
+        {"id": "eurasia", "label": "Eurasia", "code": "patc_r04"},
+        {"id": "middle_east", "label": "Middle East", "code": "patc_r05"},
+        {"id": "africa", "label": "Africa", "code": "patc_r06"},
+        {"id": "asia_oceania", "label": "Asia & Oceania", "code": "patc_r07"}
+      ]
+    }
+  },
+  "eia_international": {
+    "_comment": "Monthly production from the energy catalog. World is EIA's published aggregate (WORL); it is compared with the sum of countries, never replaced by it.",
+    "definitions": {
+      "total_liquids": {"label": "Total petroleum and other liquids", "world": "INTL/53/1/WORL/TBPD"},
+      "crude_and_condensate": {"label": "Crude oil including lease condensate", "world": "INTL/57/1/WORL/TBPD"}
+    },
+    "default_definition": "total_liquids"
+  },
+  "comparisons": {
+    "_comment": "Crude production definitions by source. Differences between sources are shown with these notes; they are not errors and no source is adjusted to match another.",
+    "crude_sources": [
+      {"id": "eia_international", "label": "EIA International", "definition": "Crude oil including lease condensate (product 57)."},
+      {"id": "steo", "label": "EIA STEO", "definition": "Crude oil production (table 3d); EIA notes the crude/other-liquids split can be inconsistent between countries."},
+      {"id": "opec_secondary", "label": "OPEC secondary sources", "definition": "Crude oil excluding condensate, average of secondary-source estimates (MOMR)."},
+      {"id": "opec_direct", "label": "OPEC direct communication", "definition": "Crude oil as reported by the country to OPEC (MOMR). Footnoted cells are excluded."},
+      {"id": "jodi", "label": "JODI", "definition": "Crude oil production as submitted to JODI; condensate treatment varies by country."}
+    ],
+    "not_compared": [
+      {"label": "OPEC total vs EIA STEO OPEC total", "reason": "Membership differs: the OPEC MOMR table and the EIA STEO table notes list different member countries, so the totals measure different groups."},
+      {"label": "OPEC non-DoC liquids vs EIA non-OPEC supply", "reason": "Non-DoC excludes every Declaration of Cooperation participant; non-OPEC includes Russia, Kazakhstan, Mexico and the other non-OPEC DoC countries."},
+      {"label": "A world total built from JODI countries", "reason": "JODI reporting coverage changes by country and month, and crude definitions differ; summing reporters would understate the world and shift with coverage."},
+      {"label": "EIA International world consumption", "reason": "Monthly consumption is numeric for only a handful of countries in the stored data, so no world monthly demand can be formed from it."}
+    ]
+  },
+  "thresholds": {
+    "history_years": 10,
+    "seasonal_years": 5,
+    "significant_percentile": 80,
+    "magnitude_scale_kbd": 500,
+    "tier_high": 60,
+    "tier_medium": 35,
+    "country_min_change_kbd": 50,
+    "direction_min_kbd": 150,
+    "steo_stale_days": 45,
+    "eia_international_stale_days": 180,
+    "opec_stale_days": 65,
+    "jodi_stale_days": 120,
+    "reconcile_tolerance_kbd": 15,
+    "revision_settled_months": 12,
+    "revision_window_years": 5,
+    "balance_months": 24,
+    "forecast_months": 3,
+    "top_contributors": 6
+  }
+}

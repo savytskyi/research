@@ -1,0 +1,27 @@
+{
+  "dataset": "data/clean/cftc/cl_nymex.csv",
+  "market": "NYMEX WTI crude oil (CFTC 067651), disaggregated futures-only, managed money",
+  "horizons": [5, 10, 20, 60, 120],
+  "vol_window": 60,
+  "vol_short": 20,
+  "vol_long": 252,
+  "price_max_lag_days": 3,
+  "max_gap_days": 8,
+  "state_window": 156,
+  "state_min": 52,
+  "train_weeks": 260,
+  "min_train_weeks": 156,
+  "inner_validation_weeks": 52,
+  "lambdas": [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0],
+  "band_residuals": 104,
+  "min_band_residuals": 52,
+  "bands": [0.8, 0.95],
+  "dm_lag": 4,
+  "nonlinear": {
+    "rounds": 150,
+    "learning_rate": 0.05,
+    "min_leaf": 20,
+    "refit_every": 4
+  },
+  "scenario_weekly_sd": [-2, -1, 0, 1, 2]
+}

@@ -1,0 +1,16 @@
+{
+  "daily_item_id": "83b1bbc7b3354c5fb1f40673bb8f852e",
+  "ports_item_id": "acc668d199d1472abaaf2467133d4ca4",
+  "revision_days": 90,
+  "freshness_days": 14,
+  "ports": [
+    {"port_id":"port570", "port_name":"Yanbu (King Fahd Port)", "iso3":"SAU", "region_id":"saudi_red_sea"},
+    {"port_id":"port1408", "port_name":"Yanbu (Yanbu city)", "iso3":"SAU", "region_id":"saudi_red_sea"},
+    {"port_id":"port1091", "port_name":"Ras Tanura", "iso3":"SAU", "region_id":"saudi_gulf"},
+    {"port_id":"port526", "port_name":"Juaymah", "iso3":"SAU", "region_id":"saudi_gulf"}
+  ],
+  "comparisons": [
+    {"name":"yanbu_king_fahd_vs_ras_tanura", "left":["port570"], "right":["port1091"]},
+    {"name":"monitored_saudi_red_sea_vs_gulf", "left":["port570","port1408"], "right":["port1091","port526"]}
+  ]
+}

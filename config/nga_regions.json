@@ -1,0 +1,253 @@
+{
+  "version": "nga-regions-v2",
+  "method": "Approximate monitoring rectangles (west,south,east,north); inclusive point matching. Explicit boundary-delimited place names are a separate match basis. These are context areas, not shipping-lane or infrastructure boundaries. The Mediterranean coordinate area excludes the Black Sea monitoring rectangle.",
+  "regions": [
+    {
+      "id": "hormuz",
+      "name": "Strait of Hormuz",
+      "bbox": [
+        55.5,
+        25.5,
+        57.5,
+        27.5
+      ],
+      "aliases": [
+        "STRAIT OF HORMUZ",
+        "HORMUZ STRAIT"
+      ],
+      "oil_context": [
+        "Strait of Hormuz oil transit"
+      ]
+    },
+    {
+      "id": "gulf_oman",
+      "name": "Gulf of Oman",
+      "bbox": [
+        56,
+        22,
+        61,
+        26.5
+      ],
+      "aliases": [
+        "GULF OF OMAN"
+      ],
+      "oil_context": [
+        "Fujairah export and storage route",
+        "Hormuz approaches"
+      ]
+    },
+    {
+      "id": "red_sea",
+      "name": "Red Sea",
+      "bbox": [
+        32,
+        12,
+        44,
+        30
+      ],
+      "aliases": [
+        "RED SEA"
+      ],
+      "oil_context": [
+        "Yanbu export route",
+        "Suez\u2013Bab el-Mandeb corridor"
+      ]
+    },
+    {
+      "id": "bab_el_mandeb",
+      "name": "Bab el-Mandeb",
+      "bbox": [
+        42,
+        12,
+        44,
+        13.5
+      ],
+      "aliases": [
+        "BAB EL MANDEB",
+        "BAB AL MANDEB"
+      ],
+      "oil_context": [
+        "Bab el-Mandeb oil transit"
+      ]
+    },
+    {
+      "id": "gulf_aden",
+      "name": "Gulf of Aden",
+      "bbox": [
+        43,
+        10,
+        52,
+        16
+      ],
+      "aliases": [
+        "GULF OF ADEN"
+      ],
+      "oil_context": [
+        "Red Sea tanker approaches"
+      ]
+    },
+    {
+      "id": "black_sea",
+      "name": "Black Sea",
+      "bbox": [
+        27,
+        40.5,
+        42,
+        47
+      ],
+      "aliases": [
+        "BLACK SEA"
+      ],
+      "oil_context": [
+        "CPC and Novorossiysk export routes",
+        "Turkish Straits approaches"
+      ]
+    },
+    {
+      "id": "mediterranean",
+      "name": "Mediterranean oil routes",
+      "bbox": [
+        -6,
+        30,
+        36.5,
+        46
+      ],
+      "aliases": [
+        "MEDITERRANEAN",
+        "MEDITERRANEAN SEA"
+      ],
+      "oil_context": [
+        "Libyan export routes",
+        "Suez and SUMED approaches",
+        "Mediterranean tanker transit"
+      ],
+      "excluded_bboxes": [
+        [
+          27,
+          40.5,
+          42,
+          47
+        ]
+      ]
+    },
+    {
+      "id": "suez",
+      "name": "Suez Canal",
+      "bbox": [
+        32,
+        29.5,
+        33,
+        31.5
+      ],
+      "aliases": [
+        "SUEZ CANAL",
+        "GULF OF SUEZ"
+      ],
+      "oil_context": [
+        "Suez Canal and SUMED context"
+      ]
+    },
+    {
+      "id": "turkish_straits",
+      "name": "Turkish Straits",
+      "bbox": [
+        26,
+        39.8,
+        30,
+        41.5
+      ],
+      "aliases": [
+        "BOSPORUS",
+        "BOSPHORUS",
+        "DARDANELLES"
+      ],
+      "oil_context": [
+        "Black Sea oil export transit"
+      ]
+    },
+    {
+      "id": "malacca",
+      "name": "Malacca and Singapore Straits",
+      "bbox": [
+        98,
+        0,
+        105,
+        6.5
+      ],
+      "aliases": [
+        "MALACCA STRAIT",
+        "STRAIT OF MALACCA",
+        "SINGAPORE STRAIT"
+      ],
+      "oil_context": [
+        "Asian oil import transit"
+      ]
+    },
+    {
+      "id": "gibraltar",
+      "name": "Strait of Gibraltar",
+      "bbox": [
+        -6.5,
+        35,
+        -4.5,
+        37
+      ],
+      "aliases": [
+        "STRAIT OF GIBRALTAR"
+      ],
+      "oil_context": [
+        "Atlantic\u2013Mediterranean oil transit"
+      ]
+    },
+    {
+      "id": "panama",
+      "name": "Panama Canal",
+      "bbox": [
+        -80,
+        8.5,
+        -79,
+        9.7
+      ],
+      "aliases": [
+        "PANAMA CANAL"
+      ],
+      "oil_context": [
+        "Panama petroleum transit"
+      ]
+    },
+    {
+      "id": "cape_good_hope",
+      "name": "Cape of Good Hope",
+      "bbox": [
+        15,
+        -36,
+        22,
+        -32
+      ],
+      "aliases": [
+        "CAPE OF GOOD HOPE"
+      ],
+      "oil_context": [
+        "Alternative tanker route around Africa"
+      ]
+    },
+    {
+      "id": "danish_straits",
+      "name": "Danish Straits",
+      "bbox": [
+        9,
+        54,
+        13.5,
+        58
+      ],
+      "aliases": [
+        "GREAT BELT",
+        "LITTLE BELT",
+        "ORESUND"
+      ],
+      "oil_context": [
+        "Baltic oil export transit"
+      ]
+    }
+  ]
+}

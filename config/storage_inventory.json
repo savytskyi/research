@@ -1,0 +1,32 @@
+{
+  "_doc": "Persistent storage outside the managed databases (config/storage.json) and plugins (their own registry). Paths are '<base>:<relative path>' and may contain wildcards; the longest match wins. A file matching no row is reported as unclassified and backed up as authoritative. Kinds: authoritative, derived, configuration, secret, temporary. Only authoritative files are copied by a full backup; configuration and secrets travel in the configuration bundle.",
+  "bases": {
+    "state": "Application state, checkpoints and cursors",
+    "data": "Collected files and research datasets",
+    "reports": "Published reports",
+    "flow": "Live crypto trades and order books",
+    "archive": "Bulk archives under the archive directory"
+  },
+  "components": [
+    {"id": "checkpoints", "name": "Collection checkpoints and source state", "owner": "Collectors", "kind": "authoritative", "paths": ["state:*"], "loss": "Collectors repeat historical backfills and lose publisher change evidence."},
+    {"id": "raw-evidence", "name": "Original publisher files", "owner": "Collectors", "kind": "authoritative", "paths": ["data:raw"], "loss": "Publisher vintages that were replaced upstream cannot be downloaded again."},
+    {"id": "clean-data", "name": "Normalized collected data", "owner": "Collectors", "kind": "authoritative", "paths": ["data:clean"], "loss": "Rebuildable only where the raw file was kept."},
+    {"id": "research-data", "name": "Research datasets and assessments", "owner": "Research", "kind": "authoritative", "paths": ["data:derived", "data:model", "data:trading_signals", "data:market_intelligence"], "loss": "Point-in-time assessments record what was known then and cannot be recalculated."},
+    {"id": "energy-objects", "name": "Energy publications", "owner": "Energy", "kind": "authoritative", "paths": ["data:energy"], "loss": "Inputs of saved assessments."},
+    {"id": "other-data", "name": "Other collected data", "owner": "Collectors", "kind": "authoritative", "paths": ["data:*"], "loss": "Unknown. Treated as irreplaceable."},
+    {"id": "reports", "name": "Reports", "owner": "Research", "kind": "authoritative", "paths": ["reports:*"], "loss": "Published reports and their history."},
+    {"id": "crypto-flow", "name": "Crypto trades and order books", "owner": "Crypto", "kind": "authoritative", "paths": ["flow:*"], "loss": "Live order books cannot be downloaded again."},
+    {"id": "crypto-backfill", "name": "Crypto history archive", "owner": "Crypto", "kind": "authoritative", "paths": ["archive:crypto-backfill"], "loss": "Repeated historical backfill."},
+    {"id": "depth-mirror", "name": "Market depth mirror", "owner": "Market Depth", "kind": "authoritative", "paths": ["archive:*-mirror"], "loss": "Recorded depth sessions cannot be downloaded again."},
+
+    {"id": "ai-research", "name": "AI Research conversations, settings and access tokens", "owner": "AI Research", "kind": "authoritative", "paths": ["state:research_ai"], "loss": "Conversations, disclosure choices and MCP client access. Tokens are stored as hashes only."},
+    {"id": "settings", "name": "Saved settings", "owner": "Settings", "kind": "configuration", "paths": ["state:app_settings.json", "state:data_provider_settings.json", "state:historical_volatility_config.json", "state:crypto_selection.json", "state:ui_preferences.json", "state:market_depth_viewer.json", "state:scheduler_paused_sources.txt", "state:crypto_flow_compaction_paused", "state:source_holds", "config:*.local.json", "config:*.private.json"], "loss": "All choices made in the dashboard, including collection universes."},
+    {"id": "secrets", "name": "Encrypted credentials and sessions", "owner": "Settings", "kind": "secret", "paths": ["state:settings.key", "state:settings_recovery.json", "state:admin.json", "state:saxo_oauth_*.json"], "loss": "Credentials must be entered again."},
+
+    {"id": "browser-session", "name": "Collector browser profile", "owner": "Collectors", "kind": "temporary", "paths": ["state:chrome_profile"], "loss": "Contains sign-in cookies, so it is never copied. Collectors create a new one."},
+    {"id": "deploy-copies", "name": "Deployment rollback copies", "owner": "Deployment", "kind": "temporary", "paths": ["state:deploy-backups", "state:deploy_backups", "state:*-deploy.*", "state:merge-deploy.*", "data:backups"], "loss": "Rollback to a previous release."},
+    {"id": "runtime", "name": "Locks, spill files and process state", "owner": "Platform", "kind": "temporary", "paths": ["state:*.lock", "state:storage", "state:scheduler_requests", "state:scheduler.json", "state:sync_status.json", "state:sync_progress*.json", "state:storage_check.json", "state:storage_database_backup.json", "state:portability", "state:restore_hold.json", "state:storage_layout.json", "data:recovery/incoming"], "loss": "None. Recreated on start."},
+    {"id": "default-databases", "name": "Managed database directory", "owner": "Storage", "kind": "temporary", "paths": ["data:db"], "loss": "Databases are backed up separately as consistent snapshots."},
+    {"id": "caches", "name": "Recalculated caches", "owner": "Research", "kind": "derived", "paths": ["state:oil_market_trade_cache", "state:oil_market_audit_cache", "state:oil_market_history_cache", "state:market_depth_heatmap", "state:market_depth_replay_work", "state:quantlab_cache", "state:research_ai/book-coverage", "data:trading_signals/research_cache"], "loss": "Recalculated from databases and archives on demand."}
+  ]
+}

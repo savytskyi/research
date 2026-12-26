@@ -1,0 +1,621 @@
+{
+  "option_snapshots": {
+    "client_id": 77,
+    "instruments": ["ibkr-756733", "303", "ibkr-9579970", "ibkr-418893644", "ibkr-676612559", "ibkr-51529211", "ibkr-39039301"]
+  },
+  "overview_daily": ["303", "cboe-vix", "ibkr-15547816", "ibkr-15547841", "ibkr-15547844", "ibkr-15547851", "ibkr-209048377", "ibkr-229726316", "ibkr-319355717", "ibkr-319355766", "ibkr-319355937", "ibkr-322317077", "ibkr-39039301", "ibkr-418893644", "ibkr-4215200", "ibkr-4215205", "ibkr-4215210", "ibkr-4215215", "ibkr-4215217", "ibkr-4215220", "ibkr-4215227", "ibkr-4215230", "ibkr-4215235", "ibkr-43652089", "ibkr-51529211", "ibkr-676612559", "ibkr-677037673", "ibkr-73128548", "ibkr-756733", "ibkr-75961365", "ibkr-931070041", "ibkr-9579970", "ibkr-97462781", "indu-index", "ndx-index", "rut-index", "spx-index"],
+  "implied_volatility": {
+    "ibkr-756733": {"category": "Broad equity"},
+    "303": {"category": "Broad equity"},
+    "ibkr-9579970": {"category": "Broad equity"},
+    "ibkr-73128548": {"category": "Broad equity"},
+    "ibkr-418893644": {"category": "Commodities", "sector": "Energy"},
+    "ibkr-676612559": {"category": "Commodities", "sector": "Energy"},
+    "ibkr-51529211": {"category": "Commodities", "sector": "Precious metals"},
+    "ibkr-39039301": {"category": "Commodities", "sector": "Precious metals"},
+    "ibkr-4215217": {"category": "Sector equity", "sector": "Energy"},
+    "ibkr-413951498": {"category": "Sector equity", "sector": "Energy"},
+    "ibkr-229726316": {"category": "Sector equity", "sector": "Materials"},
+    "ibkr-15547841": {"category": "Fixed income", "sector": "Treasuries"},
+    "ibkr-4215230": {"category": "Sector equity", "sector": "Information Technology"},
+    "ibkr-4215220": {"category": "Sector equity", "sector": "Financials"},
+    "ibkr-43652089": {"category": "Fixed income", "sector": "Corporate bonds"},
+    "ibkr-6604766": {"category": "Broad equity", "sector": "Emerging markets"},
+    "301": {"category": "Individual equity", "sector": "Information Technology"},
+    "302": {"category": "Individual equity", "sector": "Information Technology"},
+    "ibkr-4815747": {"category": "Individual equity", "sector": "Information Technology"}
+  },
+  "shared_daily": {"ibkr-413951498": "XOP"},
+  "instruments": [
+    {
+      "id": "ibkr-319359375", "symbol": "RSP", "name": "Invesco S&P 500 Equal Weight ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "319359375", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-415578515", "symbol": "OIH", "name": "VanEck Oil Services ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "415578515", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-419585780", "symbol": "AMLP", "name": "Alerian MLP ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "419585780", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-211651685", "symbol": "URA", "name": "Global X Uranium ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "211651685", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-211651700", "symbol": "COPX", "name": "Global X Copper Miners ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "211651700", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-229725622", "symbol": "SMH", "name": "VanEck Semiconductor ETF", "kind": "etf",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "229725622", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-229726197", "symbol": "GDXJ", "name": "VanEck Junior Gold Miners ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "229726197", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-13002510", "symbol": "EFA", "name": "iShares MSCI EAFE ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "13002510", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-31421120", "symbol": "FXI", "name": "iShares China Large-Cap ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "31421120", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-172522644", "symbol": "ARKK", "name": "ARK Innovation ETF", "kind": "etf",
+      "venue": "BATS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "172522644", "exchange": "SMART"}}
+    },
+    {
+      "id": "301", "symbol": "AAPL", "name": "Apple Inc.", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "265598", "exchange": "SMART"}, "fmp": {"value": "AAPL", "from": "2026-11-20"}, "yahoo": {"value": "AAPL", "exchange": "NASDAQ", "from": "2026-11-20"}}
+    },
+    {
+      "id": "302", "symbol": "MSFT", "name": "Microsoft Corporation", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "272093", "exchange": "SMART"}, "fmp": {"value": "MSFT", "from": "2026-11-20"}, "yahoo": {"value": "MSFT", "exchange": "NASDAQ", "from": "2026-11-20"}}
+    },
+    {
+      "id": "303", "symbol": "QQQ", "name": "Invesco QQQ Trust", "kind": "etf",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "320227571", "exchange": "SMART"}, "fmp": {"value": "QQQ", "from": "2026-11-20"}, "yahoo": {"value": "QQQ", "exchange": "NASDAQ", "from": "2026-11-20"}}
+    },
+    {
+      "id": "cboe-vix", "symbol": "VIX", "name": "CBOE Volatility Index", "kind": "index",
+      "venue": "XCBO", "currency": "USD", "timezone": "America/Chicago",
+      "references": {"ibkr": {"value": "13455763", "exchange": "CBOE"}, "yahoo": {"value": "^VIX", "exchange": "CXI", "from": "2026-11-20"}, "fmp": {"value": "^VIX", "timezone": "America/New_York"}}
+    },
+    {
+      "id": "cboe-vvix", "symbol": "VVIX", "name": "Cboe VIX of VIX Index", "kind": "index",
+      "venue": "XCBO", "currency": "USD", "timezone": "America/Chicago",
+      "references": {"ibkr": {"value": "105068053", "exchange": "CBOE"}}
+    },
+    {
+      "id": "cboe-vix9d", "symbol": "VIX9D", "name": "Cboe S&P 500 9-Day Volatility Index", "kind": "index",
+      "venue": "XCBO", "currency": "USD", "timezone": "America/Chicago",
+      "references": {"ibkr": {"value": "322592334", "exchange": "CBOE"}}
+    },
+    {
+      "id": "cboe-vix3m", "symbol": "VIX3M", "name": "Cboe S&P 500 3-Month Volatility Index", "kind": "index",
+      "venue": "XCBO", "currency": "USD", "timezone": "America/Chicago",
+      "references": {"ibkr": {"value": "47511905", "exchange": "CBOE"}}
+    },
+    {
+      "id": "cboe-vix6m", "symbol": "VIX6M", "name": "Cboe S&P 500 6-Month Volatility Index", "kind": "index",
+      "venue": "XCBO", "currency": "USD", "timezone": "America/Chicago",
+      "references": {"ibkr": {"value": "322592386", "exchange": "CBOE"}}
+    },
+    {
+      "id": "ibkr-4815747", "symbol": "NVDA", "name": "NVIDIA CORP", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4815747", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-3691937", "symbol": "AMZN", "name": "AMAZON.COM INC", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "3691937", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-208813719", "symbol": "GOOGL", "name": "ALPHABET INC-CL A", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "208813719", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-208813720", "symbol": "GOOG", "name": "ALPHABET INC-CL C", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "208813720", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-107113386", "symbol": "META", "name": "META PLATFORMS INC-CLASS A", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "107113386", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-76792991", "symbol": "TSLA", "name": "TESLA INC", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "76792991", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-313130367", "symbol": "AVGO", "name": "BROADCOM INC", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "313130367", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-272997", "symbol": "COST", "name": "COSTCO WHOLESALE CORP", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "272997", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-15124833", "symbol": "NFLX", "name": "NETFLIX INC", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "15124833", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4391", "symbol": "AMD", "name": "ADVANCED MICRO DEVICES", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4391", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-270639", "symbol": "INTC", "name": "INTEL CORP", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "270639", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-266093", "symbol": "AMAT", "name": "APPLIED MATERIALS INC", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "266093", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-9939", "symbol": "MU", "name": "MICRON TECHNOLOGY INC", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "9939", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-444857009", "symbol": "PLTR", "name": "PALANTIR TECHNOLOGIES INC-A", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "444857009", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-481691285", "symbol": "COIN", "name": "COINBASE GLOBAL INC -CLASS A", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "481691285", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-1520593", "symbol": "JPM", "name": "JPMORGAN CHASE & CO", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "1520593", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-895178251", "symbol": "XOM", "name": "EXXONMOBIL HOLDINGS CORP", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "895178251", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-5684", "symbol": "CVX", "name": "CHEVRON CORP", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "5684", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-72063691", "symbol": "BRK B", "name": "BERKSHIRE HATHAWAY INC-CL B", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "72063691", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-13824", "symbol": "WMT", "name": "WALMART INC", "kind": "stock",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "13824", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-49462172", "symbol": "V", "name": "VISA INC-CLASS A SHARES", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "49462172", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-13272", "symbol": "UNH", "name": "UNITEDHEALTH GROUP INC", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "13272", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-8894", "symbol": "KO", "name": "COCA-COLA CO/THE", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "8894", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-6459", "symbol": "DIS", "name": "WALT DISNEY CO/THE", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "6459", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-5437", "symbol": "CAT", "name": "CATERPILLAR INC", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "5437", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4627828", "symbol": "GS", "name": "GOLDMAN SACHS GROUP INC", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4627828", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-8314", "symbol": "IBM", "name": "INTL BUSINESS MACHINES CORP", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "8314", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-272800", "symbol": "ORCL", "name": "ORACLE CORP", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "272800", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-498843743", "symbol": "GE", "name": "GENERAL ELECTRIC", "kind": "stock",
+      "venue": "XNYS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "498843743", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-756733", "symbol": "SPY", "name": "SS SPDR S&P 500 ETF TRUST-US", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "756733", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-8991352", "symbol": "IVV", "name": "ISHARES CORE S&P 500 ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "8991352", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-136155102", "symbol": "VOO", "name": "VANGUARD S&P 500 ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "136155102", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-12340041", "symbol": "VTI", "name": "VG MORNINGSTAR TS MKT ETF-US", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "12340041", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-9579970", "symbol": "IWM", "name": "ISHARES RUSSELL 2000 ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "9579970", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-73128548", "symbol": "DIA", "name": "SS SPDR DOW JONES INDUS AVG", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "73128548", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-413951498", "symbol": "XOP", "name": "SS SPDR S&P OG EXP & PROD", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "413951498", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4215217", "symbol": "XLE", "name": "SS ENERGY SELECT SECTOR", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4215217", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4215230", "symbol": "XLK", "name": "SS TECHNOLOGY SELECT SECTOR", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4215230", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4215220", "symbol": "XLF", "name": "SS FINANCIAL SELECT SECTOR", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4215220", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-6604766", "symbol": "EEM", "name": "ISHARES MSCI EMERGING MARKET", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "6604766", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-51529211", "symbol": "GLD", "name": "SPDR GOLD SHARES", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "51529211", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-15547841", "symbol": "TLT", "name": "ISHARES 20+ YEAR TREASURY BD", "kind": "etf",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "15547841", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-72539702", "symbol": "TQQQ", "name": "PROSHARES ULTRAPRO QQQ", "kind": "etf",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "72539702", "exchange": "SMART"}}
+    },
+    {
+      "id": "spx-index", "symbol": "SPX", "name": "S&P 500 Stock Index", "kind": "index",
+      "venue": "XCBO", "currency": "USD", "timezone": "America/Chicago",
+      "references": {"ibkr": {"value": "416904", "exchange": "CBOE"}, "fmp": {"value": "^GSPC", "timezone": "America/New_York"}}
+    },
+    {
+      "id": "ndx-index", "symbol": "NDX", "name": "NASDAQ 100 Stock Index", "kind": "index",
+      "venue": "XNAS", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "416843", "exchange": "NASDAQ"}}
+    },
+    {
+      "id": "indu-index", "symbol": "INDU", "name": "Dow Jones Industrial Average", "kind": "index",
+      "venue": "XCME", "currency": "USD", "timezone": "America/Chicago",
+      "references": {"ibkr": {"value": "1935181", "exchange": "CME"}}
+    },
+    {
+      "id": "rut-index", "symbol": "RUT", "name": "Russell 2000 Stock Index", "kind": "index",
+      "venue": "XRUS", "currency": "USD", "timezone": "America/Chicago",
+      "references": {"ibkr": {"value": "416888", "exchange": "RUSSELL"}}
+    },
+    {
+      "id": "ibkr-322317077", "symbol": "XLC", "name": "Communication Services Select Sector SPDR ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "322317077", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4215215", "symbol": "XLY", "name": "Consumer Discretionary Select Sector SPDR ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4215215", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4215210", "symbol": "XLP", "name": "Consumer Staples Select Sector SPDR ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4215210", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4215205", "symbol": "XLV", "name": "Health Care Select Sector SPDR ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4215205", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4215227", "symbol": "XLI", "name": "Industrials Select Sector SPDR ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4215227", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4215200", "symbol": "XLB", "name": "Materials Select Sector SPDR ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4215200", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-209048377", "symbol": "XLRE", "name": "Real Estate Select Sector SPDR ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "209048377", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-4215235", "symbol": "XLU", "name": "Utilities Select Sector SPDR ETF", "kind": "etf",
+      "venue": "ARCX", "currency": "USD", "timezone": "America/New_York",
+      "references": {"ibkr": {"value": "4215235", "exchange": "SMART"}}
+    },
+    {
+      "id": "ibkr-418893644",
+      "symbol": "USO",
+      "name": "UNITED STATES OIL FUND LP",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "418893644",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-75961365",
+      "symbol": "BNO",
+      "name": "UNITED STATES BRENT OIL FUND",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "75961365",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-676612559",
+      "symbol": "UNG",
+      "name": "US NATURAL GAS FUND LP",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "676612559",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-39039301",
+      "symbol": "SLV",
+      "name": "ISHARES SILVER TRUST",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "39039301",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-229726316",
+      "symbol": "GDX",
+      "name": "VANECK GOLD MINERS ETF",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "229726316",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-97462781",
+      "symbol": "CPER",
+      "name": "UNITED STATES COPPER INDEX",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "97462781",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-15547844",
+      "symbol": "IEF",
+      "name": "ISHARES 7-10 YEAR TREASURY B",
+      "kind": "etf",
+      "venue": "XNAS",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "15547844",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-15547851",
+      "symbol": "SHY",
+      "name": "ISHARES 1-3 YEAR TREASURY BO",
+      "kind": "etf",
+      "venue": "XNAS",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "15547851",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-43652089",
+      "symbol": "HYG",
+      "name": "ISHR IBX USD HIYLD CB ETF-UI",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "43652089",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-15547816",
+      "symbol": "LQD",
+      "name": "ISHR IBX USD INVGD CB ETF-UI",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "15547816",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-319355766",
+      "symbol": "UUP",
+      "name": "INVESCO DB US DOLLAR INDEX B",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "319355766",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-319355937",
+      "symbol": "FXE",
+      "name": "INVESCO CURRENCYSHARES EURO",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "319355937",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-677037673",
+      "symbol": "IBIT",
+      "name": "ISHARES BITCOIN TRUST ETF",
+      "kind": "etf",
+      "venue": "XNAS",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "677037673",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-931070041",
+      "symbol": "ETHA",
+      "name": "ISHARES ETHEREUM TRUST ETF",
+      "kind": "etf",
+      "venue": "XNAS",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "931070041",
+          "exchange": "SMART"
+        }
+      }
+    },
+    {
+      "id": "ibkr-319355717",
+      "symbol": "DBA",
+      "name": "INVESCO DB AGRICULTURE FUND",
+      "kind": "etf",
+      "venue": "ARCX",
+      "currency": "USD",
+      "timezone": "America/New_York",
+      "references": {
+        "ibkr": {
+          "value": "319355717",
+          "exchange": "SMART"
+        }
+      }
+    }
+  ]
+}

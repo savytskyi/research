@@ -1,0 +1,120 @@
+{
+  "_comment": "Event types for the historical event database (events/, EVENTS.md). Only types with an adapter are synced; the rest are declared so their schema is ready.",
+  "statistics": {
+    "surprise_min_history": 8,
+    "move_window_weeks": 156,
+    "move_min_history": 26
+  },
+  "types": {
+    "eia_wpsr": {
+      "title": "EIA Weekly Petroleum Status Report",
+      "source": "EIA",
+      "adapter": "eia_wpsr",
+      "reference": "week_ending",
+      "backfill_since": "2010-01-01",
+      "horizon_days": 35,
+      "release": {"weekday": 2, "hour": 10, "minute": 30, "timezone": "America/New_York",
+                  "holiday_hour": 11, "holiday_minute": 0, "grace_hours": 30},
+      "schedule_overrides": {},
+      "_edition_days": "Days of EIA's own dated editions where the schedule rule gives another day. The time of day is not known, so no reaction is measured for them.",
+      "edition_days": {
+        "2012-10-26": "2012-11-01", "2012-12-21": "2012-12-28", "2012-12-28": "2013-01-04", "2013-10-11": "2013-10-21",
+        "2013-12-20": "2013-12-27", "2013-12-27": "2014-01-03", "2018-11-30": "2018-12-06", "2018-12-21": "2018-12-28",
+        "2018-12-28": "2019-01-04", "2019-12-20": "2019-12-27", "2019-12-27": "2020-01-03", "2021-01-15": "2021-01-22",
+        "2022-06-17": "2022-06-29", "2023-11-03": "2023-11-15", "2024-12-20": "2024-12-27", "2025-12-19": "2025-12-29"
+      },
+      "metrics": [
+        {"metric": "crude_inventories", "aliases": ["crude"], "label": "Crude inventories (ex-SPR)",
+         "dataset": "us_commercial_crude_stocks_weekly", "source_unit": "MBBL", "basis": "change", "units": "million barrels"},
+        {"metric": "cushing_inventories", "aliases": ["cushing"], "label": "Cushing inventories",
+         "dataset": "cushing_crude_stocks_weekly", "source_unit": "MBBL", "basis": "change", "units": "million barrels"},
+        {"metric": "gasoline_inventories", "aliases": ["gasoline"], "label": "Gasoline inventories",
+         "dataset": "us_gasoline_stocks_weekly", "source_unit": "MBBL", "basis": "change", "units": "million barrels"},
+        {"metric": "distillate_inventories", "aliases": ["distillate", "distillates"], "label": "Distillate inventories",
+         "dataset": "us_distillate_stocks_weekly", "source_unit": "MBBL", "basis": "change", "units": "million barrels"},
+        {"metric": "refinery_utilization", "aliases": ["refinery", "utilization", "util"], "label": "Refinery utilization",
+         "dataset": "us_refinery_utilization_weekly", "source_unit": "%", "basis": "change", "units": "percentage points"},
+        {"metric": "crude_production", "aliases": ["production"], "label": "Crude production",
+         "dataset": "us_crude_production_weekly", "source_unit": "MBBL/D", "basis": "level", "units": "kb/d"},
+        {"metric": "crude_imports", "aliases": ["imports"], "label": "Crude imports",
+         "dataset": "us_crude_imports_weekly", "source_unit": "MBBL/D", "basis": "level", "units": "kb/d"},
+        {"metric": "crude_exports", "aliases": ["exports"], "label": "Crude exports",
+         "dataset": "us_crude_exports_weekly", "source_unit": "MBBL/D", "basis": "level", "units": "kb/d"},
+        {"metric": "gasoline_supplied", "aliases": ["gasoline_demand"], "label": "Gasoline supplied",
+         "dataset": "us_gasoline_product_supplied_weekly", "source_unit": "MBBL/D", "basis": "level", "units": "kb/d"},
+        {"metric": "distillate_supplied", "aliases": ["distillate_demand"], "label": "Distillate supplied",
+         "dataset": "us_distillate_product_supplied_weekly", "source_unit": "MBBL/D", "basis": "level", "units": "kb/d"},
+        {"metric": "jet_supplied", "aliases": ["jet", "jet_demand"], "label": "Jet fuel supplied",
+         "dataset": "us_jetfuel_product_supplied_weekly", "source_unit": "MBBL/D", "basis": "level", "units": "kb/d"}
+      ]
+    },
+    "eia_wngsr": {
+      "title": "EIA Weekly Natural Gas Storage Report",
+      "source": "EIA",
+      "adapter": "eia_wngsr",
+      "reference": "week_ending",
+      "backfill_since": "2024-12-27",
+      "horizon_days": 14,
+      "release": {"weekday": 3, "hour": 10, "minute": 30, "timezone": "America/New_York",
+                  "delay_for_holidays": false, "grace_hours": 30},
+      "schedule_source": "https://ir.eia.gov/ngs/schedule.html",
+      "schedule_overrides": {
+        "2024-12-27": "2025-01-03T10:30:00-05:00",
+        "2025-01-03": "2025-01-08T12:00:00-05:00",
+        "2025-06-13": "2025-06-18T12:00:00-04:00",
+        "2025-11-07": "2025-11-14T10:30:00-05:00",
+        "2025-11-21": "2025-11-26T12:00:00-05:00",
+        "2025-12-19": "2025-12-29T12:00:00-05:00",
+        "2025-12-26": "2025-12-31T12:00:00-05:00",
+        "2026-11-06": "2026-11-13T10:30:00-05:00",
+        "2026-11-20": "2026-11-25T12:00:00-05:00",
+        "2026-12-18": "2026-12-23T12:00:00-05:00",
+        "2027-11-05": "2027-11-10T12:00:00-05:00",
+        "2027-11-19": "2027-11-24T12:00:00-05:00"
+      },
+      "metrics": [
+        {"metric": "gas_storage_change", "aliases": ["storage"], "label": "Lower 48 working gas change",
+         "dataset": "us_working_gas_storage_weekly", "source_unit": "BCF", "basis": "change", "units": "Bcf"}
+      ]
+    },
+    "api_weekly": {
+      "title": "API Weekly Statistical Bulletin",
+      "source": "API",
+      "adapter": "api_weekly",
+      "reference": "week_ending",
+      "licence": "restricted",
+      "licence_note": "API WSB figures are licensed (API sells them via LSEG/ICE). Private use only: served solely by /api/events/api-weekly* (LAN/loopback), hidden from every shared events route. Do not expose in a public or commercial dashboard without a licence.",
+      "_comment": "Manual entry only. Use python -m backend.collectors.api_weekly.cli import figures.csv or POST /api/events/api-weekly/observations. Only verified values reach these metrics.",
+      "horizon_days": 35,
+      "release": {"weekday": 1, "hour": 16, "minute": 30, "timezone": "America/New_York",
+                  "holiday_hour": 16, "holiday_minute": 30, "grace_hours": 30},
+      "schedule_source": "API WSB Schedule of Releases 2026 (updated 2025-10-29) and 2027 (updated 2026-11-10), api.org/energy-insights/statistics/wsb",
+      "schedule_overrides": {
+        "2026-01-16": "2026-01-21T16:30:00-05:00",
+        "2026-02-13": "2026-02-18T16:30:00-05:00",
+        "2026-05-22": "2026-05-27T16:30:00-04:00",
+        "2026-09-04": "2026-09-09T16:30:00-04:00",
+        "2026-10-09": "2026-10-14T16:30:00-04:00",
+        "2027-01-15": "2027-01-20T16:30:00-05:00",
+        "2027-02-12": "2027-02-17T16:30:00-05:00",
+        "2027-05-28": "2027-06-02T16:30:00-04:00",
+        "2027-07-02": "2027-07-07T16:30:00-04:00",
+        "2027-09-03": "2027-09-08T16:30:00-04:00",
+        "2027-10-08": "2027-10-13T16:30:00-04:00"
+      },
+      "eia_counterpart": "eia_wpsr",
+      "metrics": [
+        {"metric": "crude_inventories", "aliases": ["crude"], "label": "Crude inventories (API)", "units": "million barrels", "basis": "change", "eia_metric": "crude_inventories"},
+        {"metric": "gasoline_inventories", "aliases": ["gasoline"], "label": "Gasoline inventories (API)", "units": "million barrels", "basis": "change", "eia_metric": "gasoline_inventories"},
+        {"metric": "distillate_inventories", "aliases": ["distillate", "distillates"], "label": "Distillate inventories (API)", "units": "million barrels", "basis": "change", "eia_metric": "distillate_inventories"},
+        {"metric": "cushing_inventories", "aliases": ["cushing"], "label": "Cushing inventories (API)", "units": "million barrels", "basis": "change", "eia_metric": "cushing_inventories"}
+      ]
+    },
+    "opec_meeting": {"title": "OPEC+ ministerial meeting", "source": "OPEC", "adapter": null, "reference": "meeting_date", "metrics": []},
+    "opec_momr": {"title": "OPEC Monthly Oil Market Report", "source": "OPEC", "adapter": null, "reference": "month", "metrics": []},
+    "us_cpi": {"title": "US Consumer Price Index", "source": "BLS", "adapter": null, "reference": "month", "metrics": []},
+    "us_nfp": {"title": "US Employment Situation (NFP)", "source": "BLS", "adapter": null, "reference": "month", "metrics": []},
+    "fomc": {"title": "FOMC rate decision", "source": "Federal Reserve", "adapter": null, "reference": "meeting_date", "metrics": []},
+    "saudi_osp": {"title": "Saudi Aramco official selling prices", "source": "Saudi Aramco", "adapter": null, "reference": "month", "metrics": []}
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "_comment": "Central storage layout: which database file holds which dataset. Application code addresses datasets by id (storage.dataset('cftc.disaggregated')) and never by file path. Paths are relative to the storage directory (SR_STORAGE_DIR, default <root>/data/db). Override a single file with SR_STORAGE_DB_<NAME>=<path>, a route with SR_STORAGE_ROUTE_<PREFIX>=<database> (dots as underscores), or the whole file with SR_STORAGE_CONFIG.",
+  "databases": {
+    "fundamentals": {"engine": "duckdb", "file": "fundamentals.duckdb", "workload": "batch",
+                     "description": "Low-frequency macro/energy fundamentals: EIA, FRED, JODI, STEO, OPEC, Energy Institute, World Bank, Eurostat, GIE, ENTSOG, official inventories/production, Asian oil, GACC, Mysteel, rigs, weather, aviation, market context, energy catalog, events"},
+    "trade": {"engine": "duckdb", "file": "trade.duckdb", "workload": "backfill",
+              "description": "Large, slow trade backfills kept away from time-sensitive collectors: Comtrade, petroleum trade, bilateral/mirror trade"},
+    "positioning": {"engine": "duckdb", "file": "positioning.duckdb", "workload": "backfill",
+                    "description": "CFTC disaggregated/legacy/combined and ICE COT positioning history"},
+    "physical": {"engine": "duckdb", "file": "physical.duckdb", "workload": "batch",
+                 "description": "Physical flows and evidence: PortWatch, GFW, NGA, Copernicus, FIRMS, GDACS, flare context, Aramco, Iraq SOMO, Gulf, official notices, Russian seaborne, tanker activity"},
+    "ibkr": {"engine": "duckdb", "file": "ibkr.duckdb", "workload": "realtime",
+             "description": "IBKR futures contracts, quotes, curves, history and intraday bars; equity history"},
+    "equities": {"engine": "duckdb", "file": "equities.duckdb", "workload": "batch",
+                 "description": "Listed equity instrument catalog and permanent provider OHLCV observations"},
+    "options": {"engine": "duckdb", "file": "options.duckdb", "workload": "realtime",
+                "description": "IBKR futures-options capture runs, contracts, observations (IV/Greeks) and options analytics; non-recoverable"},
+    "polymarket": {"engine": "duckdb", "file": "polymarket.duckdb", "workload": "realtime",
+                   "description": "Polymarket events, markets, quote states and price history; non-recoverable"},
+    "binance": {"engine": "duckdb", "file": "binance.duckdb", "workload": "realtime",
+                 "description": "Binance public crypto market observations"},
+    "kraken": {"engine": "duckdb", "file": "kraken.duckdb", "workload": "realtime",
+                 "description": "Kraken public crypto market observations"},
+    "hyperliquid": {"engine": "duckdb", "file": "hyperliquid.duckdb", "workload": "realtime",
+                 "description": "Hyperliquid public crypto market observations"},
+    "deribit": {"engine": "duckdb", "workload": "realtime",
+                "description": "Permanent Deribit option chains, instrument specifications and public trades"},
+    "crypto_research": {"engine": "duckdb", "workload": "batch",
+                        "description": "Permanent daily cryptocurrency fundamentals, network and DeFi research observations"},
+    "research": {"engine": "duckdb", "file": "research.duckdb", "workload": "batch",
+                 "description": "Derived research: market signals, trading signals, market-intelligence drivers/scenarios, assessment ledger"},
+    "market_depth": {"engine": "duckdb", "file": "market_depth.duckdb", "workload": "backfill",
+                     "description": "Market depth: Raw depth events (MBO/MBP) imported from verified Parquet, with the catalog of recordings, checksums, coverage, canonical spans and publications (docs/market-depth.md)"},
+    "market_depth_live": {"engine": "duckdb", "file": "market_depth_live.duckdb", "workload": "realtime",
+                     "description": "Retired provisional depth database kept in storage inventory and backups (docs/market-depth.md)"},
+    "system": {"engine": "sqlite", "file": "system.sqlite", "workload": "operational",
+               "description": "Operational state: sync runs, per-source status, scheduler job history"}
+  },
+  "routes": {
+    "eia": "fundamentals", "us_macro": "fundamentals", "fred": "fundamentals", "jodi": "fundamentals", "steo": "fundamentals",
+    "opec": "fundamentals", "energy_institute": "fundamentals", "world_bank": "fundamentals",
+    "eurostat": "fundamentals", "gie": "fundamentals", "entsog": "fundamentals",
+    "official_inventories": "fundamentals", "official_production": "fundamentals", "asian_oil": "fundamentals",
+    "gacc": "fundamentals", "mysteel": "fundamentals", "rigs": "fundamentals", "weather": "fundamentals",
+    "aviation": "fundamentals", "market_context": "fundamentals", "energy": "fundamentals", "events": "fundamentals",
+    "api_weekly": "fundamentals", "eia_international": "fundamentals", "eia_petroleum": "fundamentals",
+    "asof": "fundamentals", "model": "fundamentals",
+
+    "comtrade": "trade", "petroleum_trade": "trade", "bilateral_trade": "trade", "trade_mirror": "trade",
+
+    "cftc": "positioning", "ice": "positioning",
+
+    "portwatch": "physical", "portwatch_global": "physical", "gfw": "physical", "gfw_shipping": "physical",
+    "nga": "physical", "copernicus": "physical", "firms": "physical", "gdacs": "physical",
+    "flare_context": "physical", "aramco": "physical", "iraq_somo": "physical", "gulf": "physical",
+    "official_notices": "physical", "russian_seaborne": "physical", "tanker_activity": "physical",
+    "infrastructure": "physical",
+
+    "ibkr": "ibkr", "pricing": "ibkr", "futures": "ibkr",
+
+    "options": "options",
+
+    "polymarket": "polymarket",
+
+    "binance": "binance", "kraken": "kraken", "hyperliquid": "hyperliquid", "deribit": "deribit", "crypto_research": "crypto_research",
+
+    "depth_archive": "market_depth", "market_depth": "market_depth", "market_depth_live": "market_depth_live",
+
+    "market_signals": "research", "trading_signals": "research", "market_intelligence": "research",
+    "assessment": "research", "signal_research": "research", "oil_market": "research", "research": "research",
+    "inventory_hedger": "research", "inventory_intel": "research", "supply_demand": "research",
+    "positioning_model": "research", "positioning_research": "research",
+
+    "infrastructure_status_daily": "physical", "satellite_evidence": "physical",
+
+    "equities": "equities",
+    "system": "system"
+  },
+  "dataset_tables": {
+    "_comment": "Shared typed tables: datasets (ids from path_routes) matching a glob share one table, rows tagged with _dataset; first match wins, unmatched datasets get table ds_<id>. shared_columns + value_column store single-series files (observation_date,<SERIES>,first_seen_at) in one long table: the one column outside shared_columns is stored as value_column and renamed back on read.",
+    "clean.jodi.*": {"table": "jodi_observations"},
+    "clean.eia.*": {"table": "eia_series"},
+    "clean.eia_petroleum.company": {"table": "eia_company_imports"},
+    "clean.eia_petroleum.company_files.*": {"table": "eia_company_imports"},
+    "clean.eia_petroleum.*": {"table": "eia_petroleum_series"},
+    "clean.eia_international.*": {"table": "eia_international"},
+    "clean.cftc.cftc_*disaggregated_all": {"table": "cftc_disaggregated"},
+    "clean.cftc.*_fo": {"table": "cot_series_futures_options"},
+    "clean.cftc.cl_nymex": {"table": "cot_series"},
+    "clean.cftc.wti_ice": {"table": "cot_series"},
+    "clean.cftc.brent_ice": {"table": "cot_series"},
+    "clean.fred.*": {"table": "fred_observations", "shared_columns": ["observation_date", "first_seen_at"], "value_column": "value"},
+    "clean.us_macro.*": {"table": "us_macro_observations", "shared_columns": ["observation_date", "first_seen_at"], "value_column": "value"},
+    "clean.gacc.*": {"table": "gacc_trade"},
+    "clean.mysteel.*": {"table": "mysteel_series"}
+  },
+  "path_routes": {
+    "_comment": "Root-relative directories whose tabular outputs (atomic_write_csv) are datasets. The first path segment after the prefix is the route key; e.g. data/clean/eia/x.csv -> dataset clean.eia.x routed by 'eia'.",
+    "data/clean/": "clean",
+    "data/derived/": "derived",
+    "data/model/": "model",
+    "data/asof/": "asof",
+    "data/events/": "events"
+  }
+}

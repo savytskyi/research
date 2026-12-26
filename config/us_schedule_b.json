@@ -1,0 +1,2861 @@
+{
+  "version": 1,
+  "classification": "Schedule B10",
+  "source_evidence": "Official Census PDF text extracted via source browser; excerpt SHA256 is not an original PDF byte checksum",
+  "profiles": [
+    {
+      "flow": "exports",
+      "valid_from": "2012-07",
+      "valid_to": "2012-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2012/c27.pdf",
+      "source_excerpt_sha256": "d9845f8f6b7ed08509a03c84796841f80ae3b15117cc6a488396ed4b12806699",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/d9845f8f6b7ed08509a03c84796841f80ae3b15117cc6a488396ed4b12806699.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2012; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710124500": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129000": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190620": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2016-07",
+      "valid_to": "2016-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2016/c27.pdf",
+      "source_excerpt_sha256": "aa3fc815fe61da93180cb35c4b386eca1ac67cd0b5dbd8f40f037abeabff645e",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/aa3fc815fe61da93180cb35c4b386eca1ac67cd0b5dbd8f40f037abeabff645e.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2016; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710124500": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129000": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2017-07",
+      "valid_to": "2017-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2017/c27.pdf",
+      "source_excerpt_sha256": "360898ba4346c1e8f2c8836146557f46c97a2bbff1afcc9dd7c837d23b1ac420",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/360898ba4346c1e8f2c8836146557f46c97a2bbff1afcc9dd7c837d23b1ac420.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2017; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710124500": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129050": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2018-07",
+      "valid_to": "2018-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2018/scheduleballchapters.pdf",
+      "source_excerpt_sha256": "1aef6e3ca178549525e71ffe01d57e16e9c2fe6db2300ad828a9e6088a088470",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/1aef6e3ca178549525e71ffe01d57e16e9c2fe6db2300ad828a9e6088a088470.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2018; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710124500": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129050": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2019-07",
+      "valid_to": "2019-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2019/scheduleballchapters.pdf",
+      "source_excerpt_sha256": "c2c73750b2059c757e0fe683b49640e158c7275d7c1dd46f059383c1b2fab0cc",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/c2c73750b2059c757e0fe683b49640e158c7275d7c1dd46f059383c1b2fab0cc.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2019; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710124500": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129050": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2020-07",
+      "valid_to": "2020-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2020/scheduleballchapters.pdf",
+      "source_excerpt_sha256": "249466100624d342f5510c1028b6e1a00f92e3d68fa9e75e455f1d6cd8b6e0d4",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/249466100624d342f5510c1028b6e1a00f92e3d68fa9e75e455f1d6cd8b6e0d4.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2020; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710124500": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129050": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2021-07",
+      "valid_to": "2021-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2021/c27.pdf",
+      "source_excerpt_sha256": "d38959f29494218103cb514e58a8c67c3726719203145514c03028c510cd7ac7",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/d38959f29494218103cb514e58a8c67c3726719203145514c03028c510cd7ac7.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2021; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710124500": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129050": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2022-03",
+      "valid_to": "2022-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2022/c27.pdf",
+      "source_excerpt_sha256": "a43371307e905102c4425671e8def43eaa4cf4f60a8ddadb516559e59a529c61",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/a43371307e905102c4425671e8def43eaa4cf4f60a8ddadb516559e59a529c61.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after February 10, 2022; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710124500": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129050": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2023-01",
+      "valid_to": "2023-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2023/c27.pdf",
+      "source_excerpt_sha256": "efcbaef5fff3eab05ff47cc76ab3b931841f8fab7865f9f4993c2bd176cb9d8c",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/efcbaef5fff3eab05ff47cc76ab3b931841f8fab7865f9f4993c2bd176cb9d8c.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after January 1, 2023; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710124500": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129050": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2024-07",
+      "valid_to": "2024-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2024/c27.pdf",
+      "source_excerpt_sha256": "10247459fd9cb83bc6873d7ca827dbb0d9f9d0f40bfaca90174c3142e768d112",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/10247459fd9cb83bc6873d7ca827dbb0d9f9d0f40bfaca90174c3142e768d112.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2024; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710123500": {
+          "product": "natural_gasoline",
+          "label": "natural gasoline",
+          "unit": "Bbl"
+        },
+        "2710124550": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129090": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194590": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2025-07",
+      "valid_to": "2025-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2025/c27.pdf",
+      "source_excerpt_sha256": "05c50f66d59b6072c5248d5384ba9dfe9459789d66153f552dd8490201671572",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/05c50f66d59b6072c5248d5384ba9dfe9459789d66153f552dd8490201671572.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2025; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710123500": {
+          "product": "natural_gasoline",
+          "label": "natural gasoline",
+          "unit": "Bbl"
+        },
+        "2710124560": {
+          "product": "renewable_fuel_blends",
+          "label": "renewable fuel blends",
+          "unit": "Bbl"
+        },
+        "2710124595": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129090": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194550": {
+          "product": "renewable_fuel_blends",
+          "label": "renewable fuel blends",
+          "unit": "Bbl"
+        },
+        "2710194595": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    },
+    {
+      "flow": "exports",
+      "valid_from": "2026-07",
+      "valid_to": "2026-12",
+      "source": "https://www.census.gov/foreign-trade/schedules/b/2026/c27.pdf",
+      "source_excerpt_sha256": "05c50f66d59b6072c5248d5384ba9dfe9459789d66153f552dd8490201671572",
+      "source_excerpt_file": "data/raw/petroleum_trade/classifications/05c50f66d59b6072c5248d5384ba9dfe9459789d66153f552dd8490201671572.txt",
+      "verified_at": "2026-10-13",
+      "validity_basis": "codes should be used after July 1, 2026; monthly application starts with the first full month under that edition",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "condensate",
+          "unit": "Bbl"
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "crude",
+          "unit": "Bbl"
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "gasoline",
+          "unit": "Bbl"
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "jet naphtha",
+          "unit": "Bbl"
+        },
+        "2710121550": {
+          "product": "other_motor_fuels",
+          "label": "other motor fuels",
+          "unit": "Bbl"
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "gasoline blendstocks",
+          "unit": "Bbl"
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "naphtha",
+          "unit": "Bbl"
+        },
+        "2710123500": {
+          "product": "natural_gasoline",
+          "label": "natural gasoline",
+          "unit": "Bbl"
+        },
+        "2710124560": {
+          "product": "renewable_fuel_blends",
+          "label": "renewable fuel blends",
+          "unit": "Bbl"
+        },
+        "2710124595": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710129010": {
+          "product": "alkylate",
+          "label": "alkylate",
+          "unit": "Bbl"
+        },
+        "2710129090": {
+          "product": "light_oils",
+          "label": "light oils",
+          "unit": "Bbl"
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190621": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190624": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190626": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190628": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710190650": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191106": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191109": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191112": {
+          "product": "diesel",
+          "label": "diesel",
+          "unit": "Bbl"
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "fuel oil",
+          "unit": "Bbl"
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "jet kerosene",
+          "unit": "Bbl"
+        },
+        "2710192400": {
+          "product": "kerosene_motor_fuel",
+          "label": "kerosene motor fuel",
+          "unit": "Bbl"
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "kerosene blendstocks",
+          "unit": "Bbl"
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "kerosene",
+          "unit": "Bbl"
+        },
+        "2710193010": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193020": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193030": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193040": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193050": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193070": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193080": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710193750": {
+          "product": "lubricants",
+          "label": "lubricants",
+          "unit": "Bbl"
+        },
+        "2710194530": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194540": {
+          "product": "mineral_oils",
+          "label": "mineral oils",
+          "unit": "Bbl"
+        },
+        "2710194545": {
+          "product": "insulating_oils",
+          "label": "insulating oils",
+          "unit": "Bbl"
+        },
+        "2710194550": {
+          "product": "renewable_fuel_blends",
+          "label": "renewable fuel blends",
+          "unit": "Bbl"
+        },
+        "2710194595": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "Bbl"
+        },
+        "2710199000": {
+          "product": "other_petroleum_oils",
+          "label": "other petroleum oils",
+          "unit": "kg"
+        },
+        "2710200000": {
+          "product": "biodiesel_blends",
+          "label": "biodiesel blends",
+          "unit": "Bbl"
+        }
+      }
+    }
+  ]
+}

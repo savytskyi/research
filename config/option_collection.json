@@ -1,0 +1,39 @@
+{
+  "ibkr": {
+    "market_data_type": 3,
+    "quote_batch_size": 16,
+    "max_templates": 256,
+    "equities": {
+      "301": {"AAPL": {"venue": "OPRA", "series": "AAPL", "multiplier": "100", "currency": "USD", "exercise_style": "american", "settlement": "physical", "deliverable": "100-standard-shares"}},
+      "302": {"MSFT": {"venue": "OPRA", "series": "MSFT", "multiplier": "100", "currency": "USD", "exercise_style": "american", "settlement": "physical", "deliverable": "100-standard-shares"}},
+      "303": {"QQQ": {"venue": "OPRA", "series": "QQQ", "multiplier": "100", "currency": "USD", "exercise_style": "american", "settlement": "physical", "deliverable": "100-standard-shares"}},
+      "ibkr-756733": {"SPY": {"venue": "OPRA", "series": "SPY", "multiplier": "100", "currency": "USD", "exercise_style": "american", "settlement": "physical", "deliverable": "100-standard-shares"}},
+      "ibkr-9579970": {"IWM": {"venue": "OPRA", "series": "IWM", "multiplier": "100", "currency": "USD", "exercise_style": "american", "settlement": "physical", "deliverable": "100-standard-shares"}},
+      "spx-index": {
+        "SPX": "SPX-AM",
+        "SPXW": "SPX-PM"
+      },
+      "ndx-index": {
+        "NDX": "NDX-AM",
+        "NDXP": "NDX-PM"
+      },
+      "rut-index": {
+        "RUT": "RUT-AM",
+        "RUTW": "RUT-PM"
+      }
+    },
+    "futures_monthly": ["CL", "NG", "GC", "SI", "HG", "ES", "NQ", "RTY", "MCL"]
+  },
+  "saxo": {
+    "batch_size": 50,
+    "bindings": [],
+    "sim_bindings": [
+      {"kind": "index", "underlying_id": "spx-index", "root_id": 120, "underlying_uic": 1909049, "exchange_id": "OPRA", "terms": "SPX-AM"},
+      {"kind": "index", "underlying_id": "spx-index", "root_id": 128, "underlying_uic": 1909049, "exchange_id": "OPRA", "terms": "SPX-PM"},
+      {"kind": "index", "underlying_id": "ndx-index", "root_id": 121, "underlying_uic": 1909050, "exchange_id": "OPRA", "terms": "NDX-AM"},
+      {"kind": "index", "underlying_id": "ndx-index", "root_id": 1571, "underlying_uic": 1909050, "exchange_id": "OPRA", "terms": "NDX-PM"},
+      {"kind": "index", "underlying_id": "rut-index", "root_id": 123, "underlying_uic": 52991, "exchange_id": "OPRA", "terms": "RUT-AM"},
+      {"kind": "index", "underlying_id": "rut-index", "root_id": 1669, "underlying_uic": 52991, "exchange_id": "OPRA", "terms": "RUT-PM"}
+    ]
+  }
+}

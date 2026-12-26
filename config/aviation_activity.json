@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "airports": [
+    {
+      "icao": "LFPG",
+      "country": "FR",
+      "name": "Paris Charles de Gaulle",
+      "source": "Eurostat airports",
+      "code": "FR_LFPG"
+    },
+    {
+      "icao": "EDDF",
+      "country": "DE",
+      "name": "Frankfurt",
+      "source": "Eurostat airports",
+      "code": "DE_EDDF"
+    },
+    {
+      "icao": "EHAM",
+      "country": "NL",
+      "name": "Amsterdam Schiphol",
+      "source": "Eurostat airports",
+      "code": "NL_EHAM"
+    },
+    {
+      "icao": "LEMD",
+      "country": "ES",
+      "name": "Madrid Barajas",
+      "source": "Eurostat airports",
+      "code": "ES_LEMD"
+    },
+    {
+      "icao": "LTFM",
+      "country": "TR",
+      "name": "Istanbul",
+      "source": "Eurostat airports",
+      "code": "TR_LTFM"
+    },
+    {
+      "icao": "WSSS",
+      "country": "SG",
+      "name": "Singapore Changi",
+      "source": "SingStat",
+      "code": "M650031"
+    },
+    {
+      "icao": "OTHH",
+      "country": "QA",
+      "name": "Hamad International",
+      "source": "Qatar CAA",
+      "code": "air-traffic-data"
+    }
+  ],
+  "canada_weekly": true,
+  "eurocontrol": {
+    "enabled": true,
+    "rights_reference": "User instruction 2026-10-11: personal, non-commercial use only; no redistribution. Local descriptive indicators enabled for this personal dashboard.",
+    "allow_derived_indicators": true,
+    "start": "2024-01-01",
+    "revision_overlap_days": 35,
+    "airports": []
+  },
+  "unavailable_hubs": {
+    "KATL": "No verified free current daily operations API; FAA next-day OPSNET requires a login.",
+    "KJFK": "No verified free current daily operations API; FAA public OPSNET is delayed.",
+    "EGLL": "The connected EUROCONTROL series covers the European network, not individual airports; no Heathrow airport collector is configured.",
+    "OMDB": "No verified free documented daily operations feed for Dubai.",
+    "OTHH": "No verified daily operations feed. Official monthly passenger-aircraft movements are supported; check the latest observation and freshness status.",
+    "VHHH": "Documented official daily flight API returned HTTP 403; access restriction respected.",
+    "RJTT": "No verified free documented daily operations feed for Tokyo Haneda."
+  }
+}

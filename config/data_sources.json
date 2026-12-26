@@ -1,0 +1,2931 @@
+{
+  "_comment": "Every data source the pipeline collects, when its publisher releases new data, and how orchestration/scheduler.py refreshes it. jobs: sync_<tier>.py --only names (collector script, fast:<source>, energy:<source>, options). stages: tier stages run after the jobs. catalog: energy catalog sources normalized afterwards. providers: names in reports/provider_health.json. publication.calendar: the publisher calendar behind the chart freshness line (schedule = the schedule rule is the publisher's release time; jodi; catalyst = a /catalysts monthly estimate); without it publication dates are unknown and schedule is only our collection check. catalog_datasets: fnmatch filter of the catalog datasets whose value changes count for this source. summary: {kind: json, path} a collector-written summary shown on the Data Sources page (records, coverage, storage, import progress, errors). probe + expect.max_age_days: after a scheduled release at R, the newest observation must be on or after R - max_age_days, otherwise the scheduler retries. A recorded collection failure can also trigger a retry while the publication is fresh. Without expect, a successful run after the release satisfies the cycle. See docs/data-sources.md.",
+  "defaults": {
+    "retry": {
+      "backoff_minutes": [
+        15,
+        30,
+        60,
+        120,
+        240
+      ],
+      "overdue_after_hours": 24,
+      "overdue_retry_hours": 12
+    }
+  },
+  "collectors": {
+    "fast:gfw": {
+      "source": "gfw",
+      "collect": "fast/collect_gfw.py",
+      "validate": "fast/validate_gfw.py",
+      "timeout": 3600
+    },
+    "fast:gfw_shipping": {
+      "source": "gfw_shipping",
+      "collect": "fast/collect_gfw_shipping.py",
+      "validate": "fast/validate_gfw_shipping.py",
+      "timeout": 3600,
+      "opt_in_env": "GFW_SHIPPING_ENABLED"
+    },
+    "fast:portwatch_global": {
+      "source": "portwatch",
+      "collect": "fast/collect_portwatch_global.py",
+      "validate": "fast/validate_portwatch_global.py",
+      "timeout": 5400,
+      "access_check": "portwatch_access"
+    },
+    "fast:portwatch": {
+      "source": "portwatch",
+      "collect": "fast/collect_portwatch.py",
+      "validate": "fast/validate_portwatch.py",
+      "timeout": 3600,
+      "access_check": "portwatch_access"
+    },
+    "fast:nga": {
+      "source": "nga",
+      "collect": "fast/collect_nga.py",
+      "validate": "fast/validate_nga.py",
+      "timeout": 300
+    },
+    "fast:official_notices": {
+      "source": "official_notices",
+      "collect": "fast/collect_official_notices.py",
+      "validate": "fast/validate_official_notices.py",
+      "timeout": 1800
+    },
+    "fast:aramco": {
+      "source": "aramco",
+      "collect": "fast/collect_aramco.py",
+      "validate": "fast/validate_aramco.py",
+      "timeout": 3600
+    },
+    "fast:copernicus": {
+      "source": "copernicus",
+      "collect": "fast/collect_copernicus.py",
+      "validate": "fast/validate_copernicus.py",
+      "timeout": 3600
+    },
+    "fast:firms": {
+      "source": "firms",
+      "collect": "fast/collect_firms.py",
+      "validate": "fast/validate_firms.py",
+      "timeout": 3600
+    },
+    "fast:gdacs": {
+      "source": "gdacs",
+      "collect": "fast/collect_gdacs.py",
+      "validate": "fast/validate_gdacs.py",
+      "timeout": 900
+    },
+    "fast:flare_context": {
+      "source": "flare_context",
+      "collect": "fast/collect_flare_context.py",
+      "validate": "fast/validate_flare_context.py",
+      "timeout": 900
+    },
+    "energy:Statistics Canada": {
+      "source": "statcan",
+      "collect": "official_inventories/canada.py",
+      "validate": "official_inventories/canada_validate.py",
+      "timeout": 900
+    },
+    "energy:DESNZ": {
+      "source": "desnz",
+      "collect": "official_inventories/uk.py",
+      "validate": "official_inventories/uk_validate.py",
+      "timeout": 900
+    },
+    "energy:ANRE via e-Stat": {
+      "source": "anre",
+      "collect": "official_inventories/japan.py",
+      "validate": "official_inventories/japan_validate.py",
+      "timeout": 1800
+    },
+    "energy:Australian Petroleum Statistics": {
+      "source": "australia",
+      "collect": "official_inventories/australia.py",
+      "validate": "official_inventories/australia_validate.py",
+      "timeout": 300
+    },
+    "energy:NOAA Weather": {
+      "source": "noaa_weather",
+      "collect": "weather/sync.py",
+      "validate": "weather/validate.py",
+      "timeout": 7200,
+      "state_file": "weather_sync.json"
+    },
+    "energy:Gulf disruptions": {
+      "source": "gulf_disruptions",
+      "collect": "gulf/sync.py",
+      "validate": "gulf/validate.py",
+      "timeout": 1800,
+      "state_file": "gulf_sync.json",
+      "validate_after_failure": true,
+      "record_collection_state": true
+    },
+    "energy:Aviation activity": {
+      "source": "aviation_activity",
+      "collect": "aviation/activity_sync.py",
+      "validate": "aviation/activity_validate.py",
+      "timeout": 1800,
+      "state_file": "aviation_activity.json",
+      "validate_after_failure": true
+    },
+    "energy:BTS": {
+      "source": "bts",
+      "collect": "aviation/sync.py",
+      "validate": "aviation/validate.py",
+      "timeout": 1800,
+      "state_file": "aviation_bts.json"
+    },
+    "energy:ENTSOG": {
+      "source": "entsog",
+      "collect": "entsog/sync.py",
+      "validate": "entsog/validate.py",
+      "timeout": 14400,
+      "state_file": "entsog_sync.json",
+      "record_collection_state": true,
+      "allow_partial_commit": true
+    },
+    "energy:GIE": {
+      "source": "gie",
+      "collect": "gie/sync.py",
+      "validate": "gie/validate.py",
+      "timeout": 14400,
+      "state_file": "gie_sync.json",
+      "validate_after_failure": true,
+      "record_collection_state": true,
+      "allow_partial_commit": true
+    },
+    "energy:World Bank": {
+      "source": "world_bank",
+      "collect": "world_bank/sync.py",
+      "validate": "world_bank/validate.py",
+      "timeout": 3600,
+      "state_file": "world_bank.json"
+    },
+    "energy:Energy Institute": {
+      "source": "energy_institute",
+      "collect": "energy_institute/sync.py",
+      "validate": "energy_institute/validate.py",
+      "timeout": 900,
+      "state_file": "energy_institute_health.json"
+    },
+    "energy:Eurostat": {
+      "source": "eurostat",
+      "collect": "eurostat/sync.py",
+      "validate": "eurostat/validate.py",
+      "timeout": 3600,
+      "state_file": "eurostat_sync.json"
+    },
+    "energy:UN Comtrade": {
+      "source": "comtrade",
+      "collect": "comtrade/sync.py",
+      "validate": "comtrade/validate.py",
+      "timeout": 3600,
+      "state_file": "comtrade_sync.json",
+      "record_collection_state": true
+    },
+    "step:crypto/sync_options.py": {
+      "source": "crypto_options",
+      "timeout": 240,
+      "model_input": false
+    },
+    "step:crypto/sync_binance.py": {
+      "source": "binance",
+      "timeout": 900,
+      "model_input": false
+    },
+    "step:crypto/sync_kraken.py": {
+      "source": "kraken",
+      "timeout": 900,
+      "model_input": false
+    },
+    "step:crypto/sync_hyperliquid.py": {
+      "source": "hyperliquid",
+      "timeout": 900,
+      "model_input": false
+    },
+    "step:crypto/sync_history.py": {
+      "source": "crypto_history",
+      "timeout": 420,
+      "model_input": false
+    },
+    "step:equities/research_sync.py": {
+      "source": "equity_company_research",
+      "timeout": 240,
+      "model_input": false
+    },
+    "step:equities/ownership_sync.py": {
+      "source": "equity_ownership",
+      "timeout": 900,
+      "model_input": false
+    },
+    "step:equities/etf_sync.py": {
+      "source": "equity_etfs",
+      "timeout": 600,
+      "model_input": false
+    },
+    "step:crypto/sync_research.py": {
+      "source": "crypto_research",
+      "timeout": 600,
+      "model_input": false
+    },
+    "step:world_bank/pink_sheet.py": {
+      "source": "world_bank_pink_sheet",
+      "timeout": 300,
+      "model_input": false
+    }
+  },
+  "sources": [
+    {
+      "id": "binance",
+      "access_providers": ["binance"],
+      "lane": "crypto_current",
+      "name": "Binance crypto markets",
+      "publisher": "Binance",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "url": "https://developers.binance.com/",
+      "description": "Completed one-minute bars, settled funding and available open interest for selected spot and perpetual listings.",
+      "probe": {
+        "kind": "json",
+        "path": "state/crypto_binance_health.json",
+        "field": "last_bar_at"
+      },
+      "summary": {
+        "kind": "json",
+        "path": "state/crypto_binance_health.json"
+      },
+      "collector_health": {
+        "job": "crypto/sync_binance.py",
+        "path": "state/crypto_binance_health.json"
+      },
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Continuous market data",
+      "schedule": {
+        "kind": "interval",
+        "hours": 0.25,
+        "align": true
+      }
+    },
+    {
+      "id": "kraken",
+      "access_providers": ["kraken"],
+      "lane": "crypto_current",
+      "name": "Kraken crypto markets",
+      "publisher": "Kraken",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "url": "https://docs.kraken.com/",
+      "description": "Completed one-minute bars, settled funding and available open interest for selected spot and perpetual listings.",
+      "probe": {
+        "kind": "json",
+        "path": "state/crypto_kraken_health.json",
+        "field": "last_bar_at"
+      },
+      "summary": {
+        "kind": "json",
+        "path": "state/crypto_kraken_health.json"
+      },
+      "collector_health": {
+        "job": "crypto/sync_kraken.py",
+        "path": "state/crypto_kraken_health.json"
+      },
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Continuous market data",
+      "schedule": {
+        "kind": "interval",
+        "hours": 0.25,
+        "align": true
+      }
+    },
+    {
+      "id": "hyperliquid",
+      "access_providers": ["hyperliquid"],
+      "lane": "crypto_current",
+      "name": "Hyperliquid crypto markets",
+      "publisher": "Hyperliquid",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/",
+      "description": "Completed one-minute bars, settled funding and available open interest for selected spot and perpetual listings.",
+      "probe": {
+        "kind": "json",
+        "path": "state/crypto_hyperliquid_health.json",
+        "field": "last_bar_at"
+      },
+      "summary": {
+        "kind": "json",
+        "path": "state/crypto_hyperliquid_health.json"
+      },
+      "collector_health": {
+        "job": "crypto/sync_hyperliquid.py",
+        "path": "state/crypto_hyperliquid_health.json"
+      },
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Continuous market data",
+      "schedule": {
+        "kind": "interval",
+        "hours": 0.25,
+        "align": true
+      }
+    },
+    {
+      "id": "crypto_options",
+      "access_providers": ["deribit", "kraken"],
+      "required_providers": ["deribit"],
+      "lane": "crypto_current",
+      "name": "Deribit crypto options",
+      "publisher": "Deribit and Kraken",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "url": "https://docs.deribit.com/",
+      "description": "Permanent BTC and ETH option chains and trades, with daily spot closes for realized volatility.",
+      "summary": {"kind": "json", "path": "state/crypto_options_health.json"},
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Continuous market data",
+      "schedule": {"kind": "interval", "hours": 0.08333333333333333, "align": true}
+    },
+    {
+      "id": "crypto_history",
+      "access_providers": ["binance", "hyperliquid", "kraken"],
+      "lane": "crypto_history",
+      "name": "Crypto publisher history",
+      "publisher": "Binance, Kraken and Hyperliquid",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "url": "https://github.com/binance/binance-public-data",
+      "description": "Resumable public history recovery after successful current collection.",
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "summary": {
+        "kind": "json",
+        "path": "state/crypto_history.json"
+      },
+      "release": "Publisher archive releases and REST history",
+      "schedule": {
+        "kind": "interval",
+        "hours": 0.25
+      }
+    },
+    {
+      "id": "crypto_research",
+      "access_providers": ["blockchain_com", "blockchair", "coin_metrics", "coingecko", "defillama", "dydx", "publicnode"],
+      "name": "Crypto networks, stablecoins and DeFi research",
+      "publisher": "Coin Metrics, DefiLlama, CoinGecko, Blockchain.com, Blockchair, PublicNode and dYdX",
+      "category": "Reference",
+      "tier": "daily",
+      "url": "https://api-docs.defillama.com/",
+      "description": "Historical daily network and DeFi metrics and daily snapshots for stablecoins and asset fundamentals.",
+      "summary": {"kind": "json", "path": "state/crypto_research_health.json"},
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "probe": {"kind": "json", "path": "state/crypto_research_health.json", "field": "last", "observation": true},
+      "release": "Daily publisher updates and collected snapshots",
+      "schedule": {"kind": "interval", "hours": 24, "align": true}
+    },
+    {
+      "id": "eia_weekly",
+      "access_providers": ["eia"],
+      "name": "EIA Weekly Petroleum Status Report",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "busy_lane": "releases",
+      "assessment_priority": true,
+      "url": "https://www.eia.gov/petroleum/supply/weekly/",
+      "description": "U.S. crude, gasoline and distillate stocks, production, imports/exports, refinery runs, SPR, Cushing, PADD 2/3 and aggregate product supplied. Dated original WPSR editions are available in QuantLab.",
+      "jobs": [
+        "eia/90_sync_all_eia.py"
+      ],
+      "stages": [
+        "events/sync.py",
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "trading_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "EIA"
+      ],
+      "providers": [
+        "EIA"
+      ],
+      "release": "Wednesday 10:30 ET for the week ending the previous Friday; Thursday 11:00 ET after a federal holiday",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 2,
+        "time": "10:30",
+        "timezone": "America/New_York",
+        "holiday_delay": true,
+        "holiday_time": "11:00"
+      },
+      "publication": {
+        "calendar": "schedule"
+      },
+      "catalog_datasets": "*_weekly",
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/eia/us_commercial_crude_stocks_weekly.csv",
+        "column": "period",
+        "value_column": "value"
+      },
+      "expect": {
+        "max_age_days": 7
+      },
+      "retry": {
+        "backoff_minutes": [
+          5,
+          10,
+          15,
+          30,
+          60
+        ],
+        "overdue_after_hours": 30
+      }
+    },
+    {
+      "id": "eia_wpsr_original",
+      "access_providers": ["eia"],
+      "name": "EIA WPSR original editions",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/",
+      "description": "Dated original weekly observations, including crude production, imports, exports, total product supplied, Cushing and refinery utilization.",
+      "manual_entry": "import",
+      "jobs": [],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Wednesday 10:30 ET; Thursday 11:00 ET after a federal holiday. EIA's robots.txt disallows automated access to the edition archive: download the files in a browser and import them.",
+      "schedule": {"kind": "weekly", "weekday": 2, "time": "10:30", "timezone": "America/New_York", "holiday_delay": true, "holiday_time": "11:00"},
+      "probe": {"kind": "publication", "dataset": "wpsr"},
+      "observation_release_schedule": "eia_wpsr",
+      "expect": {"max_age_days": 7}
+    },
+    {
+      "id": "eia_company_imports",
+      "access_providers": ["eia"],
+      "name": "EIA company-level petroleum imports",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Fundamentals",
+      "tier": "daily",
+      "url": "https://www.eia.gov/petroleum/imports/companylevel/",
+      "description": "Form EIA-814 imports by company, port, product and country of origin.",
+      "manual_entry": "import",
+      "jobs": [],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Last business day of the month, data two months back. EIA's robots.txt disallows automated access to the workbooks: download them in a browser and import them.",
+      "schedule": {"kind": "monthly", "day": 31, "time": "17:00", "timezone": "America/New_York"},
+      "probe": {"kind": "publication", "dataset": "company_imports"},
+      "expect": {"max_age_days": 94}
+    },
+    {
+      "id": "eia_wngsr_original",
+      "access_providers": ["eia"],
+      "name": "EIA WNGSR original editions",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://ir.eia.gov/ngs/ngs.html",
+      "description": "Retains the dated release table with U.S. and regional values and prior-week comparators.",
+      "jobs": ["asof/wngsr_archive.py"],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Weekly editions, checked daily",
+      "schedule": {"kind": "interval", "hours": 24},
+      "probe": {"kind": "publication", "dataset": "wngsr"},
+      "observation_release_schedule": "eia_wngsr"
+    },
+    {
+      "id": "eia_gas_weekly",
+      "access_providers": ["eia"],
+      "name": "EIA Weekly Natural Gas Storage Report",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "busy_lane": "releases",
+      "url": "https://ir.eia.gov/ngs/schedule.html",
+      "description": "Lower 48 and five EIA regions of working gas in underground storage, plus national weekly release history.",
+      "jobs": ["eia/gas_weekly.py"],
+      "stages": ["events/sync.py"],
+      "catalog": [],
+      "providers": [],
+      "release": "Thursday 10:30 ET for the preceding Friday, with published EIA exceptions",
+      "schedule": {"kind": "weekly", "weekday": 3, "time": "10:30", "timezone": "America/New_York", "event_type": "eia_wngsr"},
+      "publication": {"calendar": "schedule"},
+      "probe": {"kind": "csv", "path": "data/clean/eia/us_working_gas_storage_weekly.csv", "column": "period", "value_column": "value"},
+      "expect": {"max_age_days": 10},
+      "retry": {"backoff_minutes": [5, 10, 15, 30, 60], "overdue_after_hours": 30}
+    },
+    {
+      "id": "api_weekly",
+      "access_providers": ["api_weekly"],
+      "name": "API Weekly Statistical Bulletin (manual entry)",
+      "publisher": "American Petroleum Institute",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "url": "https://www.api.org/energy-insights/statistics/wsb",
+      "description": "API crude, gasoline, distillate and Cushing weekly changes, entered by hand and cross-checked; no free source permits automated collection (API_WEEKLY.md).",
+      "manual_entry": true,
+      "jobs": [],
+      "stages": [
+        "events/sync.py"
+      ],
+      "catalog": [],
+      "providers": [],
+      "release": "Tuesday 16:30 ET for the week ending the previous Friday; Wednesday 16:30 ET after a Monday federal holiday. Entered by hand.",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 1,
+        "time": "16:30",
+        "timezone": "America/New_York",
+        "holiday_delay": true
+      },
+      "publication": {
+        "calendar": "schedule"
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/events/api_weekly_releases.csv",
+        "column": "period",
+        "value_column": "value"
+      },
+      "expect": {
+        "max_age_days": 5
+      },
+      "retry": {
+        "backoff_minutes": [
+          30,
+          60,
+          120,
+          240
+        ],
+        "overdue_after_hours": 24,
+        "overdue_retry_hours": 12
+      }
+    },
+    {
+      "id": "cftc_cot",
+      "access_providers": ["cftc"],
+      "name": "CFTC Commitments of Traders",
+      "publisher": "U.S. Commodity Futures Trading Commission",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "busy_lane": "releases",
+      "assessment_priority": true,
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+      "description": "Disaggregated positioning for NYMEX WTI and other energy contracts.",
+      "jobs": [
+        "cftc/40_sync_disaggregated.py",
+        "cftc/41_cl_nymex.py"
+      ],
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "trading_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "CFTC"
+      ],
+      "providers": [
+        "CFTC"
+      ],
+      "release": "Wednesday and Friday 15:30 ET for Monday and Wednesday positions from Dec 16, 2026, subject to the CFTC calendar",
+      "schedule": {
+        "cot": "CFTC",
+        "kind": "weekly",
+        "weekday": 4,
+        "time": "15:30",
+        "timezone": "America/New_York",
+        "holiday_delay": true
+      },
+      "publication": {
+        "calendar": "schedule"
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/cftc/cl_nymex.csv",
+        "column": "observation_date"
+      },
+      "expect": {
+        "max_age_days": 6
+      },
+      "retry": {
+        "backoff_minutes": [
+          10,
+          20,
+          30,
+          60,
+          120
+        ],
+        "overdue_after_hours": 72
+      }
+    },
+    {
+      "id": "ice_cot",
+      "access_providers": ["ice"],
+      "name": "ICE Futures Europe Commitments of Traders",
+      "publisher": "ICE Futures Europe",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "busy_lane": "releases",
+      "assessment_priority": true,
+      "url": "https://www.ice.com/report/122",
+      "description": "Brent futures positioning (same categories as CFTC).",
+      "jobs": [
+        "cftc/42_brent_ice.py"
+      ],
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "ICE"
+      ],
+      "collector_health": {
+        "path": "state/ice_fetch_health.json",
+        "job": "cftc/42_brent_ice.py"
+      },
+      "providers": [
+        "ICE"
+      ],
+      "release": "Friday 18:30 London time for Tuesday positions (ICE CoT notes); a U.S. federal holiday does not delay it (Veterans Day 2026: published Friday 13 Nov while the CFTC report moved to Monday)",
+      "schedule": {
+        "cot": "ICE",
+        "kind": "weekly",
+        "weekday": 4,
+        "time": "18:30",
+        "timezone": "Europe/London"
+      },
+      "publication": {
+        "calendar": "schedule",
+        "approximate": true,
+        "note": "ICE Futures Europe publishes on Friday at 18:30 London time, independently of the CFTC; ICE notes the date can change around public holidays, including the 2026 year-end exceptions."
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/cftc/brent_ice.csv",
+        "column": "observation_date"
+      },
+      "expect": {
+        "max_age_days": 6
+      },
+      "retry": {
+        "backoff_minutes": [
+          15,
+          30,
+          60,
+          120
+        ],
+        "overdue_after_hours": 72
+      }
+    },
+    {
+      "id": "cftc_cot_combined",
+      "access_providers": ["cftc"],
+      "name": "CFTC Commitments of Traders, futures and options combined",
+      "publisher": "U.S. Commodity Futures Trading Commission",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "busy_lane": "releases",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+      "description": "Disaggregated futures-and-options combined positioning for NYMEX WTI and ICE WTI (options delta-adjusted; a separate report, never added to futures only). ICE Brent combined rows come from the ICE file (ice_cot).",
+      "jobs": [
+        "cftc/43_sync_combined.py"
+      ],
+      "stages": [],
+      "catalog": [],
+      "collector_health": {
+        "path": "state/cftc_combined_fetch_health.json",
+        "job": "cftc/43_sync_combined.py"
+      },
+      "providers": [],
+      "release": "Wednesday and Friday 15:30 ET for Monday and Wednesday positions from Dec 16, 2026, subject to the CFTC calendar",
+      "schedule": {
+        "cot": "CFTC",
+        "kind": "weekly",
+        "weekday": 4,
+        "time": "15:30",
+        "timezone": "America/New_York",
+        "holiday_delay": true
+      },
+      "publication": {
+        "calendar": "schedule"
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/cftc/cl_nymex_fo.csv",
+        "column": "observation_date"
+      },
+      "expect": {
+        "max_age_days": 6
+      },
+      "retry": {
+        "backoff_minutes": [
+          10,
+          20,
+          30,
+          60,
+          120
+        ],
+        "overdue_after_hours": 72
+      }
+    },
+    {
+      "id": "baker_hughes",
+      "access_providers": ["baker_hughes"],
+      "required_providers": ["baker_hughes"],
+      "name": "Baker Hughes rig count",
+      "publisher": "Baker Hughes",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "url": "https://rigcount.bakerhughes.com/",
+      "description": "Manual workbook import for weekly U.S. total, oil, gas and miscellaneous rigs.",
+      "jobs": [],
+      "frozen": true,
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "BakerHughes"
+      ],
+      "providers": [
+        "BakerHughes"
+      ],
+      "release": "Friday 13:00 ET (earlier before some holidays)",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 4,
+        "time": "13:00",
+        "timezone": "America/New_York",
+        "reference_overrides": {
+          "2026-11-20": "2026-11-25T13:00:00-05:00",
+          "2026-12-18": "2026-12-23T13:00:00-05:00",
+          "2026-12-25": "2026-12-30T13:00:00-05:00"
+        }
+      },
+      "publication": {
+        "calendar": "schedule"
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/rigs/us_rig_count_weekly.csv",
+        "column": "observation_date"
+      },
+      "expect": {
+        "max_age_days": 3
+      },
+      "retry": {
+        "overdue_after_hours": 72
+      }
+    },
+    {
+      "id": "pricing",
+      "access_providers": ["eia"],
+      "name": "Futures curves, spot and cracks",
+      "publisher": "EIA spot prices, exchange settlements",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "busy_lane": "releases",
+      "description": "EIA spot history, futures contract prices and crack spreads for /pricing.",
+      "jobs": [
+        "pricing/sync.py"
+      ],
+      "stages": [
+        "sync_options.py --job publish",
+        "market_signals/sync.py",
+        "trading_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "providers": [
+        "Pricing"
+      ],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/derived/pricing/index.json",
+          "under": [
+            "series"
+          ]
+        }
+      ],
+      "release": "EIA posts its daily spot prices once a week, on Wednesday with data through Tuesday (Thursday after a U.S. federal holiday earlier in the week). IBKR futures curves are collected by the ibkr_futures source; they do not count as this source's release.",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 2,
+        "time": "10:30",
+        "timezone": "America/New_York",
+        "holiday_delay": true,
+        "holiday_time": "11:00"
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/eia/pricing_wti_spot.csv",
+        "column": "period",
+        "value_column": "value"
+      },
+      "expect": {
+        "max_age_days": 3
+      }
+    },
+    {
+      "id": "options",
+      "access_providers": ["ibkr"],
+      "name": "CL options chain (IBKR)",
+      "publisher": "Interactive Brokers TWS / Gateway",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "lane": "options",
+      "description": "Full CL option chain snapshot with gamma and implied volatility, followed by a bounded ES snapshot of same-day and next-session expiries, settlement gap fill and the MCL contract catalog (futures curves are the ibkr_futures source, every 15 minutes, so a curve failure never marks a successful options capture as failed). Runs in its own scheduler lane, so a long fast-tier run (energy/sync.py, assessment/prepare.py) cannot delay a slot. Skipped while TWS/Gateway is closed.",
+      "jobs": ["options:snapshot", "options:snapshot-ES", "options:settlements", "options:catalog"],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Collected on weekdays about every 3 hours: 08:00-08:45, 10:45-11:30 and 13:30-14:10 New York (14:00, 16:45 and 19:30 Ljubljana most of the year, subject to the host-local TWS window); none on CME holidays (config/options.json pipeline.cadence)",
+      "schedule": {
+        "kind": "windows",
+        "timezone": "America/New_York",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "windows": [
+          [
+            "08:00",
+            "08:45"
+          ],
+          [
+            "10:45",
+            "11:30"
+          ],
+          [
+            "13:30",
+            "14:10"
+          ]
+        ],
+        "skip_holidays": "cme"
+      },
+      "probe": {
+        "kind": "json",
+        "path": "state/options_pipeline_CL.json",
+        "field": "last_success.started_at",
+        "observation": true
+      },
+      "expect": {
+        "since_release": true
+      },
+      "retry": {
+        "backoff_minutes": [
+          15
+        ]
+      }
+    },
+    {
+      "id": "commodity_options",
+      "access_providers": ["ibkr"],
+      "name": "Commodity options chains (IBKR)",
+      "publisher": "Interactive Brokers TWS / Gateway",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "lane": "options",
+      "description": "Bounded options snapshots for NG, HG, GC, SI, ZC, ZW and ZS. Each product has its own schedule and coverage in config/options.json and its own collection status in the IBKR panel.",
+      "release": "Weekday capture windows by product in config/options.json. Checked every 15 minutes.",
+      "jobs": ["options:snapshot-NG", "options:snapshot-HG", "options:snapshot-GC", "options:snapshot-SI",
+               "options:snapshot-ZC", "options:snapshot-ZW", "options:snapshot-ZS"],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "schedule": {"kind": "interval", "hours": 0.25}
+    },
+    {
+      "id": "ibkr_futures",
+      "access_providers": ["ibkr"],
+      "name": "Futures curve quotes and settlements (IBKR)",
+      "publisher": "Interactive Brokers TWS / Gateway",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "description": "Listed futures curves (CL 12 months; MCL, HO, RB, BZ 6) collected read-only from the configured TWS instance, with live quotes, prior-session settlements and quality labels. Every retained quote file is checked nightly; a damaged file is listed here and never used. Candles are separate sources. Skipped while TWS is unreachable.",
+      "busy_lane": "market_data", "jobs": ["options:futures"],
+      "stages": [
+        "sync_options.py --job publish",
+        "market_signals/sync.py",
+        "trading_signals/sync.py"
+      ],
+      "catalog": [],
+      "providers": [],
+      "changes": [
+        {
+          "kind": "names",
+          "glob": "data/clean/pricing/contracts/ibkr/*.json"
+        }
+      ],
+      "release": "Every 15 minutes while CME Globex trades, every 3 hours while it is closed (config/contract_prices.json schedule)",
+      "schedule": {
+        "kind": "interval",
+        "hours": 0.25, "align": true},
+      "probe": {
+        "kind": "json",
+        "path": "state/contract_prices_ibkr_health.json",
+        "field": "last_ok_at"
+      },
+      "through": {
+        "path": "state/contract_prices_ibkr_health.json",
+        "field": "settlement_date",
+        "status": "status",
+        "basis": "Settled curve (prior CME session); live quotes are not counted"
+      },
+      "summary": {
+        "kind": "json",
+        "path": "state/futures_snapshot_integrity.json"
+      }
+    },
+    {
+      "id": "ibkr_futures_history",
+      "access_providers": ["ibkr"],
+      "name": "Daily futures candles (IBKR)",
+      "publisher": "Interactive Brokers TWS / Gateway",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "lane": "market_data",
+      "description": "Completed-session daily TRADES bars of the listed curve contracts (CL 12 months plus expired CL backfill, and CL months 13-37 for the M+0..M+36 forward curve under their own per-run budget). Includes listed NG, HG, GC, SI, ZC, ZW, ZS and rate futures ZQ, SR3, ER3 and SO3, with budgeted expired-contract backfill. Collected read-only from the configured TWS instance. CL bars supply the managed-money momentum model. Checked every 15 minutes; requests IBKR only when a CME session has completed since the last successful run, after a failed or partial run (30 min apart), or every 12 h. Skipped while TWS is unreachable.",
+      "jobs": ["options:futures-history"],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "changes": [{"kind": "sql", "database": "ibkr", "query": "SELECT COUNT(*), SUM(revisions) FROM futures_daily_bars"}],
+      "release": "Each CME session's bar after the 18:00 New York rollover (pricing/futures_history.py due rule)",
+      "schedule": {
+        "kind": "interval",
+        "hours": 0.25
+      },
+      "probe": {
+        "kind": "json",
+        "path": "state/futures_history.json",
+        "field": "checked_at"
+      },
+      "through": {
+        "path": "state/futures_history.json",
+        "field": "last_sessions.CL",
+        "status": "status",
+        "expected": "expected_session",
+        "basis": "Newest stored CL daily bar (completed CME session)"
+      }
+    },
+    {
+      "id": "ibkr_futures_intraday",
+      "access_providers": ["ibkr"],
+      "name": "15-minute futures candles (IBKR)",
+      "publisher": "Interactive Brokers TWS / Gateway",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "lane": "market_data",
+      "description": "15-minute front-contract TRADES bars for CL, BZ, NG, HG, GC, SI, ZC, ZW and ZS, read-only from the configured TWS instance. New pulls use a rolling request window and stored bars are retained. The job yields to a running options snapshot and skips while TWS is unreachable.",
+      "jobs": ["options:futures-intraday"],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "changes": [{"kind": "sql", "database": "ibkr", "query": "SELECT COUNT(*) FROM futures_intraday_bars"}],
+      "release": "Each completed 15-min bar while CME Globex trades (Sunday 18:00 to Friday 17:00 New York)",
+      "schedule": {
+        "kind": "interval",
+        "hours": 0.25
+      },
+      "probe": {
+        "kind": "json",
+        "path": "state/futures_intraday.json",
+        "field": "checked_at"
+      },
+      "through": {
+        "path": "state/futures_intraday.json",
+        "field": "data_through",
+        "status": "status",
+        "basis": "End of the newest stored 15-min CL front-month bar"
+      }
+    },
+    {
+      "id": "ibkr_equities",
+      "access_providers": ["ibkr"],
+      "name": "XOP adjusted daily closes (IBKR)",
+      "publisher": "Interactive Brokers TWS / Gateway",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "lane": "market_data",
+      "description": "SPDR S&P Oil & Gas Exploration & Production ETF (XOP, NYSE Arca) daily closes adjusted for distributions and splits (IBKR ADJUSTED_LAST, regular trading hours), read-only from the configured TWS instance, for the WTI vs oil equities comparison only. One 2-year request after each weekday close (16:30 New York); the stored snapshot stays when a request fails. Skipped while TWS is unreachable.",
+      "jobs": ["options:equity-history"],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "changes": [
+        {
+          "kind": "json",
+          "path": "data/clean/pricing/equities/ibkr/XOP.json",
+          "ignore": [
+            "fetched_at"
+          ]
+        }
+      ],
+      "release": "Each NYSE session's official close, collected from 16:30 New York (pricing/equity_history.py due rule)",
+      "schedule": {
+        "kind": "interval",
+        "hours": 0.25
+      },
+      "probe": {
+        "kind": "json",
+        "path": "state/equity_history.json",
+        "field": "last_session",
+        "observation": true
+      }
+    },
+    {
+      "id": "market_context",
+      "access_providers": ["noaa", "tsa"],
+      "name": "Demand context (TSA, CPC outlooks)",
+      "publisher": "TSA, NOAA Climate Prediction Center",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "description": "TSA checkpoint throughput and CPC 6-10 / 8-14 day temperature outlooks.",
+      "jobs": [
+        "market_context/sync.py"
+      ],
+      "stages": [
+        "market_context/prepare.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "providers": [
+        "Market context"
+      ],
+      "changes": [
+        {
+          "kind": "json",
+          "path": "data/clean/market_context/prepared.json",
+          "ignore": [
+            "prepared_at",
+            "checked_at",
+            "last_success_at"
+          ]
+        }
+      ],
+      "release": "Daily: TSA throughput in the morning ET, CPC outlooks around 15:00 ET",
+      "schedule": {
+        "kind": "daily",
+        "time": "16:00",
+        "timezone": "America/New_York"
+      },
+      "probe": {
+        "kind": "provider"
+      },
+      "expect": {
+        "max_age_days": 3
+      }
+    },
+    {
+      "id": "noaa_gfs",
+      "access_providers": ["noaa"],
+      "lane": "weather_forecast",
+      "name": "NOAA GFS gas weather forecasts",
+      "publisher": "NOAA/NCEP",
+      "category": "Weather & disruptions",
+      "tier": "fast",
+      "url": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+      "description": "Original operational forecasts for Lower 48 gas-weighted temperatures, HDD and CDD.",
+      "jobs": [],
+      "stages": ["weather/gfs_sync.py"],
+      "catalog": [],
+      "providers": [],
+      "release": "Model initialization at 00, 06, 12 and 18 UTC. NODD availability varies by cycle.",
+      "schedule": {"kind": "interval", "hours": 1, "align": true},
+      "probe": {"kind": "json", "path": "state/gfs_forecast_health.json", "field": "initialized_at", "observation": true, "collection_is_update": true},
+      "publication": {
+        "calendar": "reported",
+        "reported": {
+          "path": "state/gfs_forecast_health.json", "field": "last_success",
+          "basis": "Latest required object or index timestamp on NOAA NODD",
+          "quality_field": "availability_quality"
+        },
+        "note": "The original NOAA dissemination time may be earlier. There is no fixed NODD publication time."
+      },
+      "collector_health": {"job": "weather/gfs_sync.py", "path": "state/gfs_forecast_health.json"},
+      "summary": {"kind": "json", "path": "state/gfs_forecast_health.json"},
+      "through": {
+        "path": "state/gfs_forecast_health.json", "field": "valid_through",
+        "basis": "Last complete Lower 48 forecast local date", "status": "status",
+        "stale": "forecast_cycle_late", "stale_basis": "latest cycle due after the 12-hour grace period is absent"
+      }
+    },
+    {
+      "id": "noaa_weather",
+      "access_providers": ["noaa"],
+      "name": "NOAA weather",
+      "publisher": "NOAA",
+      "category": "Weather & disruptions",
+      "tier": "fast",
+      "description": "Station temperatures, degree days, storms and weather-weighted gas demand regions.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "NOAA Weather"
+      ],
+      "release": "Daily station updates (previous day)",
+      "schedule": {
+        "kind": "daily",
+        "time": "07:00",
+        "timezone": "UTC"
+      },
+      "probe": {
+        "kind": "provider"
+      },
+      "expect": {
+        "max_age_days": 4
+      },
+      "retry": {
+        "overdue_after_hours": 48
+      }
+    },
+    {
+      "id": "gulf_disruptions",
+      "access_providers": ["noaa", "bsee"],
+      "name": "Gulf of Mexico offshore disruptions",
+      "publisher": "BSEE",
+      "category": "Weather & disruptions",
+      "tier": "fast",
+      "description": "Shut-in production statements during storms.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "changes": [
+        {
+          "kind": "json",
+          "path": "data/clean/gulf/disruptions.json",
+          "ignore": [
+            "fetched_at",
+            "analysis_at",
+            "checked_at",
+            "retrieved_at",
+            "historical_positions_fetched_at",
+            "errors",
+            "production_freshness"
+          ]
+        }
+      ],
+      "summary": {
+        "kind": "json",
+        "path": "state/gulf_sync.json"
+      },
+      "release": "Event-driven: daily statements while a storm affects offshore operations",
+      "schedule": {
+        "kind": "interval",
+        "hours": 6
+      }
+    },
+    {
+      "id": "nga",
+      "access_providers": ["nga"],
+      "name": "NGA maritime warnings",
+      "publisher": "U.S. National Geospatial-Intelligence Agency",
+      "category": "Weather & disruptions",
+      "tier": "fast",
+      "description": "NAVAREA / HYDROPAC broadcast warnings for shipping lanes and terminals.",
+      "stages": [
+        "fast/build_infrastructure_status.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/nga/current.json"
+        }
+      ],
+      "release": "Continuous; warnings are issued at any time",
+      "schedule": {
+        "kind": "interval",
+        "hours": 3
+      }
+    },
+    {
+      "id": "gdacs",
+      "access_providers": ["gdacs"],
+      "name": "GDACS disaster alerts",
+      "publisher": "Global Disaster Alert and Coordination System",
+      "category": "Weather & disruptions",
+      "tier": "fast",
+      "description": "Cyclone, earthquake and flood alerts near energy infrastructure.",
+      "stages": [
+        "fast/build_infrastructure_status.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/gdacs/current.json",
+          "files": [
+            "observations"
+          ]
+        }
+      ],
+      "release": "Continuous; alerts are issued at any time",
+      "schedule": {
+        "kind": "interval",
+        "hours": 3
+      }
+    },
+    {
+      "id": "eia_930_gas_generation",
+      "access_providers": ["eia"],
+      "name": "EIA-930 Lower 48 gas-fired electricity generation",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://www.eia.gov/electricity/930-content/about.html",
+      "description": "Hourly Lower 48 gas-fired net electricity generation in MWh. Observation times are hour-ending UTC.",
+      "jobs": ["eia/generation.py"],
+      "stages": ["energy/sync.py", "asof/61_current_trading_snapshot.py"],
+      "required_stages": ["energy/sync.py", "asof/61_current_trading_snapshot.py"],
+      "catalog": ["EIA"],
+      "catalog_datasets": "us_gas_fired_net_generation_hourly",
+      "providers": [],
+      "release": "Hourly data, polled daily with a rolling 14-day revision window",
+      "schedule": {"kind": "interval", "hours": 24},
+      "probe": {"kind": "publication", "dataset": "generation"},
+      "observation_release_schedule": "eia_930"
+    },
+    {
+      "id": "eia_gas_monthly",
+      "access_providers": ["eia"],
+      "name": "EIA Natural Gas Monthly",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Fundamentals",
+      "tier": "daily",
+      "url": "https://www.eia.gov/naturalgas/monthly/",
+      "description": "U.S. dry gas production, consumption by sector, pipeline trade and LNG exports.",
+      "jobs": ["eia/gas_monthly.py"],
+      "stages": ["energy/sync.py"],
+      "required_stages": ["energy/sync.py"],
+      "catalog": ["EIA"],
+      "catalog_datasets": "gas_*",
+      "providers": [],
+      "release": "Monthly observations, typically published about two months after the reference month",
+      "schedule": {"kind": "daily", "time": "06:00", "timezone": "UTC", "weekdays": [0, 1, 2, 3, 4]},
+      "probe": {"kind": "publication", "dataset": "monthly_gas"},
+      "observation_release_schedule": "eia_ngm"
+    },
+    {
+      "id": "eia_petroleum",
+      "access_providers": ["eia"],
+      "name": "EIA petroleum detail (monthly)",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Fundamentals",
+      "tier": "daily",
+      "url": "https://www.eia.gov/petroleum/supply/monthly/",
+      "description": "Petroleum Supply Monthly, inventories and prices from the EIA API.",
+      "jobs": [
+        "eia/petroleum.py",
+        "eia/petroleum_validate.py"
+      ],
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "EIA"
+      ],
+      "providers": [
+        "EIA"
+      ],
+      "release": "Petroleum Supply Monthly on the last business day of the month (data two months back); other tables vary",
+      "catalog_datasets": "petroleum_*",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "depth_archive",
+      "access_providers": ["depth_archive"],
+      "name": "Historical Depth (manual import)",
+      "publisher": "User-supplied order book recordings",
+      "category": "Trading-critical",
+      "tier": "daily",
+      "description": "Checks the Depth Archive and prepares historical sessions from its published Parquet. Hosts configured for Depth Import can also register events in the local database.",
+      "jobs": [
+        "market_depth/sync.py"
+      ],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Order book recordings are imported manually. Sessions not imported yet are expected and are not a collection failure. The archive is checked every six hours.",
+      "schedule": {
+        "kind": "interval",
+        "hours": 6
+      },
+      "probe": {
+        "kind": "json",
+        "path": "state/market_depth_archive.json",
+        "field": "last",
+        "observation": true
+      },
+      "summary": {
+        "kind": "json",
+        "path": "state/market_depth_archive.json"
+      }
+    },
+    {
+      "id": "steo",
+      "access_providers": ["eia"],
+      "name": "EIA Short-Term Energy Outlook",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Fundamentals",
+      "tier": "daily",
+      "url": "https://www.eia.gov/outlooks/steo/",
+      "description": "Monthly global balance, production and demand forecasts with vintages.",
+      "jobs": [
+        "steo/sync.py"
+      ],
+      "stages": [
+        "trading_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "providers": [
+        "STEO"
+      ],
+      "probe": {
+        "kind": "editions",
+        "path": "data/derived/steo/index.json"
+      },
+      "collector_health": {
+        "path": "state/steo_health.json",
+        "job": "steo/sync.py",
+        "success_field": "last_successful_poll_at"
+      },
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/steo/manifest.json"
+        }
+      ],
+      "release": "Monthly, usually the Tuesday after the first Thursday of the month, 12:00 ET",
+      "publication": {
+        "calendar": "catalyst",
+        "type": "eia_steo"
+      },
+      "schedule": {
+        "kind": "daily",
+        "time": "17:00",
+        "timezone": "America/New_York"
+      }
+    },
+    {
+      "id": "opec",
+      "access_providers": ["opec"],
+      "name": "OPEC Monthly Oil Market Report",
+      "publisher": "OPEC",
+      "category": "Fundamentals",
+      "tier": "daily",
+      "assessment_priority": true,
+      "url": "https://www.opec.org/monthly-oil-market-report.html",
+      "description": "Operator-supplied PDFs with production, targets and demand forecasts.",
+      "jobs": [],
+      "frozen": true,
+      "stages": [
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "providers": [
+        "OPEC"
+      ],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/opec/manifest.json"
+        }
+      ],
+      "release": "Monthly, mid-month (published calendar, typically the 10th-15th)",
+      "publication": {
+        "calendar": "catalyst",
+        "type": "opec_momr"
+      },
+      "schedule": {
+        "kind": "daily",
+        "time": "13:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "official_production",
+      "access_providers": ["anp", "cer", "sodir", "statcan", "desnz", "nsta"],
+      "name": "Official national production",
+      "publisher": "ANP, CER, DESNZ, NSTA, SODIR, Statistics Canada",
+      "category": "Fundamentals",
+      "tier": "daily",
+      "description": "Field and national crude production from Brazil, Canada, UK and Norway regulators.",
+      "jobs": [
+        "official_production/sync.py",
+        "official_production/validate.py"
+      ],
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "ANP",
+        "CER",
+        "DESNZ",
+        "NSTA",
+        "SODIR",
+        "Statistics Canada"
+      ],
+      "providers": [
+        "ANP",
+        "CER",
+        "NSTA",
+        "SODIR"
+      ],
+      "release": "Monthly, each regulator on its own calendar (about 1-3 months after the production month)",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "asian_oil",
+      "access_providers": ["ppac", "meti", "nbs_china"],
+      "name": "Asian oil statistics",
+      "publisher": "NBS China, PPAC India, METI Japan",
+      "category": "Fundamentals",
+      "tier": "daily",
+      "description": "China refinery runs and output, India consumption and production, Japan refining and stocks.",
+      "jobs": [
+        "asian_oil/sync.py",
+        "asian_oil/validate.py"
+      ],
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "NBS",
+        "PPAC",
+        "METI"
+      ],
+      "providers": [
+        "NBS",
+        "PPAC",
+        "METI"
+      ],
+      "release": "Monthly: NBS around the 15th-17th, PPAC and METI later in the month",
+      "schedule": {
+        "kind": "daily",
+        "time": "09:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "mysteel",
+      "access_providers": ["mysteel"],
+      "name": "Mysteel / Longzhong China product stocks",
+      "publisher": "Mysteel / Longzhong (隆众资讯)",
+      "category": "Fundamentals",
+      "tier": "daily",
+      "description": "Weekly China gasoline and diesel commercial inventory survey.",
+      "jobs": [
+        "mysteel/90_sync_all_mysteel.py"
+      ],
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "Mysteel"
+      ],
+      "providers": [
+        "Mysteel"
+      ],
+      "release": "Thursday afternoon Beijing time (survey date)",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 3,
+        "time": "16:00",
+        "timezone": "Asia/Shanghai"
+      },
+      "publication": {
+        "calendar": "schedule",
+        "approximate": true
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/mysteel/china_products_weekly.csv",
+        "column": "period"
+      },
+      "expect": {
+        "max_age_days": 3
+      },
+      "retry": {
+        "overdue_after_hours": 72
+      }
+    },
+    {
+      "id": "gacc",
+      "access_providers": ["gacc"],
+      "name": "China Customs (GACC) petroleum trade",
+      "publisher": "General Administration of Customs of China",
+      "category": "Fundamentals",
+      "tier": "daily",
+      "url": "http://english.customs.gov.cn/",
+      "description": "Monthly crude and product imports/exports.",
+      "jobs": [
+        "gacc/90_sync_all_gacc.py"
+      ],
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "GACC"
+      ],
+      "providers": [
+        "GACC"
+      ],
+      "release": "English tables around the 20th of the following month; January is published together with February (no February cycle)",
+      "schedule": {
+        "kind": "monthly",
+        "day": 20,
+        "time": "10:00",
+        "timezone": "Asia/Shanghai",
+        "skip_months": [
+          2
+        ]
+      },
+      "publication": {
+        "calendar": "schedule",
+        "approximate": true,
+        "note": "GACC does not announce the English table dates; the 20th is the usual day."
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/gacc/china_crude_oil_imports.csv",
+        "column": "period",
+        "value_column": "value"
+      },
+      "expect": {
+        "max_age_days": 60
+      },
+      "retry": {
+        "overdue_after_hours": 240
+      }
+    },
+    {
+      "id": "russian_seaborne",
+      "access_providers": ["digitraffic"],
+      "name": "Russian seaborne analysis",
+      "publisher": "Digitraffic AIS, published customs trade, PortWatch",
+      "category": "Shipping & physical",
+      "tier": "daily",
+      "url": "https://www.digitraffic.fi/en/marine-traffic/",
+      "description": "Observed vessels and apparent tanker exits at Russian Baltic terminals, with reported customs quantities of Russian origin. Each run reads only new and revised customs slices.",
+      "stages": ["russian_seaborne/sync.py"],
+      "catalog": [],
+      "providers": [],
+      "summary": {
+        "kind": "json",
+        "path": "state/russian_seaborne_health.json"
+      },
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/derived/russian_seaborne/current.json"
+        }
+      ],
+      "release": "Recalculated daily, and after each customs trade update",
+      "schedule": {
+        "kind": "interval",
+        "hours": 24
+      },
+      "probe": {
+        "kind": "json",
+        "path": "state/russian_seaborne_health.json",
+        "field": "computed_at"
+      }
+    },
+    {
+      "id": "portwatch",
+      "access_providers": ["portwatch"],
+      "name": "IMF PortWatch",
+      "publisher": "IMF / University of Oxford",
+      "category": "Shipping & physical",
+      "tier": "daily",
+      "url": "https://portwatch.imf.org/",
+      "description": "Daily port calls, chokepoint transits and disruptions (global, plus the Saudi ledger derived from it).",
+      "stages": [
+        "fast/build_infrastructure_status.py",
+        "russian_seaborne/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/portwatch/current.json"
+        },
+        {
+          "kind": "sha256",
+          "path": "data/clean/portwatch_global/current.json"
+        }
+      ],
+      "release": "Weekly update on Tuesdays (data through the previous weekend)",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 1,
+        "time": "15:00",
+        "timezone": "UTC"
+      },
+      "publication": {
+        "calendar": "schedule",
+        "approximate": true,
+        "note": "PortWatch updates on Tuesdays; the time is not announced."
+      },
+      "probe": {
+        "kind": "json",
+        "path": "data/clean/portwatch_global/current.json",
+        "earliest_fields": ["dataset_dates.ports.last_date", "dataset_dates.chokepoints.last_date"],
+        "observation": true
+      },
+      "expect": {
+        "max_age_days": 5
+      },
+      "retry": {
+        "backoff_minutes": [
+          60,
+          120,
+          240
+        ],
+        "overdue_after_hours": 72,
+        "overdue_retry_hours": 12
+      }
+    },
+    {
+      "id": "official_notices",
+      "access_providers": ["cpc_pipeline", "iraq_somo", "libya_noc", "marad", "ukmto"],
+      "name": "Official disruption notices",
+      "publisher": "CPC, Iraq SOMO, JMIC/UKMTO, Libya NOC, MARAD",
+      "category": "Shipping & physical",
+      "tier": "daily",
+      "description": "Operator and maritime-security notices that confirm outages or force majeure.",
+      "stages": [
+        "fast/build_infrastructure_status.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "providers": [
+        "official_notices",
+        "iraq_somo",
+        "cpc",
+        "jmic",
+        "ukmto",
+        "libya_noc",
+        "marad"
+      ],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/iraq_somo/current.json"
+        }
+      ],
+      "release": "Event-driven",
+      "schedule": {
+        "kind": "interval",
+        "hours": 12
+      }
+    },
+    {
+      "id": "aramco",
+      "access_providers": ["aramco", "saudi_moe"],
+      "name": "Saudi Aramco news",
+      "publisher": "Saudi Aramco",
+      "category": "Shipping & physical",
+      "tier": "daily",
+      "description": "Official Aramco announcements relevant to Saudi supply.",
+      "stages": [
+        "fast/build_infrastructure_status.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/aramco/current.json"
+        }
+      ],
+      "release": "Event-driven (RSS)",
+      "schedule": {
+        "kind": "interval",
+        "hours": 12
+      }
+    },
+    {
+      "id": "statcan",
+      "access_providers": ["statcan"],
+      "name": "Statistics Canada inventories",
+      "publisher": "Statistics Canada",
+      "category": "Inventories",
+      "tier": "daily",
+      "description": "Canadian crude and product stocks.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "Statistics Canada"
+      ],
+      "release": "Monthly, roughly two months after the reference month",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "desnz",
+      "access_providers": ["desnz"],
+      "name": "UK DESNZ oil statistics",
+      "publisher": "UK Department for Energy Security and Net Zero",
+      "category": "Inventories",
+      "tier": "daily",
+      "description": "UK oil stocks and supply (Energy Trends).",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "DESNZ"
+      ],
+      "release": "Monthly, usually the last Thursday of the month",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "anre",
+      "access_providers": ["meti"],
+      "name": "Japan ANRE petroleum statistics",
+      "publisher": "ANRE via e-Stat",
+      "category": "Inventories",
+      "tier": "daily",
+      "description": "Japanese crude and product stocks.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "ANRE via e-Stat"
+      ],
+      "release": "Monthly, end of the following month",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "australia",
+      "access_providers": ["australia_energy"],
+      "name": "Australian Petroleum Statistics",
+      "publisher": "Australian Department of Climate Change, Energy, the Environment and Water",
+      "category": "Inventories",
+      "tier": "daily",
+      "description": "Australian stocks, sales and refinery output.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "Australian Petroleum Statistics"
+      ],
+      "release": "Monthly, about two to three months after the reference month",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "entsog",
+      "access_providers": ["entsog"],
+      "name": "ENTSOG gas flows",
+      "publisher": "ENTSOG Transparency Platform",
+      "category": "Gas",
+      "tier": "daily",
+      "url": "https://transparency.entsog.eu/",
+      "description": "European pipeline gas flows by interconnection point.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "ENTSOG"
+      ],
+      "release": "Daily, for the previous gas day",
+      "schedule": {
+        "kind": "daily",
+        "time": "08:00",
+        "timezone": "UTC"
+      },
+      "probe": {
+        "kind": "provider"
+      },
+      "expect": {
+        "max_age_days": 3
+      },
+      "retry": {
+        "backoff_minutes": [
+          60,
+          120,
+          240
+        ],
+        "overdue_after_hours": 24
+      }
+    },
+    {
+      "id": "gie",
+      "access_providers": ["gie"],
+      "name": "GIE AGSI+ / ALSI gas storage and LNG",
+      "publisher": "Gas Infrastructure Europe",
+      "category": "Gas",
+      "tier": "daily",
+      "url": "https://agsi.gie.eu/",
+      "description": "European gas storage and LNG terminal inventories.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "GIE AGSI",
+        "GIE ALSI"
+      ],
+      "providers": [
+        "GIE AGSI",
+        "GIE ALSI"
+      ],
+      "release": "Daily 18:00 CET for the previous gas day (updated again at 19:30)",
+      "schedule": {
+        "kind": "daily",
+        "time": "19:45",
+        "timezone": "Europe/Brussels"
+      },
+      "probe": {
+        "kind": "provider"
+      },
+      "expect": {
+        "max_age_days": 3
+      },
+      "retry": {
+        "backoff_minutes": [
+          30,
+          60,
+          120,
+          240
+        ],
+        "overdue_after_hours": 24
+      }
+    },
+    {
+      "id": "aviation_activity",
+      "access_providers": ["eurocontrol", "eurostat", "qatar_caa", "singstat", "statcan"],
+      "name": "Aviation activity",
+      "publisher": "EUROCONTROL, Eurostat, SingStat, Qatar CAA",
+      "category": "Demand",
+      "tier": "daily",
+      "description": "Flight counts and airport passengers as jet fuel demand context.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "EUROCONTROL",
+        "Eurostat airports",
+        "SingStat",
+        "Qatar CAA"
+      ],
+      "providers": [
+        "EUROCONTROL",
+        "Eurostat airports",
+        "SingStat",
+        "Qatar CAA"
+      ],
+      "release": "EUROCONTROL daily (previous day); the others monthly",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "bts",
+      "access_providers": ["bts"],
+      "name": "BTS U.S. air traffic",
+      "publisher": "U.S. Bureau of Transportation Statistics",
+      "category": "Demand",
+      "tier": "daily",
+      "description": "U.S. airline traffic and fuel consumption.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "BTS"
+      ],
+      "release": "Monthly, with a lag of several months",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "release_date_audit",
+      "name": "Release-date audit",
+      "publisher": "Internal",
+      "category": "Internal",
+      "tier": "daily",
+      "description": "Checks observed first-seen dates against publisher calendars (reports/release_date_audit.csv).",
+      "jobs": [
+        "asof/62_release_date_audit.py"
+      ],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Internal, daily",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:30",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "jodi",
+      "access_providers": ["jodi"],
+      "name": "JODI Oil World Database",
+      "publisher": "Joint Organisations Data Initiative",
+      "category": "Fundamentals",
+      "tier": "slow",
+      "url": "https://www.jodidata.org/oil/",
+      "description": "Monthly production, demand, trade, refinery intake and stocks for ~100 countries.",
+      "jobs": [
+        "jodi/01_sync_primary.py",
+        "jodi/02_sync_secondary.py",
+        "jodi/10_crude_production.py",
+        "jodi/11_crude_exports.py",
+        "jodi/12_crude_imports.py",
+        "jodi/13_crude_closing_stocks.py",
+        "jodi/14_crude_stock_change.py",
+        "jodi/15_crude_refinery_intake.py",
+        "jodi/16_total_products_demand.py",
+        "jodi/17_total_products_closing_stocks.py",
+        "jodi/18_important_country_views.py",
+        "jodi/19_jet_kerosene_demand.py",
+        "jodi/20_product_trade.py",
+        "jodi/inventories.py",
+        "jodi/vintages.py"
+      ],
+      "stages": [
+        "energy/sync.py",
+        "trade_mirror/build.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "JODI"
+      ],
+      "providers": [
+        "JODI"
+      ],
+      "release": "Monthly update around the 17th-20th; month M first appears about seven weeks after it ends",
+      "schedule": {
+        "kind": "monthly",
+        "day": 18,
+        "time": "12:00",
+        "timezone": "UTC"
+      },
+      "publication": {
+        "calendar": "jodi"
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/jodi/crude_production_kbd.csv",
+        "column": "TIME_PERIOD",
+        "value_column": "OBS_VALUE"
+      },
+      "expect": {
+        "max_age_days": 95
+      },
+      "retry": {
+        "backoff_minutes": [
+          240,
+          480
+        ],
+        "overdue_after_hours": 168,
+        "overdue_retry_hours": 24
+      }
+    },
+    {
+      "id": "eia_international",
+      "access_providers": ["eia"],
+      "name": "EIA International",
+      "publisher": "U.S. Energy Information Administration",
+      "category": "Fundamentals",
+      "tier": "slow",
+      "url": "https://www.eia.gov/international/data/world",
+      "description": "Monthly and annual production and consumption by country; compared with JODI and OPEC.",
+      "jobs": [
+        "eia/international.py",
+        "eia/international_validate.py",
+        "eia/international_prepare.py"
+      ],
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "EIA International"
+      ],
+      "providers": [
+        "EIA International"
+      ],
+      "release": "Irregular monthly updates",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 5,
+        "time": "02:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "petroleum_trade",
+      "access_providers": ["eurostat", "india_dgcis", "japan_customs", "korea_customs", "epdk", "census"],
+      "name": "Customs petroleum trade",
+      "publisher": "U.S. Census, Eurostat Comext",
+      "category": "Trade",
+      "tier": "slow",
+      "description": "Bilateral crude and product trade by partner country.",
+      "jobs": [
+        "petroleum_trade/sync.py"
+      ],
+      "stages": [
+        "petroleum_trade/sync.py --prepare-only",
+        "trade_mirror/build.py",
+        "russian_seaborne/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "summary": {"kind": "json", "path": "state/petroleum_trade_health.json"},
+      "providers": [
+        "Petroleum trade",
+        "Comext",
+        "Census"
+      ],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/petroleum_trade/manifest.json"
+        }
+      ],
+      "release": "Monthly, about six weeks after the reference month",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 5,
+        "time": "02:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "census_trade",
+      "access_providers": ["census"],
+      "name": "US Census customs backfill",
+      "publisher": "U.S. Census Bureau",
+      "category": "Trade",
+      "tier": "daily",
+      "description": "Bounded daily US Census petroleum trade backfill; does nothing until CENSUS_DAILY_BUDGET is set. Published by the weekly customs run.",
+      "jobs": [
+        "petroleum_trade/census_daily.py"
+      ],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Monthly, about five weeks after the reference month; history 2013 onward",
+      "schedule": {
+        "kind": "daily",
+        "time": "05:40",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "comtrade_backfill",
+      "access_providers": ["comtrade"],
+      "name": "UN Comtrade history backfill",
+      "publisher": "United Nations",
+      "category": "Trade",
+      "tier": "daily",
+      "description": "Bounded daily 2010+ Comtrade history backfill sharing the key's daily stop; does nothing until COMTRADE_DAILY_BUDGET is set. Published by the weekly Comtrade run.",
+      "jobs": [
+        "comtrade/backfill_daily.py"
+      ],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Continuous as reporters submit; history 2010 onward",
+      "schedule": {
+        "kind": "daily",
+        "time": "06:10",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "comtrade",
+      "access_providers": ["comtrade"],
+      "name": "UN Comtrade",
+      "publisher": "United Nations",
+      "category": "Trade",
+      "tier": "slow",
+      "description": "Reporter-country petroleum trade (needs COMTRADE_API_KEY).",
+      "stages": [
+        "energy/sync.py",
+        "petroleum_trade/sync.py --prepare-only",
+        "trade_mirror/build.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "UN Comtrade"
+      ],
+      "release": "Continuous as reporters submit; most countries 1-3 months after the month",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 5,
+        "time": "03:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "eurostat",
+      "access_providers": ["eurostat"],
+      "name": "Eurostat oil and macroeconomics",
+      "publisher": "Eurostat",
+      "category": "Fundamentals",
+      "tier": "slow",
+      "description": "Oil supply and stocks plus inflation, employment, GDP, manufacturing, retail, housing, government debt and long-term yields.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "Eurostat"
+      ],
+      "release": "Monthly, two to three months after the reference month",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 5,
+        "time": "03:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "world_bank",
+      "access_providers": ["world_bank"],
+      "name": "World Bank indicators",
+      "publisher": "World Bank",
+      "category": "Long-term",
+      "tier": "slow",
+      "description": "Annual macro, energy intensity and transport indicators for countries and selected aggregates.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "World Bank"
+      ],
+      "release": "Annual, with irregular revisions",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 5,
+        "time": "04:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "bis",
+      "access_providers": ["bis"],
+      "name": "BIS policy rates and real effective exchange rates",
+      "publisher": "Bank for International Settlements",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://data.bis.org/topics/CBPOL",
+      "description": "Month-end policy rates and monthly real broad effective exchange rate indices (2020=100).",
+      "jobs": ["macro_market/sync.py"],
+      "stages": ["energy/sync.py"],
+      "catalog": ["BIS"],
+      "providers": ["BIS"],
+      "release": "Monthly observations, refreshed daily",
+      "schedule": {"kind": "interval", "hours": 24}
+    },
+    {
+      "id": "ecb",
+      "access_providers": ["ecb"],
+      "name": "ECB policy rates, yield curves and inflation expectations",
+      "publisher": "European Central Bank",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://data.ecb.europa.eu/",
+      "description": "Daily deposit facility rate, all-ratings euro-area nominal spot yields and surveyed longer-term HICP expectations.",
+      "jobs": ["macro_market/sync.py"],
+      "stages": ["energy/sync.py"],
+      "catalog": ["ECB"],
+      "providers": ["ECB"],
+      "release": "Business-day yields and quarterly expectations",
+      "schedule": {"kind": "interval", "hours": 24}
+    },
+    {
+      "id": "us_macro",
+      "access_providers": ["nyfed", "fed", "us_treasury", "bea", "bls", "census", "dol"],
+      "name": "U.S. macro from official publishers",
+      "publisher": "Federal Reserve Board, U.S. Treasury and New York Fed",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://www.federalreserve.gov/data/ddp-retirement-frequently-asked-questions.htm",
+      "description": "Official U.S. macro releases, market rates, and Treasury spreads and inflation compensation calculated from matching par yields.",
+      "jobs": [
+        "macro_market/sync_us.py"
+      ],
+      "stages": [
+        "energy/sync.py"
+      ],
+      "catalog": [
+        "Federal Reserve Board",
+        "U.S. Treasury",
+        "New York Fed",
+        "Savytskyi Research"
+      ],
+      "providers": [
+        "Federal Reserve Board",
+        "U.S. Treasury",
+        "Federal Reserve Bank of New York"
+      ],
+      "summary": {
+        "kind": "json",
+        "path": "state/us_macro_summary.json"
+      },
+      "release": "Daily checks, publisher release frequency varies by series",
+      "schedule": {
+        "kind": "interval",
+        "hours": 24
+      },
+      "probe": {
+        "kind": "csv",
+        "path": "data/clean/us_macro/treasury_bill_3m_daily.csv",
+        "column": "observation_date",
+        "value_column": "DTB3"
+      }
+    },
+    {
+      "id": "oecd_macro",
+      "access_providers": ["oecd"],
+      "name": "OECD international macro indicators",
+      "publisher": "OECD",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://data-explorer.oecd.org/",
+      "description": "Monthly benchmark sovereign yields, harmonised unemployment and amplitude-adjusted leading indicators.",
+      "jobs": [
+        "macro_market/sync.py"
+      ],
+      "stages": [
+        "energy/sync.py"
+      ],
+      "catalog": [
+        "OECD"
+      ],
+      "providers": [
+        "OECD"
+      ],
+      "release": "Publisher releases, checked by the daily macro job",
+      "schedule": {
+        "kind": "interval",
+        "hours": 24
+      }
+    },
+    {
+      "id": "imf_macro",
+      "access_providers": ["imf"],
+      "name": "IMF GDP and primary commodity prices",
+      "publisher": "IMF",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://data.imf.org/",
+      "description": "Selected QNEA and PCPS series with installation-level authorization for each dataset.",
+      "jobs": [
+        "macro_market/sync.py"
+      ],
+      "stages": [
+        "energy/sync.py"
+      ],
+      "catalog": [
+        "IMF"
+      ],
+      "providers": [
+        "IMF"
+      ],
+      "release": "Publisher releases, checked by the daily macro job",
+      "schedule": {
+        "kind": "interval",
+        "hours": 24
+      }
+    },
+    {
+      "id": "publisher_rates",
+      "access_providers": ["publisher_vintages"],
+      "name": "Federal Reserve H.15 editions",
+      "publisher": "Federal Reserve Board",
+      "category": "Daily",
+      "tier": "daily",
+      "description": "Capture the Board’s dated Treasury yield release for prospective vintage history.",
+      "jobs": ["macro_market/sync_publisher_vintages.py"],
+      "stages": [],
+      "catalog": [],
+      "providers": ["Macro publisher vintages"],
+      "probe": {"kind": "json", "path": "reports/publisher_vintages.json", "field": "computed_at"},
+      "release": "Business-day H.15 editions",
+      "schedule": {"kind": "interval", "hours": 24}
+    },
+    {
+      "id": "macro_calendar",
+      "access_providers": ["abs", "boc", "boe", "boj", "ecb", "eurostat", "fed", "fmp", "ism", "nbs_china", "rba", "japan_statistics", "statcan", "bea", "bls", "census", "dol", "ons"],
+      "name": "Economic release and central bank calendars",
+      "publisher": "Central banks and national statistics agencies",
+      "category": "Daily",
+      "tier": "daily",
+      "description": "Official decision dates, economic release schedules and retained release histories.",
+      "jobs": ["macro_market/sync_calendar.py"],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "probe": {"kind": "json", "path": "data/clean/macro_calendar/current.json", "field": "updated_at"},
+      "expect": {"max_age_days": 3},
+      "release": "Publisher calendars refreshed daily",
+      "schedule": {"kind": "interval", "hours": 24}
+    },
+    {
+      "id": "cftc_bank_participation",
+      "access_providers": ["cftc"],
+      "name": "CFTC Bank Participation Reports",
+      "publisher": "U.S. Commodity Futures Trading Commission",
+      "category": "Positioning",
+      "tier": "daily",
+      "url": "https://www.cftc.gov/MarketReports/BankParticipationReports/index.htm",
+      "description": "COMEX gold and silver bank positions in separate futures and gross options reports. The dates on the reports identify the positions.",
+      "jobs": ["cftc/bank_participation.py"],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Monthly, normally the first Friday at 15:30 ET, checked daily",
+      "schedule": {"kind": "interval", "hours": 24},
+      "probe": {"kind": "publication", "dataset": "bank_participation"},
+      "changes": [
+        {"kind": "file", "path": "data/clean/cftc/bank_participation_futures.csv"},
+        {"kind": "file", "path": "data/clean/cftc/bank_participation_gross_options.csv"}
+      ],
+      "observation_release_schedule": "cftc_bank_participation"
+    },
+    {
+      "id": "cftc_fx",
+      "access_providers": ["cftc"],
+      "name": "CFTC currency and equity-index positioning",
+      "publisher": "U.S. Commodity Futures Trading Commission",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://publicreportinghub.cftc.gov/d/gpe5-46if",
+      "description": "Futures-only currency and ES, NQ and RTY positions from Traders in Financial Futures, by reporting category.",
+      "jobs": ["cftc/fx.py"],
+      "stages": ["energy/sync.py"],
+      "catalog": ["CFTC TFF"],
+      "providers": ["CFTC TFF"],
+      "collector_health": {"path": "state/cftc_fx_tff_fetch_health.json", "job": "cftc/fx.py"},
+      "probe": {"kind": "csv", "path": "data/clean/cftc/cftc_fx_tff.csv", "column": "observation_date"},
+      "publication": {"calendar": "schedule"},
+      "expect": {"max_age_days": 14},
+      "release": "Wednesday and Friday 15:30 ET for Monday and Wednesday positions from Dec 16, 2026, subject to the CFTC calendar",
+      "schedule": {"cot": "CFTC", "kind": "weekly", "weekday": 4, "time": "15:30", "timezone": "America/New_York", "holiday_delay": true}
+    },
+    {
+      "id": "usda_agriculture",
+      "access_providers": ["usda"],
+      "name": "USDA agricultural fundamentals",
+      "publisher": "U.S. Department of Agriculture",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://www.usda.gov/about-usda/general-information/staff-offices/office-chief-economist/commodity-markets/wasde-report",
+      "description": "Historical WASDE releases, PSD balances, NASS Crop Progress and USDA Export Sales for corn, wheat and soybeans.",
+      "jobs": ["agriculture/sync.py"],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "collector_health": {"path": "state/agriculture.json", "job": "agriculture/sync.py"},
+      "summary": {"kind": "json", "path": "state/agriculture.json"},
+      "release": "Monthly WASDE and PSD, weekly Crop Progress in season and Export Sales.",
+      "schedule": {"kind": "interval", "hours": 24}
+    },
+    {
+      "id": "usgs_metals",
+      "access_providers": ["usgs"],
+      "name": "USGS metals fundamentals",
+      "publisher": "U.S. Geological Survey",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+      "description": "World copper, gold and silver production, selected U.S. consumption, recycling and stocks, and annual COMEX silver inventories.",
+      "jobs": [
+        "metals/sync.py"
+      ],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "collector_health": {
+        "path": "state/usgs_metals.json",
+        "job": "metals/sync.py"
+      },
+      "summary": {
+        "kind": "json",
+        "path": "state/usgs_metals.json"
+      },
+      "probe": {"kind": "json", "path": "state/usgs_metals.json", "field": "last", "observation": true},
+      "release": "Annual statistics and revised estimates",
+      "schedule": {
+        "kind": "interval",
+        "hours": 24
+      }
+    },
+    {
+      "id": "treasury_gold",
+      "access_providers": ["treasury"],
+      "name": "U.S. Treasury gold reserves",
+      "publisher": "U.S. Department of the Treasury",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://fiscaldata.treasury.gov/datasets/status-report-government-gold-reserve/u-s-treasury-owned-gold",
+      "description": "Treasury-owned gold held in U.S. Mint and Federal Reserve custody in fine troy ounces.",
+      "jobs": [
+        "metals/sync.py"
+      ],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "collector_health": {
+        "path": "state/treasury_gold.json",
+        "job": "metals/sync.py"
+      },
+      "summary": {
+        "kind": "json",
+        "path": "state/treasury_gold.json"
+      },
+      "probe": {"kind": "json", "path": "state/treasury_gold.json", "field": "last", "observation": true},
+      "release": "Monthly reserve statements",
+      "schedule": {
+        "kind": "interval",
+        "hours": 24
+      }
+    },
+    {
+      "id": "comtrade_metals",
+      "access_providers": ["comtrade"],
+      "name": "China metals trade",
+      "publisher": "UN Statistics Division",
+      "category": "Daily",
+      "tier": "daily",
+      "url": "https://comtrade.un.org/en",
+      "description": "China-reported world imports and exports of copper concentrates, copper cathodes, unwrought nonmonetary gold and silver.",
+      "jobs": [
+        "metals/sync.py"
+      ],
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "collector_health": {
+        "path": "state/comtrade_metals.json",
+        "job": "metals/sync.py"
+      },
+      "summary": {
+        "kind": "json",
+        "path": "state/comtrade_metals.json"
+      },
+      "probe": {"kind": "json", "path": "state/comtrade_metals.json", "field": "last", "observation": true},
+      "release": "Annual customs releases and revisions",
+      "schedule": {
+        "kind": "interval",
+        "hours": 24
+      }
+    },
+    {
+      "id": "world_bank_pink_sheet",
+      "access_providers": ["world_bank"],
+      "name": "World Bank Pink Sheet benchmarks",
+      "publisher": "World Bank",
+      "category": "Long-term",
+      "tier": "slow",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "description": "Historical nominal monthly benchmarks for gold, silver, grains, Henry Hub, European gas and Japanese LNG.",
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "collector_health": {"path": "state/world_bank_pink_sheet.json", "job": "world_bank/pink_sheet.py"},
+      "summary": {"kind": "json", "path": "state/world_bank_pink_sheet.json"},
+      "release": "Monthly, with revisions to historical workbook values",
+      "schedule": {"kind": "weekly", "weekday": 5, "time": "04:00", "timezone": "UTC"},
+      "probe": {"kind": "csv", "path": "data/clean/world_bank/pink_sheet_metals.csv", "column": "observation_date", "value_column": "gold"},
+      "expect": {"max_age_days": 65}
+    },
+    {
+      "id": "energy_institute",
+      "access_providers": ["energy_institute"],
+      "name": "Energy Institute Statistical Review",
+      "publisher": "Energy Institute",
+      "category": "Long-term",
+      "tier": "slow",
+      "description": "Annual world energy statistics since 1965, plus annual inter-area oil trade since 1980.",
+      "stages": [
+        "energy/sync.py",
+        "market_signals/sync.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [
+        "Energy Institute"
+      ],
+      "release": "Annual, late June",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 5,
+        "time": "04:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "publisher_vintages",
+      "access_providers": ["publisher_vintages", "dol"],
+      "name": "Macro publisher vintages",
+      "publisher": "BLS, BEA, Federal Reserve, Census Bureau and Department of Labor",
+      "category": "Internal",
+      "tier": "slow",
+      "description": "Original dated releases and reviewed periodic macro research vintages.",
+      "jobs": [],
+      "stages": [
+        "macro_market/sync_publisher_vintages.py"
+      ],
+      "catalog": [],
+      "providers": [
+        "Macro publisher vintages"
+      ],
+      "probe": {"kind": "json", "path": "reports/publisher_vintages.json", "field": "computed_at"},
+      "release": "Publisher editions and monthly or quarterly research snapshots",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 5,
+        "time": "05:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "copernicus",
+      "access_providers": ["copernicus"],
+      "name": "Copernicus Sentinel scenes",
+      "publisher": "Copernicus Data Space",
+      "category": "Satellite",
+      "tier": "slow",
+      "description": "Sentinel scene metadata over Gulf terminals and refineries.",
+      "stages": [
+        "fast/build_infrastructure_status.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/copernicus/current.json",
+          "files": [
+            "satellite_observations"
+          ]
+        }
+      ],
+      "release": "Continuous as satellites revisit (every few days per site)",
+      "schedule": {
+        "kind": "interval",
+        "hours": 24
+      }
+    },
+    {
+      "id": "firms",
+      "access_providers": ["firms"],
+      "name": "NASA FIRMS thermal anomalies",
+      "publisher": "NASA",
+      "category": "Satellite",
+      "tier": "slow",
+      "description": "Fire/flare detections near infrastructure (needs FIRMS_MAP_KEY).",
+      "stages": [
+        "fast/build_infrastructure_status.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/firms/current.json",
+          "files": [
+            "observations"
+          ]
+        }
+      ],
+      "release": "Near real time, several passes a day",
+      "schedule": {
+        "kind": "interval",
+        "hours": 24
+      }
+    },
+    {
+      "id": "flare_context",
+      "access_providers": ["eog"],
+      "name": "VIIRS flare context",
+      "publisher": "Earth Observation Group / World Bank GGFR",
+      "category": "Satellite",
+      "tier": "slow",
+      "description": "Annual flaring volumes per site as a baseline for FIRMS detections.",
+      "stages": [
+        "fast/build_infrastructure_status.py",
+        "assessment/prepare.py"
+      ],
+      "catalog": [],
+      "changes": [
+        {
+          "kind": "sha256",
+          "path": "data/clean/flare_context/current.json",
+          "files": [
+            "observations"
+          ]
+        }
+      ],
+      "release": "Annual",
+      "schedule": {
+        "kind": "weekly",
+        "weekday": 5,
+        "time": "05:00",
+        "timezone": "UTC"
+      }
+    },
+    {
+      "id": "gfw",
+      "access_providers": ["gfw"],
+      "name": "Global Fishing Watch (Saudi terminals)",
+      "publisher": "Global Fishing Watch",
+      "category": "Satellite",
+      "tier": "slow",
+      "description": "Tanker port visits with vessel identities at Saudi terminals.",
+      "stages": [],
+      "catalog": [],
+      "release": "Daily, 72-96 h delayed",
+      "schedule": {
+        "kind": "none"
+      },
+      "frozen": "Saudi-terminal GFW collector. Unique evidence (per-terminal confidence-4 tanker arrivals with vessel identities) but it has failed every run since 2026-10-07 on its own \"previously observed GFW record disappeared\" integrity guard, spending GFW quota each time. Infrastructure inference keeps using its last committed generation (2026-10-10). Review the withdrawn record (fast/collect_gfw.py), then remove this entry to resume."
+    },
+    {
+      "id": "gfw_shipping",
+      "access_providers": ["gfw"],
+      "name": "Global Fishing Watch regional shipping",
+      "publisher": "Global Fishing Watch",
+      "category": "Satellite",
+      "tier": "slow",
+      "description": "Experimental 18-region shipping monitor.",
+      "stages": [],
+      "catalog": [],
+      "release": "Daily, 72-96 h delayed",
+      "schedule": {
+        "kind": "none"
+      },
+      "frozen": "Experimental 18-region GFW monitor. It shares the GFW API quota and token with the Saudi \"gfw\" collector, timed out at its 3600 s budget during historical backfill, and its tanker metrics are often unavailable (unclassified vessel types). Its regional shipping overlaps PortWatch port calls and chokepoint transits. Still also requires GFW_SHIPPING_ENABLED=1."
+    },
+    {
+      "id": "equity_company_research",
+      "access_providers": ["sec"],
+      "name": "Equity company research",
+      "publisher": "U.S. Securities and Exchange Commission, Apple and Microsoft",
+      "category": "Trading-critical",
+      "tier": "daily",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "description": "Consolidated annual and quarterly SEC statements and company classifications across the S&P 500 research universe. AAPL and MSFT also have issuer dividend and split histories. Valuation uses recent quotes or archived closes.",
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Daily SEC filing checks for a rotating group of companies. Company Facts refresh when filings change.",
+      "schedule": {"kind": "daily", "time": "07:15", "timezone": "America/New_York"},
+      "summary": {"kind": "json", "path": "state/equity_research.json"},
+      "probe": {"kind": "json", "path": "state/equity_research.json", "field": "checked_at"},
+      "through": {
+        "path": "state/equity_research.json",
+        "field": "data_through",
+        "basis": "Most recent SEC fiscal period end among the covered companies"
+      }
+    },
+    {
+      "id": "equity_ownership",
+      "access_providers": ["finra", "sec"],
+      "name": "Equity ownership and positioning",
+      "publisher": "U.S. Securities and Exchange Commission and FINRA",
+      "category": "Trading-critical",
+      "tier": "daily",
+      "url": "https://www.sec.gov/data-research/sec-markets-data",
+      "description": "SEC bulk 13F and Form 4, structured Schedules 13D/G, and FINRA consolidated short interest.",
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Daily checks for quarterly SEC archives, new beneficial ownership filings and semi-monthly FINRA settlements.",
+      "schedule": {"kind": "daily", "time": "08:15", "timezone": "America/New_York"},
+      "probe": {"kind": "publication", "dataset": "ownership"}
+    },
+    {
+      "id": "equity_etfs",
+      "access_providers": ["sec"],
+      "name": "ETF portfolios and fund flows",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "category": "Trading-critical",
+      "tier": "daily",
+      "url": "https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets",
+      "description": "Reported monthly subscriptions and redemptions, portfolio holdings, and financial statements for the benchmark ETF universe.",
+      "stages": [],
+      "catalog": [],
+      "providers": [],
+      "release": "Daily checks for quarterly N-PORT archives and EDGAR financial statements.",
+      "schedule": {"kind": "daily", "time": "08:40", "timezone": "America/New_York"},
+      "summary": {"kind": "json", "path": "state/equity_etfs.json"},
+      "probe": {"kind": "json", "path": "state/equity_etfs.json", "field": "checked_at"}
+    },
+    {
+      "id": "equity_market",
+      "access_providers": ["fmp", "ibkr", "yahoo"],
+      "name": "Listed equity OHLCV",
+      "publisher": "Interactive Brokers, Financial Modeling Prep and Yahoo Finance",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "lane": "equity_market",
+      "description": "Daily and one-minute equity prices. Collection controls and optional IBKR streaming are available in Equity Collection.",
+      "jobs": [],
+      "stages": ["equities/scheduled.py"],
+      "catalog": [],
+      "providers": [],
+      "release": "Hourly when EQUITIES_SCHEDULE_ENABLED=1",
+      "schedule": {"kind": "interval", "hours": 1, "align": true},
+      "summary": {"kind": "json", "path": "state/equity_market.json"},
+      "probe": {"kind": "json", "path": "state/equity_market.json", "field": "checked_at"},
+      "through": {
+        "path": "state/equity_market.json",
+        "field": "data_through",
+        "status": "status",
+        "basis": "Latest archived bar across listings; see collection details for individual series"
+      }
+    },
+    {
+      "id": "event_reactions",
+      "name": "Event-study reactions",
+      "publisher": "Savytskyi Research",
+      "category": "Internal",
+      "tier": "fast",
+      "lane": "event_reactions",
+      "description": "Recompute market reactions from independently retained release observations and broker bars.",
+      "jobs": [],
+      "stages": ["events/sync.py --reactions-only"],
+      "catalog": [],
+      "providers": [],
+      "release": "Checks daily after the U.S. settlement window using the retained market-bar cache.",
+      "schedule": {"kind": "daily", "time": "17:00", "timezone": "America/New_York"},
+      "summary": {"kind": "json", "path": "state/event_reactions_health.json"},
+      "probe": {"kind": "json", "path": "state/event_reactions_health.json", "field": "checked_at"}
+    },
+    {
+      "id": "historical_volatility",
+      "access_providers": ["cboe", "deribit", "ibkr", "yahoo"],
+      "name": "Historical volatility",
+      "publisher": "Interactive Brokers, Yahoo Finance and Deribit",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "lane": "historical_volatility",
+      "description": "Historical IV OHLC, fixed-tenor futures options IV and published volatility indices. Reports freshness and missing sessions for each instrument.",
+      "jobs": [],
+      "stages": ["options/volatility/scheduled.py"],
+      "catalog": [],
+      "providers": [],
+      "release": "Checks every 12 minutes. Daily bars follow each market calendar and futures options have exchange-local capture windows.",
+      "schedule": {"kind": "interval", "hours": 0.2, "align": true, "offset_minutes": 2},
+      "summary": {"kind": "json", "path": "state/historical_volatility.json"},
+      "probe": {"kind": "json", "path": "state/historical_volatility.json", "field": "checked_at"},
+      "through": {
+        "path": "state/historical_volatility.json",
+        "field": "data_through",
+        "status": "status",
+        "basis": "Oldest latest observation among instruments with data. Per-instrument coverage and missing sessions are in collection details."
+      }
+    },
+    {
+      "id": "equity_options",
+      "access_providers": ["ibkr"],
+      "name": "Listed equity options",
+      "publisher": "Interactive Brokers",
+      "category": "Trading-critical",
+      "tier": "fast",
+      "lane": "equity_options",
+      "description": "Sampled stock and ETF option contracts with quotes, IV, Greeks, volume and open interest as available. Configure the rotating schedule in Equity Collection.",
+      "jobs": [],
+      "stages": ["equities/options_scheduled.py"],
+      "catalog": [],
+      "providers": [],
+      "release": "Rotating snapshots in the US regular session for enabled listings",
+      "schedule": {"kind": "interval", "hours": 0.25, "align": true, "offset_minutes": 10},
+      "summary": {"kind": "json", "path": "state/equity_options.json"},
+      "probe": {"kind": "json", "path": "state/equity_options.json", "field": "checked_at"},
+      "through": {
+        "path": "state/equity_options.json",
+        "field": "data_through",
+        "status": "status",
+        "basis": "Latest archived contract observation across listings"
+      }
+    },
+    {
+      "id": "tanker_activity",
+      "access_providers": ["aisstream"],
+      "name": "Yanbu AIS prototype",
+      "publisher": "AISStream",
+      "category": "Shipping & physical",
+      "tier": "slow",
+      "description": "Experimental AIS processing (needs the separate tanker_activity/stream.py service).",
+      "jobs": [],
+      "stages": [
+        "tanker_activity/sync.py"
+      ],
+      "catalog": [],
+      "providers": [
+        "Tanker activity",
+        "AISStream"
+      ],
+      "release": "Streaming",
+      "schedule": {
+        "kind": "none"
+      },
+      "frozen": "Experimental Yanbu AIS prototype: zero observations (needs the separate tanker_activity/stream.py service) and overlaps GFW port visits and PortWatch port calls. The tanker_activity package stays in use as the AIS/sanctions library of russian_seaborne; /tanker-activity keeps serving the last generation."
+    }
+  ]
+}

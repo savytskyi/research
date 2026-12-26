@@ -1,0 +1,95 @@
+{
+  "events": {
+    "metadata": {
+      "datasets": [
+        "public-global-port-visits-events:v4"
+      ]
+    },
+    "total": 1,
+    "offset": 0,
+    "nextOffset": 1,
+    "entries": [
+      {
+        "id": "visit-1",
+        "type": "port_visit",
+        "start": "2026-09-20T00:30:00+03:00",
+        "end": "2026-09-21T00:30:00+03:00",
+        "vessel": {
+          "id": "vessel-1",
+          "name": "FIXTURE",
+          "ssvid": "012345678"
+        },
+        "position": {
+          "lat": 23.94,
+          "lon": 38.23
+        },
+        "port_visit": {
+          "confidence": 4,
+          "intermediateAnchorage": {
+            "id": "fixture-port",
+            "anchorageId": "fixture-anchor"
+          }
+        }
+      }
+    ]
+  },
+  "presence": {
+    "total": 1,
+    "limit": null,
+    "offset": null,
+    "nextOffset": null,
+    "entries": [
+      {
+        "public-global-presence:v4.0": [
+          {
+            "date": "2026-09-20",
+            "vessel_id": "vessel-1",
+            "hours": 12.5,
+            "vessel_type": "tanker",
+            "mmsi": "012345678"
+          }
+        ]
+      }
+    ]
+  },
+  "sar": {
+    "total": 1,
+    "limit": null,
+    "offset": null,
+    "nextOffset": null,
+    "entries": [
+      {
+        "public-global-sar-presence:v4.0": [
+          {
+            "date": "2026-09-20",
+            "detections": 2
+          }
+        ]
+      }
+    ]
+  },
+  "identity": {
+    "dataset": "public-global-vessel-identity:v4.0",
+    "selfReportedInfo": [
+      {
+        "id": "vessel-1",
+        "ssvid": "012345678",
+        "imo": "1234567",
+        "shipname": "FIXTURE",
+        "shiptype": "TANKER",
+        "shiptypesByYear": [
+          {
+            "shiptype": "TANKER",
+            "years": [
+              2026
+            ]
+          }
+        ],
+        "sourceCode": [
+          "AIS"
+        ]
+      }
+    ],
+    "registryInfo": []
+  }
+}

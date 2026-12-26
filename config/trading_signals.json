@@ -1,0 +1,858 @@
+{
+  "version": 1,
+  "notes": [
+    "Every rule here is an UNVALIDATED CANDIDATE. None is assumed profitable or predictive; thresholds are editorial and were not fitted to prices.",
+    "No rule is an entry or exit trigger. Fundamental rules describe the physical balance; market rules describe what futures and options price; risk rules flag crowding or volatility.",
+    "Operators are inclusive exactly as written (<= means 'at or below'). '$name' refers to the rule's own thresholds."
+  ],
+  "engine": {
+    "recent_days": 14,
+    "evaluation_stale_hours": 26,
+    "flag_penalty": 0.15,
+    "confidence_labels": {"high": 0.8, "medium": 0.5},
+    "research_statuses": ["candidate", "validated", "retired"]
+  },
+  "families": {
+    "physical_inventory": "Physical inventory",
+    "supply_demand": "Supply / demand",
+    "market_structure": "Market structure",
+    "positioning_volatility": "Positioning & volatility",
+    "composite": "Composite"
+  },
+  "usages": {
+    "fundamental_context": "Describes the physical balance. Context for a view, never an entry trigger.",
+    "market_confirmation": "Describes what futures price. Confirms or contradicts fundamentals, never an entry trigger.",
+    "risk_flag": "Crowding, volatility or conflicting evidence. Changes how much a view can be trusted, never a direction."
+  },
+  "evidence_groups": {
+    "us_crude_stocks": "US commercial crude stocks (EIA WPSR)",
+    "cushing_stocks": "Cushing crude stocks (EIA WPSR)",
+    "us_gasoline_stocks": "US gasoline stocks (EIA WPSR)",
+    "us_distillate_stocks": "US distillate stocks (EIA WPSR)",
+    "us_jet_stocks": "US jet fuel stocks (EIA WPSR)",
+    "oecd_stocks": "OECD commercial stocks (EIA STEO)",
+    "us_gasoline_demand": "US gasoline product supplied",
+    "us_distillate_demand": "US distillate product supplied",
+    "us_jet_demand": "US jet fuel product supplied",
+    "us_refining": "US refinery utilization",
+    "steo_world_balance": "STEO implied world balance",
+    "steo_world_supply": "STEO world supply",
+    "steo_world_demand": "STEO world demand",
+    "steo_country_supply": "STEO country production",
+    "cl_prompt_spread": "CL1 − CL2",
+    "cl_6m_spread": "CL1 − CL6",
+    "ho_crack": "Heating oil crack",
+    "rb_crack": "Gasoline crack",
+    "mm_positioning": "CFTC managed-money positioning",
+    "cl_implied_vol": "CL implied volatility",
+    "cl_skew": "CL 25-delta skew",
+    "ovx": "OVX (USO options proxy)"
+  },
+  "evidence_clusters": {
+    "us_crude_balance": {"groups": ["us_crude_stocks", "cushing_stocks"], "why": "Cushing is part of US commercial crude; the two are not independent."},
+    "us_product_stocks": {"groups": ["us_gasoline_stocks", "us_distillate_stocks", "us_jet_stocks"], "why": "Same report, same refinery runs."},
+    "us_product_demand": {"groups": ["us_gasoline_demand", "us_distillate_demand", "us_jet_demand", "us_refining"], "why": "Implied demand is derived from the same weekly balance as the stock changes."},
+    "steo_release": {"groups": ["steo_world_balance", "steo_world_supply", "steo_world_demand", "steo_country_supply", "oecd_stocks"], "why": "One STEO release: balance = supply − demand, and the OECD stock level is published in the same table set."},
+    "wti_curve": {"groups": ["cl_prompt_spread", "cl_6m_spread"], "why": "CL1 is a leg of both spreads."},
+    "product_cracks": {"groups": ["ho_crack", "rb_crack"], "why": "Both cracks share the crude leg."},
+    "options_vol": {"groups": ["cl_implied_vol", "cl_skew", "ovx"], "why": "Same underlying volatility regime; OVX is a proxy of CL IV."}
+  },
+  "signals": [
+    {
+      "id": "inv.crude_draw_vs_seasonal",
+      "family": "physical_inventory",
+      "title": "Unusually large US crude draw vs the season",
+      "description": "US commercial crude (excl. SPR) drew, and the draw is at least 1.5σ larger than same-season changes of the prior 5 years.",
+      "rationale": "Stocks are the residual of supply and demand. A draw well beyond the seasonal pattern points to a tighter domestic crude balance than the calendar alone explains.",
+      "classification": "bullish",
+      "usage": "fundamental_context",
+      "horizons": ["short", "swing"],
+      "horizon_note": "1–6 weeks; one weekly release can be reversed by tanker timing.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"draw_z": -1.5, "trend_z": -1.0, "cushing_z": -0.5, "build_z": 1.5},
+      "activation": {"all": [
+        {"metric": "inv.crude.change", "op": "<", "value": 0, "label": "Crude stocks drew"},
+        {"metric": "inv.crude.change_z", "op": "<=", "value": "$draw_z", "label": "Draw ≥ 1.5σ beyond same-season changes"}
+      ]},
+      "confirmation": {"at_least": 1, "of": [
+        {"metric": "inv.crude.trend_z", "op": "<=", "value": "$trend_z", "label": "4-week change also tight vs season"},
+        {"metric": "inv.cushing.change_z", "op": "<=", "value": "$cushing_z", "label": "Cushing (WTI delivery point) also drew vs season"}
+      ]},
+      "invalidation": {"metric": "inv.crude.change_z", "op": ">=", "value": "$build_z", "label": "A later week builds ≥ 1.5σ vs season"},
+      "strength": {"metric": "inv.crude.change_z", "threshold": "$draw_z", "full": -3.0},
+      "evidence": {
+        "supporting": [
+          {"label": "Draw from an already low level (≤ 20th same-season percentile)", "when": {"metric": "inv.crude.level_pct", "op": "<=", "value": 20}},
+          {"label": "CL1 − CL2 firmed on the week (z ≥ 0.5)", "when": {"metric": "ms.cl1_cl2.weekly_z", "op": ">=", "value": 0.5}}
+        ],
+        "contradicting": [
+          {"label": "Level still high for the season (≥ 80th percentile)", "when": {"metric": "inv.crude.level_pct", "op": ">=", "value": 80}},
+          {"label": "Cushing built ≥ 1σ vs season", "when": {"metric": "inv.cushing.change_z", "op": ">=", "value": 1.0}}
+        ]
+      },
+      "expiration": {"max_active_days": 14, "note": "Two weekly releases."},
+      "data_requirements": ["EIA WPSR WCESTUS1 with 5 years of same-season history", "EIA WPSR Cushing for confirmation"]
+    },
+    {
+      "id": "inv.crude_build_vs_seasonal",
+      "family": "physical_inventory",
+      "title": "Unusually large US crude build vs the season",
+      "description": "US commercial crude built, and the build is at least 1.5σ larger than same-season changes of the prior 5 years.",
+      "rationale": "A build well beyond the seasonal pattern points to a looser domestic crude balance.",
+      "classification": "bearish",
+      "usage": "fundamental_context",
+      "horizons": ["short", "swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"build_z": 1.5, "trend_z": 1.0, "cushing_z": 0.5, "draw_z": -1.5},
+      "activation": {"all": [
+        {"metric": "inv.crude.change", "op": ">", "value": 0, "label": "Crude stocks built"},
+        {"metric": "inv.crude.change_z", "op": ">=", "value": "$build_z", "label": "Build ≥ 1.5σ beyond same-season changes"}
+      ]},
+      "confirmation": {"at_least": 1, "of": [
+        {"metric": "inv.crude.trend_z", "op": ">=", "value": "$trend_z", "label": "4-week change also loose vs season"},
+        {"metric": "inv.cushing.change_z", "op": ">=", "value": "$cushing_z", "label": "Cushing also built vs season"}
+      ]},
+      "invalidation": {"metric": "inv.crude.change_z", "op": "<=", "value": "$draw_z", "label": "A later week draws ≥ 1.5σ vs season"},
+      "strength": {"metric": "inv.crude.change_z", "threshold": "$build_z", "full": 3.0},
+      "evidence": {
+        "supporting": [{"label": "Build into an already high level (≥ 80th percentile)", "when": {"metric": "inv.crude.level_pct", "op": ">=", "value": 80}}],
+        "contradicting": [{"label": "Level still low for the season (≤ 20th percentile)", "when": {"metric": "inv.crude.level_pct", "op": "<=", "value": 20}}]
+      },
+      "expiration": {"max_active_days": 14, "note": "Two weekly releases."},
+      "data_requirements": ["EIA WPSR WCESTUS1 with 5 years of same-season history"]
+    },
+    {
+      "id": "inv.cushing_below_seasonal_range",
+      "family": "physical_inventory",
+      "title": "Cushing below its seasonal range",
+      "description": "Cushing stocks are below the minimum of the same week in each of the prior 5 years, or at/below the 5th same-season percentile.",
+      "rationale": "Cushing is the WTI delivery point. Scarce deliverable barrels show up first in prompt CL spreads.",
+      "classification": "bullish",
+      "usage": "fundamental_context",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Days to weeks around the prompt contract.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"low_pct": 5, "rebuild_pct": 30, "trend_z": 0},
+      "activation": {"any": [
+        {"metric": "inv.cushing.below_range5", "op": "==", "value": true, "label": "Below the 5-year same-week minimum"},
+        {"metric": "inv.cushing.level_pct", "op": "<=", "value": "$low_pct", "label": "At or below the 5th same-season percentile"}
+      ]},
+      "confirmation": {"metric": "inv.cushing.trend_z", "op": "<=", "value": "$trend_z", "label": "Not rebuilding faster than the season over 4 weeks"},
+      "invalidation": {"metric": "inv.cushing.level_pct", "op": ">=", "value": "$rebuild_pct", "label": "Rebuilt to the 30th percentile or above"},
+      "strength": {"metric": "inv.cushing.level_pct", "threshold": "$low_pct", "full": 0},
+      "evidence": {
+        "supporting": [{"label": "CL1 − CL2 in backwardation", "when": {"metric": "ms.cl1_cl2.value", "op": ">", "value": 0}}],
+        "contradicting": [{"label": "CL1 − CL2 in contango", "when": {"metric": "ms.cl1_cl2.value", "op": "<", "value": 0}}]
+      },
+      "expiration": {"max_active_days": 28, "note": "Levels persist; re-check after four releases."},
+      "data_requirements": ["EIA WPSR W_EPC0_SAX_YCUOK_MBBL with 5 years of history"]
+    },
+    {
+      "id": "inv.crude_products_tightening",
+      "family": "physical_inventory",
+      "title": "Crude and product stocks tightening together",
+      "description": "The 4-week change in US crude is ≤ −1σ vs season, at least one of gasoline/distillate is also ≤ −1σ, and neither is ≥ +1σ.",
+      "rationale": "When refiners draw crude and products still tighten, the draw is not just barrels moving from crude tanks to product tanks.",
+      "classification": "bullish",
+      "usage": "fundamental_context",
+      "horizons": ["swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"tight_z": -1.0, "loose_z": 1.0, "low_pct": 30},
+      "activation": {"all": [
+        {"metric": "inv.crude.trend_z", "op": "<=", "value": "$tight_z", "label": "Crude 4-week change ≤ −1σ vs season"},
+        {"at_least": 1, "of": [
+          {"metric": "inv.gasoline.trend_z", "op": "<=", "value": "$tight_z", "label": "Gasoline 4-week change ≤ −1σ"},
+          {"metric": "inv.distillate.trend_z", "op": "<=", "value": "$tight_z", "label": "Distillate 4-week change ≤ −1σ"}
+        ]},
+        {"none": [
+          {"metric": "inv.gasoline.trend_z", "op": ">=", "value": "$loose_z", "label": "Gasoline loosening ≥ +1σ"},
+          {"metric": "inv.distillate.trend_z", "op": ">=", "value": "$loose_z", "label": "Distillate loosening ≥ +1σ"}
+        ]}
+      ]},
+      "confirmation": {"at_least": 2, "of": [
+        {"metric": "inv.crude.level_pct", "op": "<=", "value": "$low_pct", "label": "Crude level ≤ 30th percentile"},
+        {"metric": "inv.gasoline.level_pct", "op": "<=", "value": "$low_pct", "label": "Gasoline level ≤ 30th percentile"},
+        {"metric": "inv.distillate.level_pct", "op": "<=", "value": "$low_pct", "label": "Distillate level ≤ 30th percentile"}
+      ]},
+      "invalidation": {"metric": "inv.crude.trend_z", "op": ">=", "value": 0, "label": "Crude 4-week change back above its seasonal norm"},
+      "strength": {"metric": "inv.crude.trend_z", "threshold": "$tight_z", "full": -3.0},
+      "evidence": {
+        "supporting": [{"label": "Refinery utilization above season (runs are not the reason products tighten)", "when": {"metric": "inv.flow.utilization.avg4_vs_season", "op": ">", "value": 0}}],
+        "contradicting": [{"label": "Implied gasoline demand ≥ 3% below season", "when": {"metric": "inv.flow.gasoline_demand.vs_season_pct", "op": "<=", "value": -3}}]
+      },
+      "expiration": {"max_active_days": 28},
+      "data_requirements": ["EIA WPSR crude, gasoline and distillate stocks with 5 years of history"]
+    },
+    {
+      "id": "inv.crude_products_loosening",
+      "family": "physical_inventory",
+      "title": "Crude and product stocks loosening together",
+      "description": "The 4-week change in US crude is ≥ +1σ vs season, at least one of gasoline/distillate is also ≥ +1σ, and neither is ≤ −1σ.",
+      "rationale": "Simultaneous crude and product builds point to a looser balance rather than a transfer between tanks.",
+      "classification": "bearish",
+      "usage": "fundamental_context",
+      "horizons": ["swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"tight_z": -1.0, "loose_z": 1.0, "high_pct": 70},
+      "activation": {"all": [
+        {"metric": "inv.crude.trend_z", "op": ">=", "value": "$loose_z", "label": "Crude 4-week change ≥ +1σ vs season"},
+        {"at_least": 1, "of": [
+          {"metric": "inv.gasoline.trend_z", "op": ">=", "value": "$loose_z", "label": "Gasoline 4-week change ≥ +1σ"},
+          {"metric": "inv.distillate.trend_z", "op": ">=", "value": "$loose_z", "label": "Distillate 4-week change ≥ +1σ"}
+        ]},
+        {"none": [
+          {"metric": "inv.gasoline.trend_z", "op": "<=", "value": "$tight_z", "label": "Gasoline tightening ≤ −1σ"},
+          {"metric": "inv.distillate.trend_z", "op": "<=", "value": "$tight_z", "label": "Distillate tightening ≤ −1σ"}
+        ]}
+      ]},
+      "confirmation": {"at_least": 2, "of": [
+        {"metric": "inv.crude.level_pct", "op": ">=", "value": "$high_pct", "label": "Crude level ≥ 70th percentile"},
+        {"metric": "inv.gasoline.level_pct", "op": ">=", "value": "$high_pct", "label": "Gasoline level ≥ 70th percentile"},
+        {"metric": "inv.distillate.level_pct", "op": ">=", "value": "$high_pct", "label": "Distillate level ≥ 70th percentile"}
+      ]},
+      "invalidation": {"metric": "inv.crude.trend_z", "op": "<=", "value": 0, "label": "Crude 4-week change back below its seasonal norm"},
+      "strength": {"metric": "inv.crude.trend_z", "threshold": "$loose_z", "full": 3.0},
+      "expiration": {"max_active_days": 28},
+      "data_requirements": ["EIA WPSR crude, gasoline and distillate stocks with 5 years of history"]
+    },
+    {
+      "id": "inv.crude_consensus_draw_surprise",
+      "family": "physical_inventory",
+      "title": "Crude draw larger than recorded consensus",
+      "description": "The latest WPSR crude change is at least 2.0 mb below an analyst consensus that was recorded before the release.",
+      "rationale": "Prices react to the gap between the reported number and what was expected. Only a genuine pre-release expectation measures a surprise; a seasonal average or a backfilled figure does not.",
+      "classification": "bullish",
+      "usage": "fundamental_context",
+      "horizons": ["short"],
+      "horizon_note": "Release day to a few days.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"surprise_mb": -2.0},
+      "activation": {"metric": "inv.crude.consensus_surprise", "op": "<=", "value": "$surprise_mb", "label": "Actual − consensus ≤ −2.0 mb"},
+      "strength": {"metric": "inv.crude.consensus_surprise", "threshold": "$surprise_mb", "full": -8.0},
+      "expiration": {"max_active_days": 7, "note": "Superseded by the next release."},
+      "data_requirements": ["A consensus recorded in the events database (event_metrics.expected) with quality pre_release. Without one this rule is unknown, never inferred."]
+    },
+    {
+      "id": "inv.crude_consensus_build_surprise",
+      "family": "physical_inventory",
+      "title": "Crude build larger than recorded consensus",
+      "description": "The latest WPSR crude change is at least 2.0 mb above a pre-release recorded consensus.",
+      "rationale": "As above, in the bearish direction.",
+      "classification": "bearish",
+      "usage": "fundamental_context",
+      "horizons": ["short"],
+      "horizon_note": "Release day to a few days.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"surprise_mb": 2.0},
+      "activation": {"metric": "inv.crude.consensus_surprise", "op": ">=", "value": "$surprise_mb", "label": "Actual − consensus ≥ +2.0 mb"},
+      "strength": {"metric": "inv.crude.consensus_surprise", "threshold": "$surprise_mb", "full": 8.0},
+      "expiration": {"max_active_days": 7},
+      "data_requirements": ["A pre-release consensus recorded in the events database."]
+    },
+    {
+      "id": "sd.balance_tightening_material",
+      "family": "supply_demand",
+      "title": "Material tightening of the estimated global balance",
+      "description": "STEO's 3-month average implied balance fell by at least 300 kb/d vs the prior three months, and by more than the typical revision of those months.",
+      "rationale": "A shrinking implied surplus (or growing deficit) means stocks should draw faster. The revision test keeps changes smaller than EIA's own typical restatement from counting.",
+      "classification": "bullish",
+      "usage": "fundamental_context",
+      "horizons": ["long"],
+      "horizon_note": "3–12 months; monthly, lagging and revised data.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"material_kbd": -300},
+      "activation": {"all": [
+        {"metric": "sd.balance.change", "op": "<=", "value": "$material_kbd", "label": "3-month balance change ≤ −300 kb/d"},
+        {"metric": "sd.balance.change", "op": "<=", "value": {"metric": "sd.balance.uncertainty", "scale": -1}, "label": "Larger than the typical revision"}
+      ]},
+      "confirmation": {"metric": "sd.balance.revision_avg3", "op": "<=", "value": 0, "label": "Newest release revised the recent balance tighter (or not looser)"},
+      "invalidation": {"metric": "sd.balance.change", "op": ">=", "value": 0, "label": "A later release shows the balance loosening"},
+      "strength": {"metric": "sd.balance.change", "threshold": "$material_kbd", "full": -1500},
+      "quality": [{"when": {"metric": "sd.supply.recent_estimate", "op": "==", "value": true}, "penalty": 0.2, "note": "The latest month is an EIA estimate, routinely revised."}],
+      "evidence": {
+        "supporting": [{"label": "OECD commercial stocks low for the season (≤ 20th pct, monthly)", "when": {"metric": "inv.oecd.level_pct", "op": "<=", "value": 20}}],
+        "contradicting": [{"label": "OECD commercial stocks high for the season (≥ 80th pct)", "when": {"metric": "inv.oecd.level_pct", "op": ">=", "value": 80}}]
+      },
+      "expiration": {"max_active_days": 45, "note": "One STEO cycle."},
+      "data_requirements": ["Current EIA STEO release and the STEO archive (revision history)"]
+    },
+    {
+      "id": "sd.balance_loosening_material",
+      "family": "supply_demand",
+      "title": "Material loosening of the estimated global balance",
+      "description": "STEO's 3-month average implied balance rose by at least 300 kb/d vs the prior three months, and by more than the typical revision.",
+      "rationale": "A growing implied surplus (or shrinking deficit) means stocks should draw more slowly or build.",
+      "classification": "bearish",
+      "usage": "fundamental_context",
+      "horizons": ["long"],
+      "horizon_note": "3–12 months; monthly, lagging and revised data.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"material_kbd": 300},
+      "activation": {"all": [
+        {"metric": "sd.balance.change", "op": ">=", "value": "$material_kbd", "label": "3-month balance change ≥ +300 kb/d"},
+        {"metric": "sd.balance.change", "op": ">=", "value": {"metric": "sd.balance.uncertainty", "scale": 1}, "label": "Larger than the typical revision"}
+      ]},
+      "confirmation": {"metric": "sd.balance.revision_avg3", "op": ">=", "value": 0, "label": "Newest release revised the recent balance looser (or not tighter)"},
+      "invalidation": {"metric": "sd.balance.change", "op": "<=", "value": 0, "label": "A later release shows the balance tightening"},
+      "strength": {"metric": "sd.balance.change", "threshold": "$material_kbd", "full": 1500},
+      "quality": [{"when": {"metric": "sd.supply.recent_estimate", "op": "==", "value": true}, "penalty": 0.2, "note": "The latest month is an EIA estimate, routinely revised."}],
+      "evidence": {
+        "supporting": [{"label": "Implied balance still a deficit (avg3 < 0): loosening from a draw", "when": {"metric": "sd.balance.avg3", "op": "<", "value": 0}}],
+        "contradicting": [{"label": "OECD commercial stocks low for the season (≤ 20th pct)", "when": {"metric": "inv.oecd.level_pct", "op": "<=", "value": 20}}]
+      },
+      "expiration": {"max_active_days": 45, "note": "One STEO cycle."},
+      "data_requirements": ["Current EIA STEO release and the STEO archive (revision history)"]
+    },
+    {
+      "id": "sd.production_drop_unexpected",
+      "family": "supply_demand",
+      "title": "Large unexpected country production drop",
+      "description": "The largest STEO country m/m production fall is at least 250 kb/d and at or above the 90th percentile of that country's own m/m moves. Baseline: the previous month in the same release (no-change).",
+      "rationale": "A move that large is rare for the producer itself, so it is unlikely to be routine noise.",
+      "classification": "bullish",
+      "usage": "fundamental_context",
+      "horizons": ["long"],
+      "horizon_note": "Monthly; the latest month is an EIA estimate.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"drop_kbd": -250, "rare_pct": 90},
+      "activation": {"all": [
+        {"metric": "sd.country.largest_drop", "op": "<=", "value": "$drop_kbd", "label": "Country m/m change ≤ −250 kb/d vs previous month"},
+        {"metric": "sd.country.largest_drop_pct", "op": ">=", "value": "$rare_pct", "label": "≥ 90th percentile of its own m/m moves"}
+      ]},
+      "confirmation": {"metric": "sd.supply.mom", "op": "<=", "value": 0, "label": "World supply did not rise (the drop is not offset elsewhere)"},
+      "strength": {"metric": "sd.country.largest_drop", "threshold": "$drop_kbd", "full": -1000},
+      "quality": [{"when": {"metric": "sd.supply.recent_estimate", "op": "==", "value": true}, "penalty": 0.2, "note": "The latest month is an EIA estimate."}],
+      "expiration": {"max_active_days": 45},
+      "data_requirements": ["Current STEO release, country tables 3b–3c with history since 2022"]
+    },
+    {
+      "id": "sd.production_surge_unexpected",
+      "family": "supply_demand",
+      "title": "Large unexpected country production rise",
+      "description": "The largest STEO country m/m production rise is at least 250 kb/d and at or above the 90th percentile of that country's own m/m moves (previous month baseline).",
+      "rationale": "As above, in the bearish direction.",
+      "classification": "bearish",
+      "usage": "fundamental_context",
+      "horizons": ["long"],
+      "horizon_note": "Monthly; the latest month is an EIA estimate.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"rise_kbd": 250, "rare_pct": 90},
+      "activation": {"all": [
+        {"metric": "sd.country.largest_rise", "op": ">=", "value": "$rise_kbd", "label": "Country m/m change ≥ +250 kb/d vs previous month"},
+        {"metric": "sd.country.largest_rise_pct", "op": ">=", "value": "$rare_pct", "label": "≥ 90th percentile of its own m/m moves"}
+      ]},
+      "confirmation": {"metric": "sd.supply.mom", "op": ">=", "value": 0, "label": "World supply did not fall (the rise is not offset elsewhere)"},
+      "strength": {"metric": "sd.country.largest_rise", "threshold": "$rise_kbd", "full": 1000},
+      "quality": [{"when": {"metric": "sd.supply.recent_estimate", "op": "==", "value": true}, "penalty": 0.2, "note": "The latest month is an EIA estimate."}],
+      "expiration": {"max_active_days": 45},
+      "data_requirements": ["Current STEO release, country tables 3b–3c"]
+    },
+    {
+      "id": "sd.global_demand_deterioration",
+      "family": "supply_demand",
+      "title": "Global demand deterioration (multiple indicators)",
+      "description": "World demand is at least 500 kb/d below a year earlier AND its latest monthly change is at least 250 kb/d below the same-month median of 5 years. Confirmed when both OECD and non-OECD demand are below a year earlier.",
+      "rationale": "Requiring both the year-on-year level and the seasonal momentum avoids reading one base effect as deterioration; the bloc test checks that it is broad-based.",
+      "classification": "bearish",
+      "usage": "fundamental_context",
+      "horizons": ["long"],
+      "horizon_note": "3–12 months.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"yoy_kbd": -500, "seasonal_kbd": -250},
+      "activation": {"all": [
+        {"metric": "sd.demand.yoy", "op": "<=", "value": "$yoy_kbd", "label": "World demand y/y ≤ −500 kb/d"},
+        {"metric": "sd.demand.seasonal_dev", "op": "<=", "value": "$seasonal_kbd", "label": "Monthly change ≥ 250 kb/d below its seasonal median"}
+      ]},
+      "confirmation": {"all": [
+        {"metric": "sd.demand.oecd_yoy", "op": "<", "value": 0, "label": "OECD demand below a year earlier"},
+        {"metric": "sd.demand.non_oecd_yoy", "op": "<", "value": 0, "label": "Non-OECD demand below a year earlier"}
+      ]},
+      "invalidation": {"metric": "sd.demand.seasonal_dev", "op": ">=", "value": 0, "label": "Monthly change back above its seasonal median"},
+      "strength": {"metric": "sd.demand.seasonal_dev", "threshold": "$seasonal_kbd", "full": -1000},
+      "quality": [{"when": {"metric": "sd.supply.recent_estimate", "op": "==", "value": true}, "penalty": 0.2, "note": "The latest month is an EIA estimate."}],
+      "evidence": {
+        "supporting": [{"label": "US implied distillate demand ≥ 3% below season (weekly context, not contemporaneous)", "when": {"metric": "inv.flow.distillate_demand.vs_season_pct", "op": "<=", "value": -3}}],
+        "contradicting": [{"label": "US implied jet demand ≥ 3% above season (weekly context, not contemporaneous)", "when": {"metric": "inv.flow.jet_demand.vs_season_pct", "op": ">=", "value": 3}}]
+      },
+      "expiration": {"max_active_days": 45},
+      "data_requirements": ["Current STEO release and 5 years of archived same-month changes"]
+    },
+    {
+      "id": "sd.us_product_demand_softening",
+      "family": "supply_demand",
+      "title": "US implied product demand softening",
+      "description": "At least two of gasoline, distillate and jet product supplied are ≥ 3% below the same-season 4-week average, and none is ≥ 3% above it.",
+      "rationale": "Product supplied is implied demand (disappearance from primary stocks). Two of three weak at once is broader than one noisy series.",
+      "classification": "bearish",
+      "usage": "fundamental_context",
+      "horizons": ["swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"weak_pct": -3, "strong_pct": 3, "build_z": 0.5},
+      "activation": {"all": [
+        {"at_least": 2, "of": [
+          {"metric": "inv.flow.gasoline_demand.vs_season_pct", "op": "<=", "value": "$weak_pct", "label": "Gasoline ≥ 3% below season"},
+          {"metric": "inv.flow.distillate_demand.vs_season_pct", "op": "<=", "value": "$weak_pct", "label": "Distillate ≥ 3% below season"},
+          {"metric": "inv.flow.jet_demand.vs_season_pct", "op": "<=", "value": "$weak_pct", "label": "Jet ≥ 3% below season"}
+        ]},
+        {"none": [
+          {"metric": "inv.flow.gasoline_demand.vs_season_pct", "op": ">=", "value": "$strong_pct", "label": "Gasoline ≥ 3% above season"},
+          {"metric": "inv.flow.distillate_demand.vs_season_pct", "op": ">=", "value": "$strong_pct", "label": "Distillate ≥ 3% above season"},
+          {"metric": "inv.flow.jet_demand.vs_season_pct", "op": ">=", "value": "$strong_pct", "label": "Jet ≥ 3% above season"}
+        ]}
+      ]},
+      "confirmation": {"at_least": 1, "of": [
+        {"metric": "inv.gasoline.trend_z", "op": ">=", "value": "$build_z", "label": "Gasoline stocks building vs season"},
+        {"metric": "inv.distillate.trend_z", "op": ">=", "value": "$build_z", "label": "Distillate stocks building vs season"}
+      ]},
+      "invalidation": {"at_least": 2, "of": [
+        {"metric": "inv.flow.gasoline_demand.vs_season_pct", "op": ">=", "value": 0, "label": "Gasoline back above season"},
+        {"metric": "inv.flow.distillate_demand.vs_season_pct", "op": ">=", "value": 0, "label": "Distillate back above season"},
+        {"metric": "inv.flow.jet_demand.vs_season_pct", "op": ">=", "value": 0, "label": "Jet back above season"}
+      ]},
+      "expiration": {"max_active_days": 28},
+      "data_requirements": ["EIA WPSR product supplied series with 5 years of history"]
+    },
+    {
+      "id": "ms.cl1_cl2_backwardation_strengthening",
+      "family": "market_structure",
+      "title": "CL1 − CL2 backwardation strengthening",
+      "description": "Listed CL1 − CL2 is in backwardation and its same-contracts weekly change is at least +1σ of historical weekly changes.",
+      "rationale": "A firming prompt spread is the market paying more for barrels now than next month: a market-implied reading of prompt tightness.",
+      "classification": "bullish",
+      "usage": "market_confirmation",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Days to weeks; around expiry the prompt spread also reflects delivery and roll flows.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"move_z": 1.0, "reverse_z": -1.0},
+      "activation": {"all": [
+        {"metric": "ms.cl1_cl2.value", "op": ">", "value": 0, "label": "Backwardation (CL1 above CL2)"},
+        {"metric": "ms.cl1_cl2.weekly_z", "op": ">=", "value": "$move_z", "label": "Weekly change ≥ +1σ"}
+      ]},
+      "confirmation": {"metric": "ms.cl1_cl6.weekly_change", "op": ">", "value": 0, "label": "CL1 − CL6 also firmed on the week"},
+      "invalidation": {"any": [
+        {"metric": "ms.cl1_cl2.weekly_z", "op": "<=", "value": "$reverse_z", "label": "Weekly change ≤ −1σ"},
+        {"metric": "ms.cl1_cl2.value", "op": "<=", "value": 0, "label": "Flipped to contango"}
+      ]},
+      "strength": {"metric": "ms.cl1_cl2.weekly_z", "threshold": "$move_z", "full": 3.0},
+      "evidence": {
+        "supporting": [{"label": "Cushing stocks ≤ 30th same-season percentile (weekly)", "when": {"metric": "inv.cushing.level_pct", "op": "<=", "value": 30}}],
+        "contradicting": [{"label": "Cushing stocks ≥ 70th same-season percentile (weekly)", "when": {"metric": "inv.cushing.level_pct", "op": ">=", "value": 70}}]
+      },
+      "expiration": {"max_active_days": 10},
+      "data_requirements": ["Listed CL settlements (IBKR contract dashboard), fresh within 4 calendar days"]
+    },
+    {
+      "id": "ms.cl1_cl2_backwardation_weakening",
+      "family": "market_structure",
+      "title": "CL1 − CL2 weakening",
+      "description": "Listed CL1 − CL2's same-contracts weekly change is at or below −1σ of historical weekly changes (backwardation narrowing or contango deepening).",
+      "rationale": "A softening prompt spread is the market paying less for prompt barrels: a market-implied reading of prompt loosening.",
+      "classification": "bearish",
+      "usage": "market_confirmation",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Days to weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"move_z": -1.0, "reverse_z": 1.0},
+      "activation": {"metric": "ms.cl1_cl2.weekly_z", "op": "<=", "value": "$move_z", "label": "Weekly change ≤ −1σ"},
+      "confirmation": {"metric": "ms.cl1_cl6.weekly_change", "op": "<", "value": 0, "label": "CL1 − CL6 also softened on the week"},
+      "invalidation": {"metric": "ms.cl1_cl2.weekly_z", "op": ">=", "value": "$reverse_z", "label": "Weekly change ≥ +1σ"},
+      "strength": {"metric": "ms.cl1_cl2.weekly_z", "threshold": "$move_z", "full": -3.0},
+      "expiration": {"max_active_days": 10},
+      "data_requirements": ["Listed CL settlements, fresh within 4 calendar days"]
+    },
+    {
+      "id": "ms.cl1_cl6_strengthening",
+      "family": "market_structure",
+      "title": "CL1 − CL6 strengthening",
+      "description": "Listed CL1 − CL6 is in backwardation and its same-contracts weekly change is at least +1σ of its own historical weekly changes.",
+      "rationale": "The six-month spread captures the market's view of the coming half-year balance, less exposed to expiry flows than the prompt spread.",
+      "classification": "bullish",
+      "usage": "market_confirmation",
+      "horizons": ["swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"move_z": 1.0, "reverse_z": -1.0},
+      "activation": {"all": [
+        {"metric": "ms.cl1_cl6.value", "op": ">", "value": 0, "label": "Backwardation (CL1 above CL6)"},
+        {"metric": "ms.cl1_cl6.weekly_z", "op": ">=", "value": "$move_z", "label": "Weekly change ≥ +1σ"}
+      ]},
+      "invalidation": {"metric": "ms.cl1_cl6.weekly_z", "op": "<=", "value": "$reverse_z", "label": "Weekly change ≤ −1σ"},
+      "strength": {"metric": "ms.cl1_cl6.weekly_z", "threshold": "$move_z", "full": 3.0},
+      "expiration": {"max_active_days": 10},
+      "data_requirements": ["Listed CL settlements to CL6 with ≥ 26 weekly changes (EIA archival history stops at contract 4, so this needs listed history)"]
+    },
+    {
+      "id": "ms.spread_inventory_divergence",
+      "family": "market_structure",
+      "title": "Calendar spreads diverge from physical inventories",
+      "description": "At least one inventory-vs-calendar-spread row of the Market Structure confirmation matrix disagrees with moderate or strong strength.",
+      "rationale": "When spreads price the opposite of what stocks show, one side is wrong or something else (expectations, logistics, expiry flows) is moving the curve.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Until the next WPSR or a spread move resolves it.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"strengths": ["moderate", "strong"]},
+      "activation": {"at_least": 1, "of": [
+        {"all": [{"metric": "ms.matrix.cushing_vs_cl1_cl2.agreement", "op": "==", "value": "disagree", "label": "Cushing vs CL1 − CL2 disagree"},
+                 {"metric": "ms.matrix.cushing_vs_cl1_cl2.strength", "op": "in", "value": "$strengths", "label": "with moderate/strong strength"}]},
+        {"all": [{"metric": "ms.matrix.crude_vs_cl1_cl2.agreement", "op": "==", "value": "disagree", "label": "US crude vs CL1 − CL2 disagree"},
+                 {"metric": "ms.matrix.crude_vs_cl1_cl2.strength", "op": "in", "value": "$strengths", "label": "with moderate/strong strength"}]},
+        {"all": [{"metric": "ms.matrix.crude_vs_cl1_cl6.agreement", "op": "==", "value": "disagree", "label": "US crude vs CL1 − CL6 disagree"},
+                 {"metric": "ms.matrix.crude_vs_cl1_cl6.strength", "op": "in", "value": "$strengths", "label": "with moderate/strong strength"}]},
+        {"all": [{"metric": "ms.matrix.crude_trend_vs_cl1_cl2.agreement", "op": "==", "value": "disagree", "label": "Crude trend vs CL1 − CL2 change disagree"},
+                 {"metric": "ms.matrix.crude_trend_vs_cl1_cl2.strength", "op": "in", "value": "$strengths", "label": "with moderate/strong strength"}]},
+        {"all": [{"metric": "ms.matrix.inventory_outcome_vs_cl1_cl2.agreement", "op": "==", "value": "disagree", "label": "Inventory tightness vs CL1 − CL2 disagree"},
+                 {"metric": "ms.matrix.inventory_outcome_vs_cl1_cl2.strength", "op": "in", "value": "$strengths", "label": "with moderate/strong strength"}]}
+      ]},
+      "expiration": {"max_active_days": 14},
+      "data_requirements": ["Market Structure confirmation matrix with fresh listed spreads and the latest WPSR"]
+    },
+    {
+      "id": "ms.cracks_strengthening_products_tight",
+      "family": "market_structure",
+      "title": "Cracks strengthening while product stocks tighten",
+      "description": "A crack's weekly change is ≥ +1σ while its product's stocks are ≤ 30th same-season percentile and the latest week was at or below the seasonal norm (heating oil/distillate or gasoline).",
+      "rationale": "Refining margins rising into low product stocks is the product market pricing the same tightness the stocks show.",
+      "classification": "bullish",
+      "usage": "market_confirmation",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Days to weeks. Cracks currently read from EIA spot assessments when listed HO/RB are not collected.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"move_z": 1.0, "low_pct": 30, "reverse_z": -1.0},
+      "alignment": {"max_gap_days": 10, "note": "Crack date and stock week must be within 10 days."},
+      "activation": {"any": [
+        {"all": [{"metric": "ms.ho_crack.weekly_z", "op": ">=", "value": "$move_z", "label": "Heating oil crack weekly change ≥ +1σ"},
+                 {"metric": "inv.distillate.level_pct", "op": "<=", "value": "$low_pct", "label": "Distillate stocks ≤ 30th percentile"},
+                 {"metric": "inv.distillate.change_vs_norm", "op": "<=", "value": 0, "label": "Distillate week at or below its seasonal norm"}]},
+        {"all": [{"metric": "ms.rb_crack.weekly_z", "op": ">=", "value": "$move_z", "label": "Gasoline crack weekly change ≥ +1σ"},
+                 {"metric": "inv.gasoline.level_pct", "op": "<=", "value": "$low_pct", "label": "Gasoline stocks ≤ 30th percentile"},
+                 {"metric": "inv.gasoline.change_vs_norm", "op": "<=", "value": 0, "label": "Gasoline week at or below its seasonal norm"}]}
+      ]},
+      "invalidation": {"all": [
+        {"metric": "ms.ho_crack.weekly_z", "op": "<=", "value": "$reverse_z", "label": "Heating oil crack weekly ≤ −1σ"},
+        {"metric": "ms.rb_crack.weekly_z", "op": "<=", "value": "$reverse_z", "label": "Gasoline crack weekly ≤ −1σ"}
+      ]},
+      "expiration": {"max_active_days": 14},
+      "data_requirements": ["Crack spreads (listed or EIA spot) with history; EIA WPSR product stocks"]
+    },
+    {
+      "id": "pos.mm_net_extreme_long",
+      "family": "positioning_volatility",
+      "title": "Managed money net long at an extreme",
+      "description": "Managed-money net length in NYMEX CL is at or above the 85th percentile of the trailing 3 years.",
+      "rationale": "Crowded length leaves fewer new buyers and more potential sellers on a downside surprise. A description of positioning, not a forecast.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Weekly report (Tuesday positions, Friday release).",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"extreme_pct": 85, "exit_pct": 70},
+      "activation": {"metric": "pos.mm_net_pct3y", "op": ">=", "value": "$extreme_pct", "label": "Net ≥ 85th 3-year percentile"},
+      "invalidation": {"metric": "pos.mm_net_pct3y", "op": "<=", "value": "$exit_pct", "label": "Net back at or below the 70th percentile"},
+      "strength": {"metric": "pos.mm_net_pct3y", "threshold": "$extreme_pct", "full": 100},
+      "evidence": {"supporting": [{"label": "Gross longs ≥ 85th percentile", "when": {"metric": "pos.mm_long_pct3y", "op": ">=", "value": 85}}]},
+      "expiration": {"max_active_days": 28},
+      "data_requirements": ["CFTC disaggregated futures-only CL report with ≥ 52 reports in 3 years"]
+    },
+    {
+      "id": "pos.mm_net_extreme_short",
+      "family": "positioning_volatility",
+      "title": "Managed money net length at an extreme low",
+      "description": "Managed-money net length in NYMEX CL is at or below the 15th percentile of the trailing 3 years (unusually low for this market; it can still be net long).",
+      "rationale": "Depressed length and large gross shorts are short-covering fuel on an upside surprise. A description of positioning, not a forecast.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Weekly report.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"extreme_pct": 15, "exit_pct": 30},
+      "activation": {"metric": "pos.mm_net_pct3y", "op": "<=", "value": "$extreme_pct", "label": "Net ≤ 15th 3-year percentile"},
+      "invalidation": {"metric": "pos.mm_net_pct3y", "op": ">=", "value": "$exit_pct", "label": "Net back at or above the 30th percentile"},
+      "strength": {"metric": "pos.mm_net_pct3y", "threshold": "$extreme_pct", "full": 0},
+      "evidence": {"supporting": [{"label": "Gross shorts ≥ 85th percentile", "when": {"metric": "pos.mm_short_pct3y", "op": ">=", "value": 85}}]},
+      "expiration": {"max_active_days": 28},
+      "data_requirements": ["CFTC disaggregated futures-only CL report with ≥ 52 reports in 3 years"]
+    },
+    {
+      "id": "pos.mm_weekly_reversal",
+      "family": "positioning_volatility",
+      "title": "Large weekly managed-money reversal",
+      "description": "The weekly net change is ≥ 1.5σ (3-year weekly changes) in the opposite direction of a prior four-week change that was itself ≥ 1σ.",
+      "rationale": "A sharp turn after a sustained build or liquidation marks a change in speculative flow.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "One to two weekly reports.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"added_z": 1.5, "cut_z": -1.5, "prior_added_z": 1.0, "prior_cut_z": -1.0},
+      "activation": {"any": [
+        {"all": [{"metric": "pos.mm_net_change_z", "op": ">=", "value": "$added_z", "label": "Net added ≥ 1.5σ this week"},
+                 {"metric": "pos.mm_prior4_z", "op": "<=", "value": "$prior_cut_z", "label": "after cutting ≥ 1σ over the prior four weeks"}]},
+        {"all": [{"metric": "pos.mm_net_change_z", "op": "<=", "value": "$cut_z", "label": "Net cut ≥ 1.5σ this week"},
+                 {"metric": "pos.mm_prior4_z", "op": ">=", "value": "$prior_added_z", "label": "after adding ≥ 1σ over the prior four weeks"}]}
+      ]},
+      "expiration": {"max_active_days": 10},
+      "data_requirements": ["Consecutive CFTC reports exactly 7 days apart; 3 years of weekly changes"]
+    },
+    {
+      "id": "vol.cl_iv_elevated",
+      "family": "positioning_volatility",
+      "title": "CL implied volatility elevated vs its own history",
+      "description": "CL 30-day constant-maturity ATM implied volatility is at or above the 90th percentile of its own 1-year history.",
+      "rationale": "Elevated IV means the options market prices larger moves; it raises the cost of carrying a view and the size of adverse moves.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Daily.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"high_pct": 90, "exit_pct": 70},
+      "activation": {"metric": "vol.cl_atm30_pct1y", "op": ">=", "value": "$high_pct", "label": "ATM30 IV ≥ 90th 1-year percentile"},
+      "invalidation": {"metric": "vol.cl_atm30_pct1y", "op": "<=", "value": "$exit_pct", "label": "Back at or below the 70th percentile"},
+      "strength": {"metric": "vol.cl_atm30_pct1y", "threshold": "$high_pct", "full": 100},
+      "evidence": {"supporting": [{"label": "OVX ≥ 90th 1-year percentile (proxy)", "when": {"metric": "vol.ovx_pct1y", "op": ">=", "value": 90}}]},
+      "expiration": {"max_active_days": 14},
+      "data_requirements": ["CL options volatility artifact with ≥ 200 daily observations in 1 year (OVX is never substituted)"]
+    },
+    {
+      "id": "vol.ovx_elevated_proxy",
+      "family": "positioning_volatility",
+      "title": "OVX elevated vs its 1-year history (proxy)",
+      "description": "Cboe OVX is at or above the 90th percentile of its trailing year. OVX is computed from USO ETF options: a proxy, not CL futures-option IV.",
+      "rationale": "Used only while CL IV history is too short; kept as its own rule so a proxy is never presented as CL IV.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Daily.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"high_pct": 90, "exit_pct": 70},
+      "activation": {"metric": "vol.ovx_pct1y", "op": ">=", "value": "$high_pct", "label": "OVX ≥ 90th 1-year percentile"},
+      "invalidation": {"metric": "vol.ovx_pct1y", "op": "<=", "value": "$exit_pct", "label": "Back at or below the 70th percentile"},
+      "strength": {"metric": "vol.ovx_pct1y", "threshold": "$high_pct", "full": 100},
+      "expiration": {"max_active_days": 14},
+      "data_requirements": ["Entitled Cboe OVX with ≥ 200 observations in 1 year"]
+    },
+    {
+      "id": "vol.call_skew_expensive",
+      "family": "positioning_volatility",
+      "title": "Upside call skew unusually expensive",
+      "description": "The CL 25-delta risk reversal (call IV − put IV) is positive and at or above the 90th percentile of its own history (≥ 60 daily observations within a year).",
+      "rationale": "Calls priced well over puts mean the options market is paying for upside tail protection (e.g. supply-disruption risk).",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Daily.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {"high_pct": 90, "exit_pct": 70},
+      "activation": {"all": [
+        {"metric": "vol.cl_rr25", "op": ">", "value": 0, "label": "Calls over puts"},
+        {"metric": "vol.cl_rr25_pct", "op": ">=", "value": "$high_pct", "label": "≥ 90th percentile of its own history"}
+      ]},
+      "invalidation": {"metric": "vol.cl_rr25_pct", "op": "<=", "value": "$exit_pct", "label": "Back at or below the 70th percentile"},
+      "strength": {"metric": "vol.cl_rr25_pct", "threshold": "$high_pct", "full": 100},
+      "expiration": {"max_active_days": 14},
+      "data_requirements": ["CL options skew history with ≥ 60 daily observations"]
+    },
+    {
+      "id": "cmp.tightening_with_backwardation",
+      "family": "composite",
+      "title": "Physical tightening + stronger backwardation",
+      "description": "Inventory Intelligence reads tightening while CL1 − CL2 or CL1 − CL6 backwardation is strengthening, within 10 days of each other.",
+      "rationale": "Stocks and the curve telling the same story is stronger evidence than either alone. Still not a trigger: the curve may already price it.",
+      "classification": "bullish",
+      "usage": "market_confirmation",
+      "horizons": ["short", "swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {},
+      "alignment": {"max_gap_days": 10},
+      "activation": {"all": [
+        {"metric": "inv.tightness.outcome", "op": "==", "value": "tightening", "label": "Inventory tightness outcome: tightening"},
+        {"any": [{"signal": "ms.cl1_cl2_backwardation_strengthening"}, {"signal": "ms.cl1_cl6_strengthening"}]}
+      ]},
+      "expiration": {"max_active_days": 14},
+      "data_requirements": ["Inventory Intelligence tightness panel; listed CL spreads"]
+    },
+    {
+      "id": "cmp.loosening_with_weakening_spreads",
+      "family": "composite",
+      "title": "Physical loosening + weakening spreads",
+      "description": "Inventory Intelligence reads loosening while CL1 − CL2 is weakening, within 10 days.",
+      "rationale": "Stocks and the curve agreeing on loosening.",
+      "classification": "bearish",
+      "usage": "market_confirmation",
+      "horizons": ["short", "swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {},
+      "alignment": {"max_gap_days": 10},
+      "activation": {"all": [
+        {"metric": "inv.tightness.outcome", "op": "==", "value": "loosening", "label": "Inventory tightness outcome: loosening"},
+        {"signal": "ms.cl1_cl2_backwardation_weakening"}
+      ]},
+      "expiration": {"max_active_days": 14},
+      "data_requirements": ["Inventory Intelligence tightness panel; listed CL spreads"]
+    },
+    {
+      "id": "cmp.tight_inventories_elevated_vol",
+      "family": "composite",
+      "title": "Tight inventories + elevated volatility",
+      "description": "Inventory Intelligence reads tightening while CL IV (or, labelled, the OVX proxy) is at or above its 90th 1-year percentile.",
+      "rationale": "Low buffers plus expensive options: the market is pricing larger moves when there is little stock to absorb a shock.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Days to weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {},
+      "alignment": {"max_gap_days": 10},
+      "activation": {"all": [
+        {"metric": "inv.tightness.outcome", "op": "==", "value": "tightening", "label": "Inventory tightness outcome: tightening"},
+        {"any": [{"signal": "vol.cl_iv_elevated"}, {"signal": "vol.ovx_elevated_proxy"}]}
+      ]},
+      "expiration": {"max_active_days": 14},
+      "data_requirements": ["Inventory Intelligence; CL IV history or OVX"]
+    },
+    {
+      "id": "cmp.bullish_fundamentals_crowded_long",
+      "family": "composite",
+      "title": "Bullish fundamentals + crowded long positioning",
+      "description": "Inventory Intelligence reads tightening while managed-money net length is at or above its 85th 3-year percentile.",
+      "rationale": "The fundamental view may already be widely held; a disappointment meets crowded length.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {},
+      "alignment": {"max_gap_days": 10},
+      "activation": {"all": [
+        {"metric": "inv.tightness.outcome", "op": "==", "value": "tightening", "label": "Inventory tightness outcome: tightening"},
+        {"signal": "pos.mm_net_extreme_long"}
+      ]},
+      "expiration": {"max_active_days": 28},
+      "data_requirements": ["Inventory Intelligence; CFTC positioning"]
+    },
+    {
+      "id": "cmp.bearish_fundamentals_crowded_short",
+      "family": "composite",
+      "title": "Bearish fundamentals + crowded short positioning",
+      "description": "Inventory Intelligence reads loosening while managed-money net length is at or below its 15th 3-year percentile.",
+      "rationale": "The bearish view may already be widely held; an upside surprise meets crowded shorts.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {},
+      "alignment": {"max_gap_days": 10},
+      "activation": {"all": [
+        {"metric": "inv.tightness.outcome", "op": "==", "value": "loosening", "label": "Inventory tightness outcome: loosening"},
+        {"signal": "pos.mm_net_extreme_short"}
+      ]},
+      "expiration": {"max_active_days": 28},
+      "data_requirements": ["Inventory Intelligence; CFTC positioning"]
+    },
+    {
+      "id": "cmp.crowded_short_vs_physical_tightening",
+      "family": "composite",
+      "title": "Positioning extreme short against physical tightening",
+      "description": "Managed-money net length is at or below its 15th 3-year percentile while Inventory Intelligence reads tightening.",
+      "rationale": "Speculative positioning leans against what physical stocks show. Physical confirmation of the other side raises short-covering risk.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {},
+      "alignment": {"max_gap_days": 10},
+      "activation": {"all": [
+        {"signal": "pos.mm_net_extreme_short"},
+        {"metric": "inv.tightness.outcome", "op": "==", "value": "tightening", "label": "Inventory tightness outcome: tightening"}
+      ]},
+      "evidence": {"supporting": [{"label": "Gross shorts ≥ 85th percentile", "when": {"metric": "pos.mm_short_pct3y", "op": ">=", "value": 85}}]},
+      "expiration": {"max_active_days": 28},
+      "data_requirements": ["Inventory Intelligence; CFTC positioning"]
+    },
+    {
+      "id": "cmp.crowded_long_vs_physical_loosening",
+      "family": "composite",
+      "title": "Positioning extreme long against physical loosening",
+      "description": "Managed-money net length is at or above its 85th 3-year percentile while Inventory Intelligence reads loosening.",
+      "rationale": "Crowded length against loosening stocks raises liquidation risk.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "1–6 weeks.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {},
+      "alignment": {"max_gap_days": 10},
+      "activation": {"all": [
+        {"signal": "pos.mm_net_extreme_long"},
+        {"metric": "inv.tightness.outcome", "op": "==", "value": "loosening", "label": "Inventory tightness outcome: loosening"}
+      ]},
+      "expiration": {"max_active_days": 28},
+      "data_requirements": ["Inventory Intelligence; CFTC positioning"]
+    },
+    {
+      "id": "cmp.physical_financial_conflict",
+      "family": "composite",
+      "title": "Conflicting physical and futures-market signals",
+      "description": "Inventory Intelligence and the listed CL curve point opposite ways: tightening stocks with a weakening prompt spread or a bearish structure reading, or the reverse.",
+      "rationale": "A conflict lowers the trust in either reading alone until one side moves.",
+      "classification": "risk",
+      "usage": "risk_flag",
+      "horizons": ["short", "swing"],
+      "horizon_note": "Until one side moves.",
+      "research_status": "candidate",
+      "entry_trigger": false,
+      "thresholds": {},
+      "alignment": {"max_gap_days": 10},
+      "activation": {"any": [
+        {"all": [{"metric": "inv.tightness.outcome", "op": "==", "value": "tightening", "label": "Stocks tightening"},
+                 {"any": [{"signal": "ms.cl1_cl2_backwardation_weakening"},
+                          {"metric": "ms.structure.reading", "op": "==", "value": "bearish", "label": "Structure reading bearish"}]}]},
+        {"all": [{"metric": "inv.tightness.outcome", "op": "==", "value": "loosening", "label": "Stocks loosening"},
+                 {"any": [{"signal": "ms.cl1_cl2_backwardation_strengthening"},
+                          {"metric": "ms.structure.reading", "op": "==", "value": "bullish", "label": "Structure reading bullish"}]}]}
+      ]},
+      "expiration": {"max_active_days": 14},
+      "data_requirements": ["Inventory Intelligence; listed CL spreads"]
+    }
+  ]
+}

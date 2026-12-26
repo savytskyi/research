@@ -1,0 +1,214 @@
+{
+  "us_crude_production_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WCRFPUS2",
+    "description": "U.S. field production of crude oil",
+    "frequency": "weekly",
+    "expected_unit": "MBBL/D",
+    "model_column": "eia_us_crude_production_weekly_avg",
+    "monthly_aggregation": "mean"
+  },
+  "us_commercial_crude_stocks_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WCESTUS1",
+    "description": "U.S. ending stocks of crude oil excluding SPR",
+    "frequency": "weekly",
+    "expected_unit": "MBBL",
+    "model_column": "eia_us_commercial_crude_stocks_month_end",
+    "monthly_aggregation": "last"
+  },
+  "cushing_crude_stocks_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+    "description": "Cushing, Oklahoma crude oil stocks",
+    "frequency": "weekly",
+    "expected_unit": "MBBL",
+    "model_column": "eia_cushing_crude_stocks_month_end",
+    "monthly_aggregation": "last"
+  },
+  "us_crude_imports_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WCRIMUS2",
+    "description": "U.S. crude oil imports",
+    "frequency": "weekly",
+    "expected_unit": "MBBL/D",
+    "model_column": "eia_us_crude_imports_weekly_avg",
+    "monthly_aggregation": "mean"
+  },
+  "us_crude_exports_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WCREXUS2",
+    "description": "U.S. crude oil exports",
+    "frequency": "weekly",
+    "expected_unit": "MBBL/D",
+    "model_column": "eia_us_crude_exports_weekly_avg",
+    "monthly_aggregation": "mean"
+  },
+  "us_refinery_utilization_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WPULEUS3",
+    "description": "U.S. refinery utilization",
+    "frequency": "weekly",
+    "expected_unit": "%",
+    "model_column": "eia_us_refinery_utilization_weekly_avg",
+    "monthly_aggregation": "mean"
+  },
+  "us_gasoline_stocks_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WGTSTUS1",
+    "description": "U.S. total gasoline stocks",
+    "frequency": "weekly",
+    "expected_unit": "MBBL",
+    "model_column": "eia_us_gasoline_stocks_month_end",
+    "monthly_aggregation": "last"
+  },
+  "us_distillate_stocks_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WDISTUS1",
+    "description": "U.S. distillate stocks",
+    "frequency": "weekly",
+    "expected_unit": "MBBL",
+    "model_column": "eia_us_distillate_stocks_month_end",
+    "monthly_aggregation": "last"
+  },
+  "us_gasoline_product_supplied_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WGFUPUS2",
+    "description": "U.S. product supplied of finished motor gasoline",
+    "frequency": "weekly",
+    "expected_unit": "MBBL/D",
+    "model_column": "eia_us_gasoline_product_supplied_weekly_avg",
+    "monthly_aggregation": "mean"
+  },
+  "us_distillate_product_supplied_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WDIUPUS2",
+    "description": "U.S. product supplied of distillate fuel oil",
+    "frequency": "weekly",
+    "expected_unit": "MBBL/D",
+    "model_column": "eia_us_distillate_product_supplied_weekly_avg",
+    "monthly_aggregation": "mean"
+  },
+  "us_jetfuel_product_supplied_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WKJUPUS2",
+    "description": "U.S. product supplied of kerosene-type jet fuel",
+    "frequency": "weekly",
+    "expected_unit": "MBBL/D",
+    "model_column": "eia_us_jetfuel_product_supplied_weekly_avg",
+    "monthly_aggregation": "mean"
+  },
+  "us_refiner_crude_inputs_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WCRRIUS2",
+    "description": "U.S. refiner net input of crude oil",
+    "frequency": "weekly",
+    "expected_unit": "MBBL/D",
+    "model_column": "eia_us_refiner_crude_inputs_weekly_avg",
+    "monthly_aggregation": "mean"
+  },
+  "us_spr_crude_stocks_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WCSSTUS1",
+    "description": "U.S. ending stocks of crude oil in the SPR",
+    "frequency": "weekly",
+    "expected_unit": "MBBL",
+    "model_column": "eia_us_spr_crude_stocks_month_end",
+    "monthly_aggregation": "last"
+  },
+  "padd2_crude_stocks_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WCESTP21",
+    "description": "Midwest (PADD 2) crude oil stocks excluding SPR",
+    "frequency": "weekly",
+    "expected_unit": "MBBL",
+    "model_column": "eia_padd2_crude_stocks_month_end",
+    "monthly_aggregation": "last"
+  },
+  "padd3_crude_stocks_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WCESTP31",
+    "description": "Gulf Coast (PADD 3) crude oil stocks excluding SPR",
+    "frequency": "weekly",
+    "expected_unit": "MBBL",
+    "model_column": "eia_padd3_crude_stocks_month_end",
+    "monthly_aggregation": "last"
+  },
+  "us_working_gas_storage_weekly": {
+    "route": "natural-gas/stor/wkly",
+    "series_id": "NW2_EPG0_SWO_R48_BCF",
+    "description": "Lower 48 working natural gas in underground storage",
+    "frequency": "weekly",
+    "expected_unit": "BCF",
+    "release_schedule": "eia_wngsr",
+    "model_column": "eia_us_working_gas_storage_month_end",
+    "monthly_aggregation": "last",
+    "revision_days": 400
+  },
+  "us_working_gas_storage_east_weekly": {
+    "route": "natural-gas/stor/wkly",
+    "series_id": "NW2_EPG0_SWO_R31_BCF",
+    "description": "East working natural gas in underground storage",
+    "frequency": "weekly",
+    "expected_unit": "BCF",
+    "release_schedule": "eia_wngsr",
+    "revision_days": 400
+  },
+  "us_working_gas_storage_midwest_weekly": {
+    "route": "natural-gas/stor/wkly",
+    "series_id": "NW2_EPG0_SWO_R32_BCF",
+    "description": "Midwest working natural gas in underground storage",
+    "frequency": "weekly",
+    "expected_unit": "BCF",
+    "release_schedule": "eia_wngsr",
+    "revision_days": 400
+  },
+  "us_working_gas_storage_mountain_weekly": {
+    "route": "natural-gas/stor/wkly",
+    "series_id": "NW2_EPG0_SWO_R34_BCF",
+    "description": "Mountain working natural gas in underground storage",
+    "frequency": "weekly",
+    "expected_unit": "BCF",
+    "release_schedule": "eia_wngsr",
+    "revision_days": 400
+  },
+  "us_working_gas_storage_pacific_weekly": {
+    "route": "natural-gas/stor/wkly",
+    "series_id": "NW2_EPG0_SWO_R35_BCF",
+    "description": "Pacific working natural gas in underground storage",
+    "frequency": "weekly",
+    "expected_unit": "BCF",
+    "release_schedule": "eia_wngsr",
+    "revision_days": 400
+  },
+  "us_working_gas_storage_south_central_weekly": {
+    "route": "natural-gas/stor/wkly",
+    "series_id": "NW2_EPG0_SWO_R33_BCF",
+    "description": "South Central working natural gas in underground storage",
+    "frequency": "weekly",
+    "expected_unit": "BCF",
+    "release_schedule": "eia_wngsr",
+    "revision_days": 400
+  },
+  "us_total_petroleum_product_supplied_weekly": {
+    "route": "petroleum/sum/sndw",
+    "series_id": "WRPUPUS2",
+    "description": "U.S. total petroleum product supplied",
+    "frequency": "weekly",
+    "expected_unit": "MBBL/D"
+  },
+  "us_gas_fired_net_generation_hourly": {
+    "route": "electricity/rto/fuel-type-data",
+    "series_id": "EIA930.US48.NG.H",
+    "facets": {
+      "respondent": "US48",
+      "fueltype": "NG"
+    },
+    "description": "Lower 48 natural gas-fired net electricity generation",
+    "frequency": "hourly",
+    "observation_column": "hour_ending_utc",
+    "expected_unit": "megawatthours",
+    "revision_days": 14,
+    "release_schedule": "eia_930"
+  }
+}

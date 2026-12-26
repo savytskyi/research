@@ -1,0 +1,706 @@
+{
+  "regions": [
+    {
+      "id": "persian_gulf",
+      "name": "Persian Gulf",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47,
+              23
+            ],
+            [
+              56.5,
+              23
+            ],
+            [
+              56.5,
+              31
+            ],
+            [
+              47,
+              31
+            ],
+            [
+              47,
+              23
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst basin window including coastal terminals and approaches. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "hormuz",
+      "name": "Hormuz",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              55.5,
+              25
+            ],
+            [
+              57.5,
+              25
+            ],
+            [
+              57.5,
+              27.5
+            ],
+            [
+              55.5,
+              27.5
+            ],
+            [
+              55.5,
+              25
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst strait and approach window; overlaps Persian Gulf. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "red_sea",
+      "name": "Red Sea",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32,
+              12
+            ],
+            [
+              44,
+              12
+            ],
+            [
+              44,
+              30.5
+            ],
+            [
+              32,
+              30.5
+            ],
+            [
+              32,
+              12
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst basin bounding window; includes coastal ports and land. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "bab_el_mandeb",
+      "name": "Bab el-Mandeb",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              42,
+              11.5
+            ],
+            [
+              44.5,
+              11.5
+            ],
+            [
+              44.5,
+              13.5
+            ],
+            [
+              42,
+              13.5
+            ],
+            [
+              42,
+              11.5
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst strait and approach window; overlaps Red Sea. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "suez",
+      "name": "Suez",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31.8,
+              29.5
+            ],
+            [
+              33.2,
+              29.5
+            ],
+            [
+              33.2,
+              31.7
+            ],
+            [
+              31.8,
+              31.7
+            ],
+            [
+              31.8,
+              29.5
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst canal and approach window; presence is not completed transit. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "mediterranean",
+      "name": "Mediterranean",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6,
+              30
+            ],
+            [
+              36.5,
+              30
+            ],
+            [
+              36.5,
+              46
+            ],
+            [
+              -6,
+              46
+            ],
+            [
+              -6,
+              30
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst basin bounding window; includes neighbouring coastal land. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "us_gulf",
+      "name": "US Gulf",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -98,
+              24
+            ],
+            [
+              -80,
+              24
+            ],
+            [
+              -80,
+              31
+            ],
+            [
+              -98,
+              31
+            ],
+            [
+              -98,
+              24
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst northern Gulf coastal window; not the entire Gulf or a national boundary. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "north_sea",
+      "name": "North Sea",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4,
+              50
+            ],
+            [
+              10,
+              50
+            ],
+            [
+              10,
+              62
+            ],
+            [
+              -4,
+              62
+            ],
+            [
+              -4,
+              50
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst basin and approaches bounding window. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              102.5,
+              0.8
+            ],
+            [
+              105,
+              0.8
+            ],
+            [
+              105,
+              2
+            ],
+            [
+              102.5,
+              2
+            ],
+            [
+              102.5,
+              0.8
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst Singapore Strait/port window; includes neighbouring waters. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "china",
+      "name": "China coastal waters",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              108,
+              18
+            ],
+            [
+              125,
+              18
+            ],
+            [
+              125,
+              41
+            ],
+            [
+              108,
+              41
+            ],
+            [
+              108,
+              18
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst Chinese coast/port window; includes neighbouring waters, not a territorial or EEZ boundary. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "india",
+      "name": "India coastal waters",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              67,
+              5
+            ],
+            [
+              92,
+              5
+            ],
+            [
+              92,
+              25
+            ],
+            [
+              67,
+              25
+            ],
+            [
+              67,
+              5
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst window spanning both Indian coasts; includes neighbouring waters, not a territorial or EEZ boundary. EPSG:4326 longitude/latitude rectangle. Analysis selection, not an official maritime boundary.",
+      "references": [
+        {
+          "url": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events",
+          "purpose": "Custom geometry query contract; coordinates are analyst-defined, not sourced boundaries."
+        }
+      ],
+      "reviewed_on": "2026-10-08"
+    },
+    {
+      "id": "ru_primorsk",
+      "name": "Primorsk (Russia port area)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.57,
+              60.260000000000005
+            ],
+            [
+              28.869999999999997,
+              60.260000000000005
+            ],
+            [
+              28.869999999999997,
+              60.42
+            ],
+            [
+              28.57,
+              60.42
+            ],
+            [
+              28.57,
+              60.260000000000005
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. Areas overlap coastal approaches; no crude/product attribution.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ],
+      "reviewed_on": "2026-10-12"
+    },
+    {
+      "id": "ru_ust_luga",
+      "name": "Ust-Luga (Russia port area)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.25,
+              59.61
+            ],
+            [
+              28.549999999999997,
+              59.61
+            ],
+            [
+              28.549999999999997,
+              59.769999999999996
+            ],
+            [
+              28.25,
+              59.769999999999996
+            ],
+            [
+              28.25,
+              59.61
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. Areas overlap coastal approaches; no crude/product attribution.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ],
+      "reviewed_on": "2026-10-12"
+    },
+    {
+      "id": "ru_novorossiysk",
+      "name": "Novorossiysk / Sheskharis (Russia port area)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37.68,
+              44.620000000000005
+            ],
+            [
+              37.98,
+              44.620000000000005
+            ],
+            [
+              37.98,
+              44.78
+            ],
+            [
+              37.68,
+              44.78
+            ],
+            [
+              37.68,
+              44.620000000000005
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. CPC offshore terminal and Kazakhstan-origin crude must not be attributed to Russia; port aggregate cannot isolate Sheskharis cargo. Areas overlap coastal approaches; no crude/product attribution.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ],
+      "reviewed_on": "2026-10-12"
+    },
+    {
+      "id": "ru_kozmino",
+      "name": "Kozmino (Russia port area)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              132.87,
+              42.64
+            ],
+            [
+              133.17000000000002,
+              42.64
+            ],
+            [
+              133.17000000000002,
+              42.8
+            ],
+            [
+              132.87,
+              42.8
+            ],
+            [
+              132.87,
+              42.64
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. No verified Kozmino-specific PortWatch ID; Vostochnyy is not substituted. Areas overlap coastal approaches; no crude/product attribution.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ],
+      "reviewed_on": "2026-10-12"
+    },
+    {
+      "id": "ru_murmansk",
+      "name": "Murmansk (Russia port area)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.9,
+              68.9
+            ],
+            [
+              33.199999999999996,
+              68.9
+            ],
+            [
+              33.199999999999996,
+              69.06
+            ],
+            [
+              32.9,
+              69.06
+            ],
+            [
+              32.9,
+              68.9
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. Areas overlap coastal approaches; no crude/product attribution.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ],
+      "reviewed_on": "2026-10-12"
+    },
+    {
+      "id": "ru_vysotsk",
+      "name": "Vysotsk (Russia port area)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.42,
+              60.54
+            ],
+            [
+              28.72,
+              60.54
+            ],
+            [
+              28.72,
+              60.699999999999996
+            ],
+            [
+              28.42,
+              60.699999999999996
+            ],
+            [
+              28.42,
+              60.54
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. Areas overlap coastal approaches; no crude/product attribution.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ],
+      "reviewed_on": "2026-10-12"
+    },
+    {
+      "id": "ru_tuapse",
+      "name": "Tuapse (Russia port area)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.92,
+              44.02
+            ],
+            [
+              39.22,
+              44.02
+            ],
+            [
+              39.22,
+              44.18
+            ],
+            [
+              38.92,
+              44.18
+            ],
+            [
+              38.92,
+              44.02
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. Areas overlap coastal approaches; no crude/product attribution.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ],
+      "reviewed_on": "2026-10-12"
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "pricing_wti_m1": {
+    "route": "petroleum/pri/fut",
+    "series_id": "RCLC1",
+    "description": "WTI contract 1 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/BBL",
+    "archival": true,
+    "product": "wti",
+    "rank": 1,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RCLC1&f=D"
+  },
+  "pricing_wti_m2": {
+    "route": "petroleum/pri/fut",
+    "series_id": "RCLC2",
+    "description": "WTI contract 2 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/BBL",
+    "archival": true,
+    "product": "wti",
+    "rank": 2,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RCLC2&f=D"
+  },
+  "pricing_wti_m3": {
+    "route": "petroleum/pri/fut",
+    "series_id": "RCLC3",
+    "description": "WTI contract 3 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/BBL",
+    "archival": true,
+    "product": "wti",
+    "rank": 3,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RCLC3&f=D"
+  },
+  "pricing_wti_m4": {
+    "route": "petroleum/pri/fut",
+    "series_id": "RCLC4",
+    "description": "WTI contract 4 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/BBL",
+    "archival": true,
+    "product": "wti",
+    "rank": 4,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RCLC4&f=D"
+  },
+  "pricing_rbob_m1": {
+    "route": "petroleum/pri/fut",
+    "series_id": "EER_EPMRR_PE1_Y35NY_DPG",
+    "description": "RBOB contract 1 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "archival": true,
+    "product": "rbob",
+    "rank": 1,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPMRR_PE1_Y35NY_DPG&f=D"
+  },
+  "pricing_rbob_m2": {
+    "route": "petroleum/pri/fut",
+    "series_id": "EER_EPMRR_PE2_Y35NY_DPG",
+    "description": "RBOB contract 2 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "archival": true,
+    "product": "rbob",
+    "rank": 2,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPMRR_PE2_Y35NY_DPG&f=D"
+  },
+  "pricing_rbob_m3": {
+    "route": "petroleum/pri/fut",
+    "series_id": "EER_EPMRR_PE3_Y35NY_DPG",
+    "description": "RBOB contract 3 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "archival": true,
+    "product": "rbob",
+    "rank": 3,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPMRR_PE3_Y35NY_DPG&f=D"
+  },
+  "pricing_rbob_m4": {
+    "route": "petroleum/pri/fut",
+    "series_id": "EER_EPMRR_PE4_Y35NY_DPG",
+    "description": "RBOB contract 4 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "archival": true,
+    "product": "rbob",
+    "rank": 4,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPMRR_PE4_Y35NY_DPG&f=D"
+  },
+  "pricing_ulsd_m1": {
+    "route": "petroleum/pri/fut",
+    "series_id": "EER_EPD2F_PE1_Y35NY_DPG",
+    "description": "ULSD contract 1 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "archival": true,
+    "product": "ulsd",
+    "rank": 1,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPD2F_PE1_Y35NY_DPG&f=D"
+  },
+  "pricing_ulsd_m2": {
+    "route": "petroleum/pri/fut",
+    "series_id": "EER_EPD2F_PE2_Y35NY_DPG",
+    "description": "ULSD contract 2 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "archival": true,
+    "product": "ulsd",
+    "rank": 2,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPD2F_PE2_Y35NY_DPG&f=D"
+  },
+  "pricing_ulsd_m3": {
+    "route": "petroleum/pri/fut",
+    "series_id": "EER_EPD2F_PE3_Y35NY_DPG",
+    "description": "ULSD contract 3 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "archival": true,
+    "product": "ulsd",
+    "rank": 3,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPD2F_PE3_Y35NY_DPG&f=D"
+  },
+  "pricing_ulsd_m4": {
+    "route": "petroleum/pri/fut",
+    "series_id": "EER_EPD2F_PE4_Y35NY_DPG",
+    "description": "ULSD contract 4 \u2014 archival EIA rank series",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "archival": true,
+    "product": "ulsd",
+    "rank": 4,
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPD2F_PE4_Y35NY_DPG&f=D"
+  },
+  "pricing_wti_spot": {
+    "route": "petroleum/pri/spt",
+    "series_id": "RWTC",
+    "description": "WTI Cushing spot",
+    "frequency": "daily",
+    "expected_unit": "$/BBL",
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=D"
+  },
+  "pricing_brent_spot": {
+    "route": "petroleum/pri/spt",
+    "series_id": "RBRTE",
+    "description": "Brent Europe spot",
+    "frequency": "daily",
+    "expected_unit": "$/BBL",
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D"
+  },
+  "pricing_henry_hub_spot": {
+    "route": "natural-gas/pri/fut",
+    "series_id": "RNGWHHD",
+    "description": "Henry Hub natural gas spot price",
+    "frequency": "daily",
+    "expected_unit": "$/MMBTU",
+    "source_url": "https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm"
+  },
+  "pricing_nyh_gasoline": {
+    "route": "petroleum/pri/spt",
+    "series_id": "EER_EPMRU_PF4_Y35NY_DPG",
+    "description": "NYH conventional regular gasoline spot",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPMRU_PF4_Y35NY_DPG&f=D"
+  },
+  "pricing_usgc_gasoline": {
+    "route": "petroleum/pri/spt",
+    "series_id": "EER_EPMRU_PF4_RGC_DPG",
+    "description": "USGC conventional regular gasoline spot",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPMRU_PF4_RGC_DPG&f=D"
+  },
+  "pricing_nyh_diesel": {
+    "route": "petroleum/pri/spt",
+    "series_id": "EER_EPD2DXL0_PF4_Y35NY_DPG",
+    "description": "NYH ultra-low-sulfur diesel spot",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPD2DXL0_PF4_Y35NY_DPG&f=D"
+  },
+  "pricing_usgc_diesel": {
+    "route": "petroleum/pri/spt",
+    "series_id": "EER_EPD2DXL0_PF4_RGC_DPG",
+    "description": "USGC ultra-low-sulfur diesel spot",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPD2DXL0_PF4_RGC_DPG&f=D"
+  },
+  "pricing_usgc_jet": {
+    "route": "petroleum/pri/spt",
+    "series_id": "EER_EPJK_PF4_RGC_DPG",
+    "description": "USGC kerosene-type jet fuel spot",
+    "frequency": "daily",
+    "expected_unit": "$/GAL",
+    "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPJK_PF4_RGC_DPG&f=D"
+  }
+}

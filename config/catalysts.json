@@ -1,0 +1,179 @@
+{
+  "_comment": "Events & Catalysts screen (CATALYSTS.md). Calendar types, publisher time zones, importance thresholds and hand-entered irregular events. Dates for irregular events are never generated: add them under manual_events from the publisher's own announcement, with its URL.",
+  "horizon_days": 45,
+  "recent_release_days": 14,
+  "importance": {
+    "_comment": "Evidence = median |session move| on release sessions vs all other sessions over the same years, with a Mann-Whitney z on the absolute moves. Any instrument clearing a rule sets the level. Below min_events the declared level is used and labelled as such.",
+    "min_events": 20,
+    "high_impact": {"ratio": 1.25, "z": 2.0},
+    "notable": {"ratio": 1.1, "z": 1.5}
+  },
+  "deviation": {"notable_z": 2.0, "high_z": 3.0},
+  "notify": {"max_age_hours": 36},
+  "prices": {
+    "settlement_time": "14:30",
+    "settlement_timezone": "America/New_York",
+    "ovx_close_time": "16:15",
+    "max_session_gap_days": 4
+  },
+  "types": {
+    "eia_wpsr": {
+      "title": "EIA Weekly Petroleum Status Report", "short": "EIA WPSR", "source": "EIA", "category": "inventories",
+      "kind": "event_db", "publisher_timezone": "America/New_York", "declared_importance": "high_impact",
+      "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
+      "schedule_url": "https://www.eia.gov/petroleum/supply/weekly/schedule.php",
+      "expected_data": "US crude (ex-SPR), Cushing, gasoline and distillate stocks; production; imports/exports; refinery utilization; product supplied",
+      "markets": ["CL", "CL1-CL2", "RB/HO cracks", "OVX"],
+      "channels": {
+        "cl": "Crude and product stock changes revise the near-term US balance that prices the front of the curve.",
+        "spreads": "Cushing is the CL delivery point; Cushing changes bear most directly on CL1-CL2.",
+        "volatility": "A scheduled data point inside the session; the session window also contains all other news."
+      },
+      "links": [{"label": "Crude stocks", "to": "/eia/crude-stocks"}, {"label": "Cushing", "to": "/eia/cushing"},
+                {"label": "Inventory Intelligence", "to": "/inventories"}, {"label": "Consensus entry", "to": "/events"},
+                {"label": "Intraday event studies", "to": "/event-studies"}]
+    },
+    "cftc_cot": {
+      "title": "CFTC Commitments of Traders (WTI)", "short": "CFTC COT", "source": "CFTC", "category": "positioning",
+      "kind": "rule", "rule": {"observation_weekday": 1, "release_offset_days": 3, "time": "15:30"},
+      "publisher_timezone": "America/New_York", "declared_importance": "routine",
+      "source_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+      "schedule_url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+      "expected_data": "Report positions: managed money, producer/merchant and swap dealer longs and shorts, open interest",
+      "markets": ["CL", "positioning"],
+      "channels": {
+        "cl": "Published after the CL settlement, so the first priced session is the next trading day.",
+        "spreads": "Positioning is reported across all months combined, not per spread.",
+        "volatility": "Extremes in managed-money net length are a crowding risk flag, not a timing signal."
+      },
+      "links": [{"label": "Managed money", "to": "/cot/wti/managed-money"}, {"label": "Positioning extremes", "to": "/cot/wti/extremes"}]
+    },
+    "baker_hughes": {
+      "title": "Baker Hughes US rig count", "short": "Baker Hughes", "source": "Baker Hughes", "category": "supply",
+      "kind": "rule", "rule": {"observation_weekday": 4, "release_offset_days": 0, "time": "13:00"},
+      "publisher_timezone": "America/Chicago", "declared_importance": "routine",
+      "source_url": "https://rigcount.bakerhughes.com/",
+      "schedule_url": "https://rigcount.bakerhughes.com/",
+      "expected_data": "US oil, gas and total rigs (week ending Friday)",
+      "markets": ["CL"],
+      "channels": {
+        "cl": "A slow-moving lead on US supply months ahead, not the current balance.",
+        "spreads": "Bears on deferred months more than the prompt.",
+        "volatility": "Published during the Friday session."
+      },
+      "links": [{"label": "Oil rigs", "to": "/rigs/oil"}]
+    },
+    "eia_steo": {
+      "title": "EIA Short-Term Energy Outlook", "short": "EIA STEO", "source": "EIA", "category": "balance",
+      "kind": "monthly_index", "index": "data/derived/steo/index.json", "history_time": "12:00",
+      "publisher_timezone": "America/New_York", "declared_importance": "notable",
+      "source_url": "https://www.eia.gov/outlooks/steo/",
+      "schedule_url": "https://www.eia.gov/outlooks/steo/release_schedule.php",
+      "expected_data": "World and US supply/demand balance and price forecasts (EIA's forecast, not ours)",
+      "markets": ["CL", "CL1-CL12"],
+      "channels": {
+        "cl": "Revises the published world balance; the market reads the revision, not the level.",
+        "spreads": "Balance revisions bear on the shape of the curve over the forecast horizon.",
+        "volatility": "Midday release during the CL session."
+      },
+      "links": [{"label": "Global balance", "to": "/eia/global-balance"}, {"label": "Supply & Demand", "to": "/supply-demand"}]
+    },
+    "opec_momr": {
+      "title": "OPEC Monthly Oil Market Report", "short": "OPEC MOMR", "source": "OPEC", "category": "balance",
+      "kind": "monthly_index", "index": "data/derived/opec/index.json", "history_time": "13:00", "history_timezone": "Europe/Vienna",
+      "publisher_timezone": "Europe/Vienna", "declared_importance": "notable",
+      "source_url": "https://www.opec.org/monthly-oil-market-report.html",
+      "schedule_url": "https://www.opec.org/monthly-oil-market-report.html",
+      "expected_data": "OPEC+ secondary-source production, demand growth forecast, call on OPEC+ crude",
+      "markets": ["CL", "Brent"],
+      "channels": {
+        "cl": "Secondary-source production shows compliance with OPEC+ targets; demand revisions change the call on OPEC+.",
+        "spreads": "Prompt Brent-WTI and front spreads respond to OPEC+ supply surprises.",
+        "volatility": "Published before the US open."
+      },
+      "links": [{"label": "OPEC / Targets", "to": "/opec"}, {"label": "Supply & Demand", "to": "/supply-demand"}]
+    },
+    "iea_omr": {
+      "title": "IEA Oil Market Report", "short": "IEA OMR", "source": "IEA", "category": "balance",
+      "kind": "manual", "publisher_timezone": "Europe/Paris", "declared_importance": "notable",
+      "source_url": "https://www.iea.org/topics/oil-market-report",
+      "schedule_url": "https://www.iea.org/programmes/oil-market-report",
+      "expected_data": "IEA world supply/demand balance, OECD stocks (report contents are not collected by this app)",
+      "markets": ["CL", "Brent"],
+      "channels": {
+        "cl": "Independent balance estimate; read against EIA STEO and OPEC MOMR.",
+        "spreads": "OECD stock estimates bear on the front of the curve.",
+        "volatility": "Published before the US open."
+      },
+      "links": [{"label": "Supply & Demand", "to": "/supply-demand"}]
+    },
+    "opec_meeting": {
+      "title": "OPEC+ ministerial meeting", "short": "OPEC+ meeting", "source": "OPEC", "category": "policy",
+      "kind": "manual", "publisher_timezone": "Europe/Vienna", "declared_importance": "high_impact",
+      "source_url": "https://www.opec.org/press-releases.html",
+      "schedule_url": "https://www.opec.org/press-releases.html",
+      "expected_data": "Production targets and quota decisions (outcomes are not collected by this app)",
+      "markets": ["CL", "Brent", "CL1-CL2", "OVX"],
+      "channels": {
+        "cl": "Quota decisions change expected supply directly.",
+        "spreads": "Supply decisions usually move prompt spreads more than deferred months.",
+        "volatility": "Meetings are often rescheduled or moved online; outcomes can leak before the official statement."
+      },
+      "links": [{"label": "OPEC / Targets", "to": "/opec"}]
+    },
+    "jodi": {
+      "title": "JODI Oil World Database update", "short": "JODI", "source": "JODI", "category": "balance",
+      "kind": "jodi", "publisher_timezone": "UTC", "declared_importance": "routine",
+      "source_url": "https://www.jodidata.org/oil/",
+      "schedule_url": "https://www.jodidata.org/oil/",
+      "expected_data": "Country production, demand and stocks two months back",
+      "markets": ["CL"],
+      "channels": {"cl": "Lagged official country data; confirms or contradicts earlier estimates.", "spreads": "", "volatility": ""},
+      "links": [{"label": "JODI overview", "to": "/jodi/overview"}]
+    },
+    "cl_expiry": {
+      "title": "WTI (CL) futures last trading day", "short": "CL expiry", "source": "CME NYMEX", "category": "exchange",
+      "kind": "exchange", "publisher_timezone": "America/Chicago", "time": "14:30", "time_timezone": "America/New_York",
+      "declared_importance": "notable",
+      "source_url": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.calendar.html",
+      "schedule_url": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.calendar.html",
+      "expected_data": "Front-month expiry and roll to the next contract",
+      "markets": ["CL M1", "CL1-CL2"],
+      "channels": {
+        "cl": "The expiring contract's final session; thin M1 liquidity into the 14:30 ET close.",
+        "spreads": "CL1-CL2 changes identity the next session; compare spreads only within the same contracts.",
+        "volatility": "Options on the expiring month have already expired (LO expires earlier)."
+      },
+      "links": [{"label": "Contract curve", "to": "/pricing"}, {"label": "Market structure", "to": "/market-structure"}]
+    },
+    "lo_expiry": {
+      "title": "WTI monthly options (LO) expiry", "short": "LO expiry", "source": "CME NYMEX", "category": "exchange",
+      "kind": "exchange", "publisher_timezone": "America/Chicago", "time": "14:30", "time_timezone": "America/New_York",
+      "declared_importance": "notable",
+      "source_url": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.calendar.options.html",
+      "schedule_url": "https://www.cmegroup.com/markets/energy/crude-oil/light-sweet-crude.calendar.options.html",
+      "expected_data": "Monthly LO options expiry on the front futures month",
+      "markets": ["CL", "OVX", "options gamma"],
+      "channels": {
+        "cl": "Open interest near the money can pin or release the underlying into expiry.",
+        "spreads": "",
+        "volatility": "Front-month implied volatility rolls to the next expiry."
+      },
+      "links": [{"label": "Options flow", "to": "/options-flow/overview"}]
+    }
+  },
+  "manual_events": [
+    {"type": "opec_momr", "reference": "2026-01", "date": "2026-01-14", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-02", "date": "2026-02-11", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-03", "date": "2026-03-11", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-04", "date": "2026-04-13", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-05", "date": "2026-05-13", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-06", "date": "2026-06-11", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-07", "date": "2026-07-13", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-08", "date": "2026-08-12", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-09", "date": "2026-09-10", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-10", "date": "2026-10-13", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-11", "date": "2026-11-11", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"},
+    {"type": "opec_momr", "reference": "2026-12", "date": "2026-12-14", "status": "confirmed", "source_url": "https://www.opec.org/assets/assetdb/momr-december-2025.pdf#page=3"}
+  ]
+}

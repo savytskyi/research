@@ -1,0 +1,21 @@
+{
+  "301": {
+    "cik": "0000320193",
+    "sector": "Technology",
+    "country": "United States",
+    "description": "Apple designs and sells iPhone, Mac, iPad, wearables and accessories. Its services business includes the App Store, cloud services, advertising, payments and subscriptions.",
+    "investor_relations": "https://investor.apple.com/investor-relations/",
+    "dividend_source": "https://investor.apple.com/dividend-history/default.aspx",
+    "action_format": "apple"
+  },
+  "302": {
+    "cik": "0000789019",
+    "sector": "Technology",
+    "country": "United States",
+    "description": "Microsoft develops enterprise and consumer software and cloud services, including Azure, Microsoft 365, Windows, LinkedIn and GitHub. It also sells Xbox gaming products and services.",
+    "investor_relations": "https://www.microsoft.com/en-us/investor",
+    "dividend_source": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/Microsofts-Dividend-History",
+    "split_source": "https://www.microsoft.com/en-us/investor/faq",
+    "action_format": "microsoft"
+  }
+}

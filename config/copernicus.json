@@ -1,0 +1,14 @@
+{
+  "rois_file": "config/copernicus_rois.json",
+  "initial_days": 30,
+  "overlap_days": 30,
+  "chunk_days": 7,
+  "page_size": 100,
+  "max_pages": 100,
+  "imagery": {
+    "enabled": false,
+    "max_dimension": 512,
+    "max_per_run": 8,
+    "max_response_bytes": 8388608
+  }
+}

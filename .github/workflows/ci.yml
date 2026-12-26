@@ -1,0 +1,143 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SR_TEST_LIVE: '0'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Extract the contributor source tree
+        run: |
+          python -m scripts.maintenance.check_distribution --archive HEAD
+          mkdir "$RUNNER_TEMP/source"
+          git archive 'HEAD^{tree}' | tar -xf - -C "$RUNNER_TEMP/source"
+      - name: Python tests and checks
+        working-directory: ${{ runner.temp }}/source
+        run: |
+          python -m pip install uv==0.13.15
+          uv sync --locked --python "$(command -v python)"
+          . .venv/bin/activate
+          uv pip check
+          ruff check .
+          python -m scripts.maintenance.python_dependencies --tests --check
+          (cd "$GITHUB_WORKSPACE" && "$RUNNER_TEMP/source/.venv/bin/ruff" format --check .)
+          uv build --wheel --out-dir "$RUNNER_TEMP/wheels"
+          python -m pytest -m 'not live' -n auto
+      - name: Offline private regression tests
+        if: hashFiles('tests/private_regressions/README.md') != ''
+        run: |
+          uv sync --locked --python "$(command -v python)"
+          .venv/bin/python -m pytest -m 'not live' -n auto tests/private_regressions
+      - name: Frontend tests and production build
+        working-directory: ${{ runner.temp }}/source/frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+          npm run build:demo
+      - name: Browser integration tests
+        working-directory: ${{ runner.temp }}/source/frontend
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          npm run test:browser
+      - name: Check packaged frontend assets
+        working-directory: ${{ runner.temp }}/source
+        run: |
+          .venv/bin/python -m scripts.maintenance.check_distribution --build frontend/dist
+          .venv/bin/python -m scripts.maintenance.check_distribution --demo frontend/dist-demo
+
+  native-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            python: '3.12'
+          - runner: macos-15
+            python: '3.12'
+          - runner: macos-15-intel
+            python: '3.13'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Configure the Intel macOS build toolchain
+        if: matrix.runner == 'macos-15-intel'
+        run: |
+          rustup default stable
+          echo "OPENSSL_DIR=$(brew --prefix openssl@3)" >> "$GITHUB_ENV"
+      - name: Install and check the locked application
+        run: |
+          python -m pip install uv==0.13.15
+          uv sync --locked --no-dev --no-editable --all-extras --python "$(command -v python)"
+          uv pip check --python .venv/bin/python
+          .venv/bin/python -c 'import anthropic, duckdb, eccodes, ib_async, pandas, pyarrow, pyproj, websockets; print(eccodes.codes_get_api_version())'
+          .venv/bin/python -m scripts.sync_fast --list
+
+  docker-export:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Extract a clean source archive
+        run: |
+          python3 -m scripts.maintenance.check_distribution --archive HEAD
+          mkdir "$RUNNER_TEMP/source"
+          git archive 'HEAD^{tree}' | tar -xf - -C "$RUNNER_TEMP/source"
+      - name: Build and start the Compose installation
+        working-directory: ${{ runner.temp }}/source
+        run: |
+          printf 'SR_PERMISSIONS_FIXTURE=preserved\n' > .env
+          sh scripts/prepare-compose.sh
+          sh scripts/prepare-compose.sh
+          test "$(grep -c '^SR_RUN_AS=' .env)" = 1
+          docker compose up --build --wait --wait-timeout 180
+          curl --fail --silent --show-error http://127.0.0.1:5310/api/health |
+            python3 -c 'import json, sys; health = json.load(sys.stdin); assert health["application"]["status"] == "ok", health'
+          test "$(curl --silent --show-error --output "$RUNNER_TEMP/cot-empty.json" --write-out '%{http_code}' http://127.0.0.1:5310/api/cot/wti_fo)" = 503
+          python3 -c 'import json, sys; assert json.load(sys.stdin)["not_published"] is True' < "$RUNNER_TEMP/cot-empty.json"
+          curl --fail --silent --show-error http://127.0.0.1:5310/ -o /dev/null
+          docker compose cp web:/app/frontend/dist "$RUNNER_TEMP/docker-dist"
+          python3 -m scripts.maintenance.check_distribution --build "$RUNNER_TEMP/docker-dist"
+      - name: Verify Linux persistence and legacy bind-mount upgrade
+        working-directory: ${{ runner.temp }}/source
+        run: sh tests/docker_permissions.sh
+      - name: Report Compose logs on failure
+        working-directory: ${{ runner.temp }}/source
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop Compose
+        working-directory: ${{ runner.temp }}/source
+        if: always()
+        run: docker compose down

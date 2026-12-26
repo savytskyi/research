@@ -1,0 +1,31 @@
+.research-logo {
+  display: block;
+  white-space: nowrap;
+}
+
+.research-logo__wordmark {
+  display: block;
+  color: #F1F1F1;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.research-logo__dot {
+  color: var(--brand-yellow);
+}
+
+.research-logo__surname {
+  color: #A0A0A0;
+}
+
+.research-logo__subtitle {
+  display: block;
+  color: #929292;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.shell-brand .research-logo__wordmark { font-size: 1.0625rem; }
+.shell-brand .research-logo__subtitle { font-size: .5625rem; }

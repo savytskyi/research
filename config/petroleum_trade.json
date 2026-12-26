@@ -1,0 +1,1502 @@
+{
+  "version": 1,
+  "verified_at": "2026-10-11",
+  "source": "https://ec.europa.eu/eurostat/api/comext/dissemination/statistics/1.0/data/DS-045409",
+  "start": "2012-01",
+  "reporters": [
+    "EU27_2020"
+  ],
+  "cn8": [
+    {
+      "code": "27090010",
+      "product": "condensate",
+      "label": "Natural gas condensates",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27090090",
+      "product": "crude",
+      "label": "Petroleum oils and oils obtained from bituminous minerals, crude (excl. natural gas condensates)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27090000",
+      "product": "crude",
+      "label": "Petroleum oils and oils obtained from bituminous minerals, crude",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101141",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content <= 0,013 g/l, with an research octane number \"RON\" of < 95",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101145",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content <= 0,013 g/l, with an research octane number \"RON\" of >= 95, but < 98",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101149",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content <= 0,013 g/l, with an research octane number \"RON\" of >= 98",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101151",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content > 0,013 g/l, with an research octane number \"RON\" of < 98 (excl. aviation spirit)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101159",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content > 0,013 g/l, with an research octane number \"RON\" of >= 98 (excl. aviation spirit)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101241",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content <= 0,013 g/l, with a research octane number \"RON\" of < 95 (excl. containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101245",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content <= 0,013 g/l, with a research octane number \"RON\" of >= 95 but < 98 (excl. containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101249",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content <= 0,013 g/l, with a research octane number \"RON\" of >= 98 (excl. containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101250",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content > 0,013 g/l (excl. containing biodiesel, and aviation spirit)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_from": 2019
+    },
+    {
+      "code": "27101251",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content > 0,013 g/l and a research octane number \"RON\" of < 98 (excl. aviation spirit)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2018
+    },
+    {
+      "code": "27101259",
+      "product": "gasoline",
+      "label": "Motor spirit, with a lead content > 0,013 g/l and a research octane number \"RON\" of >= 98 (excl. aviation spirit)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2018
+    },
+    {
+      "code": "27101921",
+      "product": "jet_kerosene",
+      "label": "Jet fuel, kerosene type",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101941",
+      "product": "diesel_gasoil",
+      "label": "Gas oils of petroleum or bituminous minerals, with a sulphur content of <= 0,05% by weight (excl. for undergoing chemical transformation and for undergoing a specific process as defined in Additional Note 4 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101943",
+      "product": "diesel_gasoil",
+      "label": "Gas oils of petroleum or bituminous minerals, with a sulphur content of <= 0,001% by weight (excl. containing biodiesel, and for undergoing chemical transformation)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2024
+    },
+    {
+      "code": "27101942",
+      "product": "diesel_gasoil",
+      "label": "Gas oils of petroleum or bituminous minerals, with a sulphur content of <= 0,001% by weight, having a bio-based carbon content of => 80% by weight (excl. containing biodiesel, and for undergoing chemical transformation)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_from": 2025
+    },
+    {
+      "code": "27101944",
+      "product": "diesel_gasoil",
+      "label": "Gas oils of petroleum or bituminous minerals, with a sulphur content of <= 0,001% by weight (excl. containing biodiesel, for undergoing chemical transformation, and having a bio-based carbon content of => 80% by weight)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_from": 2025
+    },
+    {
+      "code": "27101945",
+      "product": "diesel_gasoil",
+      "label": "Gas oils of petroleum or bituminous minerals, with a sulphur content of > 0,05% but <= 0,2% by weight (excl. for undergoing chemical transformation and for undergoing a specific process as defined in Additional Note 4 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101946",
+      "product": "diesel_gasoil",
+      "label": "Gas oils of petroleum or bituminous minerals, with a sulphur content of > 0,001% but <= 0,002% by weight (excl. containing biodiesel, and for undergoing chemical transformation)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101947",
+      "product": "diesel_gasoil",
+      "label": "Gas oils of petroleum or bituminous minerals, with a sulphur content of > 0,002% but <= 0,1% by weight (excl. containing biodiesel, and for undergoing chemical transformation)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101948",
+      "product": "diesel_gasoil",
+      "label": "Gas oils of petroleum or bituminous minerals, with a sulphur content of > 0,1% by weight (excl. containing biodiesel, and for undergoing chemical transformation)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101949",
+      "product": "diesel_gasoil",
+      "label": "Gas oils of petroleum or bituminous minerals, with a sulphur content of > 0,2% by weight (excl. for undergoing chemical transformation and for undergoing a specific process as defined in Additional Note 4 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101961",
+      "product": "fuel_oil",
+      "label": "Fuel oils obtained from bituminous materials, with a sulphur content of <= 1% by weight (excl. for undergoing chemical transformation or a process as specified in Additional Note 4 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101962",
+      "product": "fuel_oil",
+      "label": "Fuel oils obtained from bituminous materials, with a sulphur content of <= 0,1% by weight (excl. for undergoing chemical transformation, and containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101963",
+      "product": "fuel_oil",
+      "label": "Fuel oils obtained from bituminous materials, with a sulphur content of > 1% to 2% by weight (excl. for undergoing chemical transformation or a process as specified in Additional Note 4 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101964",
+      "product": "fuel_oil",
+      "label": "Fuel oils obtained from bituminous materials, with a sulphur content of > 0,1% but <= 1% by weight (excl. for undergoing chemical transformation, and containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2019
+    },
+    {
+      "code": "27101965",
+      "product": "fuel_oil",
+      "label": "Fuel oils obtained from bituminous materials, with a sulphur content of > 2% to 2,8% by weight (excl. for undergoing chemical transformation or a process as specified in Additional Note 4 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101966",
+      "product": "fuel_oil",
+      "label": "Fuel oils obtained from bituminous materials, with a sulphur content of > 0,1% but <= 0,5% by weight (excl. for undergoing chemical transformation, and containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_from": 2020
+    },
+    {
+      "code": "27101967",
+      "product": "fuel_oil",
+      "label": "Fuel oils obtained from bituminous materials, with a sulphur content of > 0,5% by weight (excl. for undergoing chemical transformation, and containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_from": 2020
+    },
+    {
+      "code": "27101968",
+      "product": "fuel_oil",
+      "label": "Fuel oils obtained from bituminous materials, with a sulphur content of > 1% by weight (excl. for undergoing chemical transformation, and containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2019
+    },
+    {
+      "code": "27101969",
+      "product": "fuel_oil",
+      "label": "Fuel oils obtained from bituminous materials, with a sulphur content of > 2,8% by weight (excl. for undergoing chemical transformation or a process as specified in Additional Note 4 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27102011",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Gas oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of <= 0,001% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27102015",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Gas oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of > 0,001% but <= 0,002% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2019
+    },
+    {
+      "code": "27102016",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Gas oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of > 0,001% but <= 0,1% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_from": 2020
+    },
+    {
+      "code": "27102017",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Gas oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of > 0,002% but <= 0,1% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2019
+    },
+    {
+      "code": "27102019",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Gas oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of > 0,1% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27102031",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Fuel oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of <= 0,1% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2019
+    },
+    {
+      "code": "27102032",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Fuel oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of <= 0,5% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_from": 2020
+    },
+    {
+      "code": "27102035",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Fuel oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of > 0,1% but <= 1% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2019
+    },
+    {
+      "code": "27102038",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Fuel oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of > 0,5% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_from": 2020
+    },
+    {
+      "code": "27102039",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Fuel oils of >= 70% of petroleum or bituminous minerals, with a sulphur content of > 1% by weight, containing biodiesel",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero.",
+      "valid_through": 2019
+    },
+    {
+      "code": "27102090",
+      "product": "biodiesel_petroleum_blends",
+      "label": "Oils of >= 70% of petroleum or bituminous minerals, containing biodiesel (excl. gas oils and fuel oils)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101925",
+      "product": "other_petroleum_products",
+      "label": "Kerosene (excl. jet fuel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101929",
+      "product": "other_petroleum_products",
+      "label": "Medium oils and preparations, of petroleum or bituminous minerals, n.e.s. (excl. for undergoing chemical transformation, and kerosene)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101211",
+      "product": "other_petroleum_products",
+      "label": "Light oils of petroleum or bituminous minerals for undergoing a specific process as defined in Additional Note 5 to chapter 27 (excl. containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101215",
+      "product": "other_petroleum_products",
+      "label": "Light oils of petroleum or bituminous minerals, for undergoing chemical transformation (excl. for specific processes specified in Additional Note 5 to chapter 27, and containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101221",
+      "product": "other_petroleum_products",
+      "label": "White spirit",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101225",
+      "product": "other_petroleum_products",
+      "label": "Special spirits (excl. white spirit) of petroleum or bituminous minerals",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101231",
+      "product": "other_petroleum_products",
+      "label": "Aviation spirit",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101270",
+      "product": "other_petroleum_products",
+      "label": "Jet fuel, spirit type (excl. aviation spirit)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101290",
+      "product": "other_petroleum_products",
+      "label": "Light oils and preparations, of petroleum or bituminous minerals, n.e.s. (excl. containing biodiesel, for undergoing chemical transformation, and special spirits, motor spirit and spirit type jet fuel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101911",
+      "product": "other_petroleum_products",
+      "label": "Medium oils of petroleum or bituminous minerals for undergoing a specific process as defined in Additional Note 5 to chapter 27",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101915",
+      "product": "other_petroleum_products",
+      "label": "Medium oils of petroleum or bituminous minerals, for undergoing chemical transformation (excl. for specific processes specified in Additional Note 5 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101931",
+      "product": "other_petroleum_products",
+      "label": "Gas oils of petroleum or bituminous minerals for undergoing a specific process as defined in Additional Note 5 to chapter 27",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101935",
+      "product": "other_petroleum_products",
+      "label": "Gas oils of petroleum or bituminous minerals, for undergoing chemical transformation (excl. specific processes specified in Additional Note 5 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101951",
+      "product": "other_petroleum_products",
+      "label": "Fuel oils of petroleum or bituminous minerals for undergoing a specific process as defined in Additional Note 5 to chapter 27 (excl. containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101955",
+      "product": "other_petroleum_products",
+      "label": "Fuel oils obtained from bituminous materials, for undergoing chemical transformation (excl. for specific processes specified in Additional Note 5 to chapter 27, and containing biodiesel)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101971",
+      "product": "other_petroleum_products",
+      "label": "Lubricating oils and other preparations containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, for undergoing a specific process as defined in Additional Note 5 to chapter 27",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101975",
+      "product": "other_petroleum_products",
+      "label": "Lubricating oils and other preparations containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, for undergoing chemical transformation (excl. specific processes specified in Additional Note 5 to chapter 27)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101981",
+      "product": "other_petroleum_products",
+      "label": "Motor oils, compressor lube oils and turbine lube oils containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations (excl. for undergoing chemical transformation)(2012-2500);Motor oils, compressor lube oils and turbine lube oils containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations (excl. for undergoing chemical transformation or the specific processes specified in Additional Note 4 to chapter 27 and to be mixed in accordance with the terms of Additional Note 6 to chapter 27)(2002-2011)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101983",
+      "product": "other_petroleum_products",
+      "label": "Liquids for hydraulic purposes containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations (excl. for undergoing chemical transformation)(2012-2500);Liquids for hydraulic purposes containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations (excl. for undergoing chemical transformation or the specific processes specified in Additional Note 4 to chapter 27 and to be mixed in accordance with the terms of Additional Note 6 to chapter 27)(2002-2011)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101985",
+      "product": "other_petroleum_products",
+      "label": "White oils, liquid paraffin containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituent of the preparations (excl. for undergoing chemical transformation)(2012-2500);White oils, liquid paraffin containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituent of the preparations (excl. for undergoing chemical transformation or the specific processes specified in Additional Note 4 to chapter 27 and to be mixed in accordance with the terms of Additional Note 6 to chapter 27)(2002-2011)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101987",
+      "product": "other_petroleum_products",
+      "label": "Gear oils and reductor oils containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituent of the preparations (excl. for undergoing chemical transformation)(2012-2500);Gear oils and reductor oils containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituent of the preparations (excl. for undergoing chemical transformation or the specific processes specified in Additional Note 4 to chapter 27 and to be mixed in accordance with the terms of Additional Note 6 to chapter 27)(2002-2011)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101991",
+      "product": "other_petroleum_products",
+      "label": "Metalworking compounds, mould-release oils, anti-corrosion oils containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituent of the preparations (excl. for undergoing chemical transformation)(2012-2500);Metalworking compounds, mould-release oils, anti-corrosion oils containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituent of the preparations (excl. for undergoing chemical transformation or the specific processes specified in Additional Note 4 to chapter 27 and to be mixed in accordance with the terms of Additional Note 6 to chapter 27)(2002-2011)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101993",
+      "product": "other_petroleum_products",
+      "label": "Electrical insulating oils containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituent of the preparations (excl. for undergoing chemical transformation)(2012-2500);Electrical insulating oils containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituent of the preparations (excl. for undergoing chemical transformation or the specific processes specified in Additional Note 4 to chapter 27 and to be mixed in accordance with the terms of Additional Note 6 to chapter 27)(2002-2011)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    },
+    {
+      "code": "27101999",
+      "product": "other_petroleum_products",
+      "label": "Lubricating oils and other heavy oils and preparations n.e.s., containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations (excl. for undergoing chemical transformation)(2012-2500);Lubricating oils and other heavy oils and preparations n.e.s., containing by weight >= 70% of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations (excl. for undergoing chemical transformation or the specific processes specified in Additional Note 4 to chapter 27)(2002-2011)",
+      "classification": "CN8",
+      "validity": "Annual CN; only published observations are used. A missing tariff line is not zero."
+    }
+  ],
+  "hs6": {
+    "270900": "crude",
+    "271011": "light_oils",
+    "271012": "light_oils",
+    "271019": "other_petroleum_oils",
+    "271020": "biodiesel_petroleum_blends",
+    "271112": "propane",
+    "271113": "butane",
+    "271114": "liquefied_olefins",
+    "271119": "other_liquefied_gases",
+    "271311": "petroleum_coke_uncalcined",
+    "271312": "petroleum_coke_calcined",
+    "271320": "petroleum_bitumen",
+    "271390": "petroleum_residues"
+  },
+  "changes": [
+    {
+      "year": 2012,
+      "from": [
+        "271011",
+        "271019"
+      ],
+      "to": [
+        "271012",
+        "271019",
+        "271020"
+      ],
+      "note": "HS 2012 moves petroleum oils containing biodiesel from both light and other oil categories into 271020. This is not a one-to-one crosswalk; HS6 light oils do not isolate gasoline."
+    },
+    {
+      "year": 2019,
+      "from": [
+        "27101251",
+        "27101259"
+      ],
+      "to": [
+        "27101250"
+      ],
+      "note": "Leaded motor spirit consolidated; retain all leaves in gasoline family.",
+      "source": "https://eur-lex.europa.eu/eli/reg_impl/2018/1602/oj"
+    },
+    {
+      "year": 2020,
+      "from": [
+        "27101964",
+        "27101968"
+      ],
+      "to": [
+        "27101966",
+        "27101967"
+      ],
+      "note": "Fuel oil sulphur bands changed around the 0.5% marine-fuel threshold. Family totals retain old and new leaves; no allocation between sulphur bands.",
+      "source": "https://eur-lex.europa.eu/eli/reg_impl/2019/1776/oj"
+    },
+    {
+      "year": 2020,
+      "from": [
+        "27102015",
+        "27102017"
+      ],
+      "to": [
+        "27102016"
+      ],
+      "note": "Biodiesel-containing gasoil sulphur bands consolidated. Blends remain separate from non-biodiesel gasoil.",
+      "source": "https://eur-lex.europa.eu/eli/reg_impl/2019/1776/oj"
+    },
+    {
+      "year": 2020,
+      "from": [
+        "27102031",
+        "27102035",
+        "27102039"
+      ],
+      "to": [
+        "27102032",
+        "27102038"
+      ],
+      "note": "Biodiesel-containing fuel oil sulphur bands changed. Family totals retain both annual structures.",
+      "source": "https://eur-lex.europa.eu/eli/reg_impl/2019/1776/oj"
+    },
+    {
+      "year": 2025,
+      "from": [
+        "27101943"
+      ],
+      "to": [
+        "27101942",
+        "27101944"
+      ],
+      "note": "CN split by bio-based carbon content. Gas oil family includes both successors; fossil-only diesel is not inferred. Source: Statistics Estonia 2025 Intrastat briefing.",
+      "source": "https://stat.ee/sites/default/files/2025-02/Infotund%20Intrastati%20andmeesitajatele%202025.pdf"
+    }
+  ],
+  "historical_policy": "Explicit union of disjoint published CN8 leaves, including retired codes. Active years are recorded from observations, not inferred legal validity. No crosswalk allocation or zero filling. Pre-2012 aggregation unsupported.",
+  "hs_versions": [
+    {
+      "version": "HS2012",
+      "from": 2012,
+      "through": 2016
+    },
+    {
+      "version": "HS2017",
+      "from": 2017,
+      "through": 2021
+    },
+    {
+      "version": "HS2022",
+      "from": 2022,
+      "through": 2026
+    }
+  ],
+  "us_classification_profiles": [
+    {
+      "flow": "imports",
+      "valid_from": "2026-01",
+      "valid_to": "2026-12",
+      "source": "https://hts.usitc.gov/reststop/exportList?from=2709&to=2710.99.99.99&format=JSON&styles=false",
+      "retrieved": "2026-10-12",
+      "sha256": "9465efa9ce018a63908547dac7f6d41c24477c2456578ca98cbaa36e144e8b7c",
+      "codes": {
+        "2709001000": {
+          "product": "crude",
+          "label": "Testing under 25 degrees A.P.I.",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, crude:",
+            "Testing under 25 degrees A.P.I."
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2709002010": {
+          "product": "condensate",
+          "label": "Condensate derived wholly from natural gas",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, crude:",
+            "Testing 25 degrees A.P.I. or more",
+            "Condensate derived wholly from natural gas"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2709002090": {
+          "product": "crude",
+          "label": "Other",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, crude:",
+            "Testing 25 degrees A.P.I. or more",
+            "Other"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710121510": {
+          "product": "gasoline",
+          "label": "Leaded",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Light oils and preparations:",
+            "Motor fuel",
+            "Gasoline:",
+            "Leaded"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710121514": {
+          "product": "gasoline",
+          "label": "Reformulated",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Light oils and preparations:",
+            "Motor fuel",
+            "Gasoline:",
+            "Unleaded:",
+            "Reformulated"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710121519": {
+          "product": "gasoline",
+          "label": "Other",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Light oils and preparations:",
+            "Motor fuel",
+            "Gasoline:",
+            "Unleaded:",
+            "Other"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710121520": {
+          "product": "jet_naphtha",
+          "label": "Jet fuel, naphtha-type",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Light oils and preparations:",
+            "Motor fuel",
+            "Jet fuel, naphtha-type"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710121805": {
+          "product": "gasoline_blendstocks",
+          "label": "Reformulated blendstock for oxygenate blending (RBOB)",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Light oils and preparations:",
+            "Motor fuel blending stock",
+            "Reformulated blendstock for oxygenate blending (RBOB)"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710121890": {
+          "product": "gasoline_blendstocks",
+          "label": "Other",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Light oils and preparations:",
+            "Motor fuel blending stock",
+            "Other"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710122500": {
+          "product": "naphtha",
+          "label": "Naphthas (except motor fuel or motor fuel blending stock)",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Light oils and preparations:",
+            "Naphthas (except motor fuel or motor fuel blending stock)"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710190605": {
+          "product": "fuel_oil",
+          "label": "Containing not more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing under 25 degrees A.P.I.",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of 45 seconds or more but not more than 125 seconds (No. 4-type fuel oils):",
+            "Containing not more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710190615": {
+          "product": "fuel_oil",
+          "label": "Containing more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing under 25 degrees A.P.I.",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of 45 seconds or more but not more than 125 seconds (No. 4-type fuel oils):",
+            "Containing more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710190625": {
+          "product": "fuel_oil",
+          "label": "Fuel oil No. 5",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing under 25 degrees A.P.I.",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of more than 125 seconds (heavy fuel oils):",
+            "Fuel oil No. 5"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710190630": {
+          "product": "fuel_oil",
+          "label": "Fuel oil No. 6",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing under 25 degrees A.P.I.",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of more than 125 seconds (heavy fuel oils):",
+            "Fuel oil No. 6"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710190635": {
+          "product": "fuel_oil",
+          "label": "Other",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing under 25 degrees A.P.I.",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of more than 125 seconds (heavy fuel oils):",
+            "Other"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191102": {
+          "product": "diesel_gasoil",
+          "label": "Containing not more than 15 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Diesel oil:",
+            "Containing not more than 15 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191103": {
+          "product": "diesel_gasoil",
+          "label": "Containing more than 15 ppm but not more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Diesel oil:",
+            "Containing more than 15 ppm but not more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191104": {
+          "product": "diesel_gasoil",
+          "label": "Containing more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Diesel oil:",
+            "Containing more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191105": {
+          "product": "other_light_fuel_oils",
+          "label": "Containing not more than 15 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Other:",
+            "Containing not more than 15 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191107": {
+          "product": "other_light_fuel_oils",
+          "label": "Containing more than 15 ppm but not more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Other:",
+            "Containing more than 15 ppm but not more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191108": {
+          "product": "other_light_fuel_oils",
+          "label": "Containing more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Other:",
+            "Containing more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191111": {
+          "product": "other_light_fuel_oils",
+          "label": "Containing not more than 15 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Other:",
+            "Containing not more than 15 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191113": {
+          "product": "other_light_fuel_oils",
+          "label": "Containing more than 15 ppm but not more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Other:",
+            "Containing more than 15 ppm but not more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191114": {
+          "product": "other_light_fuel_oils",
+          "label": "Containing more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Other:",
+            "Containing more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191115": {
+          "product": "fuel_oil",
+          "label": "Containing not more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of 45 seconds or more but not more than 125 seconds (No. 4-type fuel oils):",
+            "Containing not more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191125": {
+          "product": "fuel_oil",
+          "label": "Containing more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of 45 seconds or more but not more than 125 seconds (No. 4-type fuel oils):",
+            "Containing more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191150": {
+          "product": "fuel_oil",
+          "label": "Having a Saybolt Universal viscosity at 37.8\u02daC of more than 125 seconds (heavy fuel oils)",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of more than 125 seconds (heavy fuel oils)"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710191600": {
+          "product": "jet_kerosene",
+          "label": "Kerosene-type jet fuel",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Kerosene-type jet fuel"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710192400": {
+          "product": "kerosene",
+          "label": "Motor fuel",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Kerosene (except kerosene-type jet fuel):",
+            "Motor fuel"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710192500": {
+          "product": "kerosene_blendstocks",
+          "label": "Motor fuel blending stock",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Kerosene (except kerosene-type jet fuel):",
+            "Motor fuel blending stock"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710192600": {
+          "product": "kerosene",
+          "label": "Kerosene (except kerosene-type jet fuel",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Kerosene (except kerosene-type jet fuel):",
+            "Kerosene (except kerosene-type jet fuel"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710193010": {
+          "product": "lubricating_oils_and_greases",
+          "label": "Aviation engine lubricating oils",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Lubricating oils and greases, with or without additives:",
+            "Oils",
+            "Aviation engine lubricating oils"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710193020": {
+          "product": "lubricating_oils_and_greases",
+          "label": "Automotive, diesel or marine engine lubricating oils",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Lubricating oils and greases, with or without additives:",
+            "Oils",
+            "Automotive, diesel or marine engine lubricating oils"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710193030": {
+          "product": "lubricating_oils_and_greases",
+          "label": "Turbine lubricating oil, including marine",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Lubricating oils and greases, with or without additives:",
+            "Oils",
+            "Turbine lubricating oil, including marine"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710193040": {
+          "product": "lubricating_oils_and_greases",
+          "label": "Automotive gear oils",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Lubricating oils and greases, with or without additives:",
+            "Oils",
+            "Automotive gear oils"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710193050": {
+          "product": "lubricating_oils_and_greases",
+          "label": "Steam cylinder oils",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Lubricating oils and greases, with or without additives:",
+            "Oils",
+            "Steam cylinder oils"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710193070": {
+          "product": "lubricating_oils_and_greases",
+          "label": "Quenching or cutting oils",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Lubricating oils and greases, with or without additives:",
+            "Oils",
+            "Quenching or cutting oils"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710193080": {
+          "product": "lubricating_oils_and_greases",
+          "label": "Other",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Lubricating oils and greases, with or without additives:",
+            "Oils",
+            "Other"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710193500": {
+          "product": "lubricating_oils_and_greases",
+          "label": "Containing not over 10 percent by weight of salts of fatty acids of animal (including marine animal) or vegetable origin",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Lubricating oils and greases, with or without additives:",
+            "Greases:",
+            "Containing not over 10 percent by weight of salts of fatty acids of animal (including marine animal) or vegetable origin"
+          ],
+          "unit": [
+            "kg"
+          ]
+        },
+        "2710194000": {
+          "product": "lubricating_oils_and_greases",
+          "label": "Other",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, other than those containing biodiesel and other than waste oils:",
+            "Other:",
+            "Lubricating oils and greases, with or without additives:",
+            "Greases:",
+            "Other"
+          ],
+          "unit": [
+            "kg"
+          ]
+        },
+        "2710200510": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Having a Saybolt Universal viscosity at 37.8\u02daC of 45 seconds or more but not more than 125 seconds (No. 4-type fuel oils)",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing under 25 degrees A.P.I.",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of 45 seconds or more but not more than 125 seconds (No. 4-type fuel oils)"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710200520": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Having a Saybolt Universal viscosity at 37.8\u02daC of more than 125 seconds (heavy fuel oils)",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing under 25 degrees A.P.I.",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of more than 125 seconds (heavy fuel oils)"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710200550": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Other",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing under 25 degrees A.P.I.",
+            "Other"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201002": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing not more than 15 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Diesel oil:",
+            "Containing not more than 15 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201003": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing more than 15 ppm but not more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Diesel oil:",
+            "Containing more than 15 ppm but not more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201004": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Diesel oil:",
+            "Containing more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201005": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing not more than 15 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Other:",
+            "Containing not more than 15 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201007": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing more than 15 ppm but not more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Other:",
+            "Containing more than 15 ppm but not more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201008": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Fuel oils Nos. 2 and 3:",
+            "Other:",
+            "Containing more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201011": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing not more than 15 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Other:",
+            "Containing not more than 15 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201013": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing more than 15 ppm but not more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Other:",
+            "Containing more than 15 ppm but not more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201014": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of less than 45 seconds (light fuel oils):",
+            "Other:",
+            "Containing more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201015": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing not more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of 45 seconds or more but not more than 125 seconds (No. 4-type fuel oils):",
+            "Containing not more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201025": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Containing more than 500 ppm of sulfur",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of 45 seconds or more but not more than 125 seconds (No. 4-type fuel oils):",
+            "Containing more than 500 ppm of sulfur"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201050": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Having a Saybolt Universal viscosity at 37.8\u02daC of more than 125 seconds (heavy fuel oils)",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Distillate and residual fuel oils (including blended fuel oils):",
+            "Testing 25 degrees A.P.I. or more",
+            "Having a Saybolt Universal viscosity at 37.8\u02daC of more than 125 seconds (heavy fuel oils)"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710201500": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Kerosene-type jet fuel, motor fuel or motor fuel blending stock",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Kerosene-type jet fuel, motor fuel or motor fuel blending stock"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        },
+        "2710202500": {
+          "product": "biodiesel_petroleum_blends",
+          "label": "Kerosene (except kerosene-type jet fuel, motor fuel or motor fuel blending stock)",
+          "hierarchy": [
+            "Petroleum oils and oils obtained from bituminous minerals, other than crude; preparations not elsewhere specified or included, containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations; waste oils:",
+            "Petroleum oils and oils obtained from bituminous minerals (other than crude) and preparations not elsewhere specified or included containing by weight 70 percent or more of petroleum oils or of oils obtained from bituminous minerals, these oils being the basic constituents of the preparations, containing biodiesel, other than waste oils:",
+            "Kerosene (except kerosene-type jet fuel, motor fuel or motor fuel blending stock)"
+          ],
+          "unit": [
+            "bbl"
+          ]
+        }
+      },
+      "validity": "2026 current HTS lines. Historic years retain HS6 until annual source definitions are verified; code availability must match the actual monthly response."
+    }
+  ]
+}

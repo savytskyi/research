@@ -1,0 +1,30 @@
+{
+  "methodology_id": "ais_activity_v1",
+  "experimental": true,
+  "zones_file": "config/gfw_zones.json",
+  "regions": [{
+    "id": "yanbu", "name": "Yanbu north crude terminal and anchorage",
+    "terminal_zone": "yanbu_crude_terminal", "anchorage_zone": "yanbu_anchorage",
+    "bounding_box": [[23.85, 38.10], [24.02, 38.35]],
+    "note": "Reuses approximate GFW north terminal polygon; excludes south terminal. Anchorage polygon uses Aramco 2025 coordinates. Research boundaries, not navigation products."
+  }],
+  "max_gap_seconds": 900,
+  "minimum_dwell_seconds": 300,
+  "maximum_berth_speed_knots": 1.0,
+  "static_max_age_seconds": 86400,
+  "draught_max_age_seconds": 21600,
+  "presence_max_age_seconds": 900,
+  "route_corridors": [],
+  "confirmed_movements_file": "data/raw/tanker_activity/confirmed_movements.json",
+  "source_permissions": {
+    "aisstream": {"enabled": false, "storage_allowed": false, "redistribution_allowed": false, "rights_reference": "https://aisstream.io/documentation", "reason": "The operator must document access, retention and display permissions before collection."},
+    "dma": {"enabled": false, "storage_allowed": false, "redistribution_allowed": false, "rights_reference": "", "reason": "Danish coverage only; open-data access documented, precise archive reuse terms need verification."},
+    "noaa": {"enabled": true, "storage_allowed": true, "redistribution_allowed": true, "rights_reference": "https://coast.noaa.gov/data/marinecadastre/ais/faq.pdf", "reason": "Historical US coastal/ocean planning research; attributed derived products permitted. Do not resell raw AIS or use for enforcement. No Yanbu coverage."},
+    "local_receiver": {"enabled": false, "storage_allowed": false, "redistribution_allowed": false, "rights_reference": "", "reason": "Operator must document collection, storage and derived-display rights before importing."}
+  },
+  "sanctions": {
+    "uk": {"enabled": true, "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv", "rights_reference": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"},
+    "ofac": {"enabled": true, "url": "https://sanctionslistservice.ofac.treas.gov/api/download/sdn.xml", "rights_reference": "https://www.copyright.gov/history/copyright-exhibit/lifecycle/"},
+    "eu": {"enabled": false, "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0833", "rights_reference": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html", "reason": "Annex XLII targeted vessels requires reviewed extraction. Financial asset-freeze list alone is insufficient."}
+  }
+}

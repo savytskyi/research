@@ -1,0 +1,74 @@
+{
+  "eia_weekly": {
+    "observation_frequency": "weekly",
+    "historical_release_date_available": false,
+    "typical_release_lag": "normally 5 calendar days",
+    "safe_for_historical_asof_model": "conditional",
+    "notes": "Immutable source snapshots and catalog revisions preserve first-seen history prospectively. Official WPSR archives were verified, but release metadata must agree with issue/table contents before import. No API observation date or normal release lag is used as publication time."
+  },
+  "eia_wngsr": {
+    "observation_frequency": "weekly",
+    "historical_release_date_available": false,
+    "typical_release_lag": "normally 6 calendar days",
+    "safe_for_historical_asof_model": "conditional",
+    "notes": "API periods and the release schedule do not establish original availability. Use dated WNGSR evidence with matching period, region and value, or a retained API receipt for prospective availability."
+  },
+  "eia_930": {
+    "observation_frequency": "hourly",
+    "historical_release_date_available": false,
+    "typical_release_lag": "hourly data subject to revisions",
+    "safe_for_historical_asof_model": "conditional",
+    "notes": "The API provides revised history with no per-hour publication timestamp. Use retained API receipts for prospective availability. The hour-ending timestamp is an observation timestamp."
+  },
+  "cftc_weekly": {
+    "observation_frequency": "weekly",
+    "historical_release_date_available": false,
+    "typical_release_lag": "normally 3 calendar days",
+    "safe_for_historical_asof_model": "no",
+    "notes": "CFTC says no complete historical release-date list exists. Holiday and shutdown delays make observation date plus three days unsafe for backtests."
+  },
+  "ice_cot_weekly": {
+    "observation_frequency": "weekly",
+    "historical_release_date_available": false,
+    "typical_release_lag": "normally 3 calendar days",
+    "safe_for_historical_asof_model": "no",
+    "notes": "ICE annual COT files contain report dates but no exact historical publication timestamp. downloaded_at is safe prospectively."
+  },
+  "baker_hughes_weekly": {
+    "observation_frequency": "weekly",
+    "historical_release_date_available": true,
+    "typical_release_lag": "same-day Friday report",
+    "safe_for_historical_asof_model": "yes",
+    "notes": "The weekly report date is also its publication date. New weeks come from official Baker Hughes workbooks that the operator imports. Retained history may include an earlier republication, which is no longer collected."
+  },
+  "jodi_monthly": {
+    "observation_frequency": "monthly",
+    "historical_release_date_available": false,
+    "typical_release_lag": "about 50 days, with later revisions",
+    "safe_for_historical_asof_model": "no",
+    "notes": "Immutable annual snapshots and normalized catalog revisions preserve first-seen history. Annual downloads are revised history, not historical vintages; publication/revision dates remain unknown. Historical as-of queries before capture fail closed.",
+    "verified_vintages_from": "2026-10-04T16:03:41+00:00",
+    "vintage_notes": "jodi/vintages.py rebuilds the crude basket per captured file set (web-archive or local capture, fetch log with server timestamps); see POINT_IN_TIME_DATA.md. Nothing before the first captured vintage can be reconstructed."
+  },
+  "fred_daily": {
+    "observation_frequency": "daily",
+    "historical_release_date_available": false,
+    "typical_release_lag": "series-dependent",
+    "safe_for_historical_asof_model": "conditional",
+    "notes": "Use independently verified publisher editions per observation through energy.pit.as_of. Date-only and periodic snapshots do not establish intraday release times. Coverage and gaps are reported in reports/publisher_vintages.json."
+  },
+  "mysteel_weekly": {
+    "observation_frequency": "weekly",
+    "historical_release_date_available": true,
+    "typical_release_lag": "article-specific publication timestamp; usually survey Thursday",
+    "safe_for_historical_asof_model": "no",
+    "notes": "Public article timestamps are stored separately from survey dates. They do not establish original-value or revision vintages; missing timestamps remain null. Not included in historical as-of features."
+  },
+  "fred_monthly": {
+    "observation_frequency": "monthly",
+    "historical_release_date_available": false,
+    "typical_release_lag": "series-dependent",
+    "safe_for_historical_asof_model": "conditional",
+    "notes": "Use independently verified publisher editions per observation through energy.pit.as_of. Date-only and periodic snapshots do not establish intraday release times. Coverage and gaps are reported in reports/publisher_vintages.json."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "cftcStart": "2026-12-14",
+  "cftcThrough": "2027-12-31",
+  "cftcSkippedPositions": ["2026-12-23"],
+  "cftcDelayedPositions": ["2026-12-30", "2027-06-16", "2027-11-10", "2027-11-24", "2027-12-22", "2027-12-29"],
+  "iceMondayNoonPositions": ["2026-12-22", "2026-12-29"]
+}

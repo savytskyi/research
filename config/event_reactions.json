@@ -1,0 +1,44 @@
+{
+  "_comment": "Event-reaction subsystem (EVENT_STUDIES.md): IBKR 1-minute futures bars around events in the event database, per-event reaction metrics and study statistics. Connection settings (host/port/live-account guard) come from config/options.json and .env.",
+  "bars_db": "data/event_reactions/bars.sqlite3",
+  "ibkr": {"client_id": 64},
+  "bars": {
+    "intraday_size": "1 min",
+    "daily_size": "1 day",
+    "what_to_show": "TRADES",
+    "intraday_duration": "1 D",
+    "daily_duration": "6 M",
+    "history_limit_days": 720,
+    "settle_delay_minutes": 30
+  },
+  "pacing": {
+    "max_requests": 50,
+    "window_seconds": 600,
+    "min_interval_seconds": 3,
+    "violation_backoff_seconds": 75,
+    "max_attempts": 3
+  },
+  "products": {
+    "CL": {"front_offset_months": [1, 2], "last_trade_time": "14:30"},
+    "HO": {"last_trade_time": "14:30"},
+    "RB": {"last_trade_time": "14:30"}
+  },
+  "reaction": {
+    "anchor": ["released_at", "scheduled_at"],
+    "max_pre_staleness_minutes": 5,
+    "max_post_staleness_minutes": 5,
+    "settlement_time": "14:30",
+    "timing_window_minutes": 2,
+    "timing_min_volume_ratio": 1.5
+  },
+  "events": {
+    "eia_wpsr": {"enabled": true}
+  },
+  "study": {
+    "min_sample": 5,
+    "warn_sample": 20,
+    "inventory_metric": "crude_inventories",
+    "inventory_years": 5,
+    "inventory_min_years": 3
+  }
+}

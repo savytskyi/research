@@ -1,0 +1,1687 @@
+{
+ "_doc": "What AI Research can discover and read. tables: the first match for database.schema.table decides whether SQL may read it and whose data it is; no match or no providers means it is not available. views: existing read-only API responses. datasets: descriptions of the main datasets; other tables, series and plugin datasets are discovered automatically.",
+ "tables": [
+  {
+   "match": "*.*._*",
+   "providers": []
+  },
+  {
+   "match": "*.*.portfolio_*",
+   "providers": []
+  },
+  {
+   "match": "*.*.*settings*",
+   "providers": []
+  },
+  {
+   "match": "*.*.*ingest*",
+   "providers": []
+  },
+  {
+   "match": "*.*.raw*",
+   "providers": []
+  },
+  {
+   "match": "*.*.*attempts*",
+   "providers": []
+  },
+  {
+   "match": "*.*.*stream_status*",
+   "providers": []
+  },
+  {
+   "match": "fundamentals.main.v_clean_eia_petroleum_*",
+   "providers": [
+    "eia"
+   ],
+   "domain": "energy"
+  },
+  {
+   "match": "fundamentals.main.v_clean_eia_international_*",
+   "providers": [
+    "eia"
+   ],
+   "domain": "energy"
+  },
+  {
+   "match": "fundamentals.main.v_clean_eia_*",
+   "providers": [
+    "eia"
+   ],
+   "domain": "energy"
+  },
+  {
+   "match": "fundamentals.main.v_clean_jodi_*",
+   "providers": [
+    "jodi"
+   ],
+   "domain": "energy"
+  },
+  {
+   "match": "fundamentals.main.v_clean_fred_*",
+   "providers": [
+    "fred"
+   ],
+   "domain": "macro"
+  },
+  {
+   "match": "fundamentals.main.v_clean_us_macro_*",
+   "providers": [
+    "fed",
+    "us_treasury",
+    "nyfed",
+    "bea",
+    "bls",
+    "census",
+    "dol"
+   ],
+   "domain": "macro"
+  },
+  {
+   "match": "fundamentals.main.v_clean_gacc_*",
+   "providers": [
+    "gacc"
+   ],
+   "domain": "energy"
+  },
+  {
+   "match": "fundamentals.main.v_clean_mysteel_*",
+   "providers": [
+    "mysteel"
+   ],
+   "domain": "energy"
+  },
+  {
+   "match": "fundamentals.main.v_clean_rigs_*",
+   "providers": [
+    "baker_hughes"
+   ],
+   "domain": "energy"
+  },
+  {
+   "match": "fundamentals.main.v_clean_world_bank_*",
+   "providers": [
+    "world_bank"
+   ],
+   "domain": "macro"
+  },
+  {
+   "match": "fundamentals.main.ds_eia_company_imports",
+   "providers": [
+    "eia"
+   ],
+   "time": "period",
+   "domain": "energy",
+   "about": "U.S. company-level petroleum imports"
+  },
+  {
+   "match": "fundamentals.main.ds_eia_international",
+   "providers": [
+    "eia"
+   ],
+   "time": "period",
+   "domain": "energy",
+   "about": "EIA international energy statistics"
+  },
+  {
+   "match": "fundamentals.main.ds_eia_petroleum_series",
+   "providers": [
+    "eia"
+   ],
+   "time": "period",
+   "domain": "energy",
+   "about": "EIA petroleum supply series"
+  },
+  {
+   "match": "fundamentals.main.ds_eia_series",
+   "providers": [
+    "eia"
+   ],
+   "time": "period",
+   "domain": "energy",
+   "about": "EIA weekly, monthly and daily petroleum and natural gas series. Filter _valid_to IS NULL for current rows."
+  },
+  {
+   "match": "fundamentals.main.ds_jodi_observations",
+   "providers": [
+    "jodi"
+   ],
+   "domain": "energy",
+   "about": "JODI oil and gas country observations"
+  },
+  {
+   "match": "fundamentals.main.ds_fred_observations",
+   "providers": [
+    "fred"
+   ],
+   "time": "observation_date",
+   "domain": "macro",
+   "about": "Retained FRED series"
+  },
+  {
+   "match": "fundamentals.main.ds_us_macro_observations",
+   "providers": [
+    "fed",
+    "us_treasury",
+    "nyfed",
+    "bea",
+    "bls",
+    "census",
+    "dol"
+   ],
+   "time": "observation_date",
+   "domain": "macro",
+   "about": "U.S. macro and rates series from official publishers"
+  },
+  {
+   "match": "fundamentals.main.ds_gacc_trade",
+   "providers": [
+    "gacc"
+   ],
+   "domain": "energy",
+   "about": "China customs energy trade"
+  },
+  {
+   "match": "fundamentals.main.ds_mysteel_series",
+   "providers": [
+    "mysteel"
+   ],
+   "domain": "energy",
+   "about": "Mysteel China series"
+  },
+  {
+   "match": "fundamentals.main.ds_clean_rigs_*",
+   "providers": [
+    "baker_hughes"
+   ],
+   "domain": "energy",
+   "about": "Weekly U.S. rig count"
+  },
+  {
+   "match": "fundamentals.main.ds_clean_world_bank_*",
+   "providers": [
+    "world_bank"
+   ],
+   "domain": "commodities",
+   "about": "World Bank Pink Sheet commodity prices"
+  },
+  {
+   "match": "fundamentals.main.energy_series_derived",
+   "providers": [
+    "mixed"
+   ],
+   "time": "latest_date",
+   "domain": "energy",
+   "about": "Catalog of every published energy and macro series with its latest value and seasonal summary. Filter superseded_at IS NULL AND NOT retired."
+  },
+  {
+   "match": "fundamentals.main.series",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "energy",
+   "about": "Definitions of every energy and macro series"
+  },
+  {
+   "match": "fundamentals.main.observations",
+   "providers": [
+    "mixed"
+   ],
+   "time": "period",
+   "domain": "energy",
+   "about": "Current observation revision per series and period. Join observation_revisions on revision_id for values."
+  },
+  {
+   "match": "fundamentals.main.observation_revisions",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "energy",
+   "about": "Values of every observation revision"
+  },
+  {
+   "match": "fundamentals.main.countries",
+   "providers": [
+    "un_m49"
+   ],
+   "domain": "energy",
+   "about": "Country codes and regions"
+  },
+  {
+   "match": "fundamentals.agriculture.*",
+   "providers": [
+    "usda"
+   ],
+   "domain": "commodities",
+   "about": "USDA agricultural supply and demand"
+  },
+  {
+   "match": "fundamentals.metals.*",
+   "providers": [
+    "usgs",
+    "treasury",
+    "comtrade"
+   ],
+   "domain": "commodities",
+   "about": "Metals supply, trade and official holdings"
+  },
+  {
+   "match": "fundamentals.main.events",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "macro",
+   "about": "Economic and energy release events"
+  },
+  {
+   "match": "fundamentals.main.event_metrics",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "macro",
+   "about": "Actual, expected and previous values of release events"
+  },
+  {
+   "match": "fundamentals.main.event_reactions",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "macro",
+   "about": "Price reactions to releases"
+  },
+  {
+   "match": "positioning.main.v_clean_cftc_cl_nymex*",
+   "providers": [
+    "cftc"
+   ],
+   "time": "observation_date",
+   "domain": "positioning",
+   "about": "CFTC managed-money and commercial positioning in NYMEX WTI"
+  },
+  {
+   "match": "positioning.main.v_clean_cftc_cftc_*",
+   "providers": [
+    "cftc"
+   ],
+   "time": "observation_date",
+   "domain": "positioning",
+   "about": "CFTC Commitments of Traders"
+  },
+  {
+   "match": "positioning.main.v_clean_cftc_bank_*",
+   "providers": [
+    "cftc"
+   ],
+   "domain": "positioning",
+   "about": "CFTC bank participation"
+  },
+  {
+   "match": "positioning.main.v_clean_cftc_*ice*",
+   "providers": [
+    "ice"
+   ],
+   "domain": "positioning",
+   "about": "ICE Commitments of Traders"
+  },
+  {
+   "match": "positioning.main.ds_cftc_disaggregated",
+   "providers": [
+    "cftc"
+   ],
+   "time": "observation_date",
+   "domain": "positioning",
+   "about": "CFTC disaggregated Commitments of Traders for every commodity market"
+  },
+  {
+   "match": "positioning.main.ds_clean_cftc_cftc_fx_tff",
+   "providers": [
+    "cftc"
+   ],
+   "domain": "positioning",
+   "about": "CFTC Traders in Financial Futures, currencies"
+  },
+  {
+   "match": "positioning.main.ds_clean_cftc_bank_*",
+   "providers": [
+    "cftc"
+   ],
+   "domain": "positioning",
+   "about": "CFTC bank participation"
+  },
+  {
+   "match": "positioning.main.ds_clean_cftc_ice_*",
+   "providers": [
+    "ice"
+   ],
+   "domain": "positioning",
+   "about": "ICE disaggregated Commitments of Traders"
+  },
+  {
+   "match": "positioning.main.ds_cot_series*",
+   "providers": [
+    "cftc",
+    "ice"
+   ],
+   "time": "observation_date",
+   "domain": "positioning",
+   "about": "WTI and Brent positioning by trader category, futures only or futures and options"
+  },
+  {
+   "match": "physical.main.*aramco*",
+   "providers": [
+    "aramco"
+   ],
+   "domain": "shipping",
+   "about": "Saudi Aramco official statements"
+  },
+  {
+   "match": "physical.main.*copernicus*",
+   "providers": [
+    "copernicus"
+   ],
+   "domain": "shipping",
+   "about": "Satellite observations of oil infrastructure"
+  },
+  {
+   "match": "physical.main.*firms*",
+   "providers": [
+    "firms"
+   ],
+   "domain": "shipping",
+   "about": "NASA FIRMS thermal detections"
+  },
+  {
+   "match": "physical.main.*flare_context*",
+   "providers": [
+    "eog"
+   ],
+   "domain": "shipping",
+   "about": "Gas flaring context"
+  },
+  {
+   "match": "physical.main.*gdacs*",
+   "providers": [
+    "gdacs"
+   ],
+   "domain": "shipping",
+   "about": "Disaster alerts near energy infrastructure"
+  },
+  {
+   "match": "physical.main.*portwatch*",
+   "providers": [
+    "portwatch"
+   ],
+   "domain": "shipping",
+   "about": "Vessel transits and port calls"
+  },
+  {
+   "match": "physical.main.derived_infrastructure_status_daily",
+   "providers": [
+    "firms",
+    "copernicus",
+    "eog"
+   ],
+   "domain": "shipping",
+   "about": "Daily infrastructure status"
+  },
+  {
+   "match": "ibkr.main.futures_daily_bars",
+   "providers": [
+    "ibkr"
+   ],
+   "time": "session_date",
+   "domain": "futures",
+   "about": "Daily futures bars per listed contract (CL, BZ, HO, RB, MCL, NG, HG, GC, SI, ZC, ZW, ZS)"
+  },
+  {
+   "match": "ibkr.main.futures_intraday_bars",
+   "providers": [
+    "ibkr"
+   ],
+   "time": "bar_time",
+   "domain": "futures",
+   "about": "15-minute futures bars"
+  },
+  {
+   "match": "ibkr.main.futures_contracts",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "futures",
+   "about": "Futures contract definitions"
+  },
+  {
+   "match": "ibkr.main.futures_curve_points",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "futures",
+   "about": "Futures curve quotes per snapshot"
+  },
+  {
+   "match": "ibkr.main.futures_curve_snapshots",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "futures",
+   "about": "Futures curve snapshot times"
+  },
+  {
+   "match": "ibkr.main.*derived_pricing_*",
+   "providers": [
+    "ibkr",
+    "eia"
+   ],
+   "domain": "futures",
+   "about": "Contract price history and spreads"
+  },
+  {
+   "match": "equities.main.equity_bar_observations",
+   "providers": [
+    "ibkr",
+    "yahoo",
+    "fmp"
+   ],
+   "time": "session_date",
+   "domain": "equities",
+   "about": "Daily equity, ETF and index bars, every revision"
+  },
+  {
+   "match": "equities.main.equity_latest_bars",
+   "providers": [
+    "ibkr",
+    "yahoo",
+    "fmp"
+   ],
+   "time": "session_date",
+   "domain": "equities",
+   "about": "Daily equity, ETF and index bars, latest revision"
+  },
+  {
+   "match": "equities.main.equity_implied_volatility",
+   "providers": [
+    "ibkr"
+   ],
+   "time": "session_date",
+   "domain": "options",
+   "about": "Daily 30-day implied volatility per equity or ETF"
+  },
+  {
+   "match": "equities.main.equity_instruments",
+   "providers": [
+    "ibkr",
+    "yahoo",
+    "fmp"
+   ],
+   "domain": "equities",
+   "about": "Tracked equities, ETFs and indices"
+  },
+  {
+   "match": "equities.main.equity_gaps",
+   "providers": [
+    "ibkr",
+    "yahoo",
+    "fmp"
+   ],
+   "time": "session_date",
+   "domain": "equities",
+   "about": "Known missing sessions of equity bars"
+  },
+  {
+   "match": "equities.main.equity_company_*",
+   "providers": [
+    "sec"
+   ],
+   "domain": "equities",
+   "about": "Company profiles, reported periods and corporate actions from SEC filings"
+  },
+  {
+   "match": "equities.main.equity_option_observations",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "about": "Equity option quotes and Greeks"
+  },
+  {
+   "match": "equities.main.equity_option_snapshots",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "about": "Equity option snapshot runs"
+  },
+  {
+   "match": "equities.main.etf_*",
+   "providers": [
+    "sec",
+    "blackrock_ishares"
+   ],
+   "domain": "equities",
+   "about": "ETF holdings and observations"
+  },
+  {
+   "match": "equities.main.ownership_short_interest",
+   "providers": [
+    "finra"
+   ],
+   "domain": "equities",
+   "about": "FINRA short interest"
+  },
+  {
+   "match": "equities.main.ownership_13f_positions",
+   "providers": [
+    "sec"
+   ],
+   "domain": "equities",
+   "about": "SEC Form 13F positions (25 million rows: filter it)"
+  },
+  {
+   "match": "equities.main.ownership_*",
+   "providers": [
+    "sec"
+   ],
+   "domain": "equities",
+   "about": "SEC ownership filings"
+  },
+  {
+   "match": "options.main.option_daily_volatility",
+   "providers": [
+    "cboe",
+    "deribit",
+    "ibkr",
+    "yahoo"
+   ],
+   "time": "session_date",
+   "domain": "options",
+   "about": "Daily implied and realized volatility history per underlying and method"
+  },
+  {
+   "match": "options.main.option_observations",
+   "providers": [
+    "ibkr"
+   ],
+   "time": "captured_at",
+   "domain": "options",
+   "about": "Futures option quotes, implied volatility, Greeks and open interest per snapshot"
+  },
+  {
+   "match": "options.main.option_contracts",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "about": "Futures option contract definitions"
+  },
+  {
+   "match": "options.main.option_expiries",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "about": "Futures option expiries"
+  },
+  {
+   "match": "options.main.option_snapshot_runs",
+   "providers": [
+    "ibkr"
+   ],
+   "time": "started_at",
+   "domain": "options",
+   "about": "Futures option snapshot runs and their coverage"
+  },
+  {
+   "match": "options.main.option_underlying_quotes",
+   "providers": [
+    "ibkr"
+   ],
+   "time": "captured_at",
+   "domain": "options",
+   "about": "Underlying futures quotes at each option snapshot"
+  },
+  {
+   "match": "options.main.volatility_points",
+   "providers": [
+    "ibkr"
+   ],
+   "time": "as_of",
+   "domain": "options",
+   "about": "Futures option volatility term structure"
+  },
+  {
+   "match": "options.main.volatility_skew",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "about": "Futures option skew"
+  },
+  {
+   "match": "options.main.volatility_forwards",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "about": "Forward volatility"
+  },
+  {
+   "match": "options.main.gamma_summaries",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "about": "Dealer gamma summaries"
+  },
+  {
+   "match": "options.main.gamma_profiles",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "about": "Dealer gamma profiles"
+  },
+  {
+   "match": "options.main.analytics_runs",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "about": "Options analytics runs"
+  },
+  {
+   "match": "polymarket.main.pm_events",
+   "providers": [
+    "polymarket"
+   ],
+   "domain": "macro",
+   "about": "Prediction market events"
+  },
+  {
+   "match": "polymarket.main.pm_markets",
+   "providers": [
+    "polymarket"
+   ],
+   "time": "last_seen",
+   "domain": "macro",
+   "about": "Prediction markets and their latest prices"
+  },
+  {
+   "match": "polymarket.main.pm_quotes",
+   "providers": [
+    "polymarket"
+   ],
+   "time": "observed_at",
+   "domain": "macro",
+   "about": "Prediction market quotes"
+  },
+  {
+   "match": "polymarket.main.pm_price_history",
+   "providers": [
+    "polymarket"
+   ],
+   "domain": "macro",
+   "about": "Prediction market price history"
+  },
+  {
+   "match": "polymarket.main.pm_driver_mappings",
+   "providers": [
+    "polymarket"
+   ],
+   "domain": "macro",
+   "about": "Prediction markets linked to market drivers"
+  },
+  {
+   "match": "binance.main.crypto_observations",
+   "providers": [
+    "binance"
+   ],
+   "time": "time_ms",
+   "domain": "crypto",
+   "about": "Binance one-minute bars, funding, open interest, basis and flow (feed column). time_ms is UTC milliseconds."
+  },
+  {
+   "match": "binance.main.crypto_liquidations",
+   "providers": [
+    "binance"
+   ],
+   "domain": "crypto",
+   "about": "Binance liquidations"
+  },
+  {
+   "match": "kraken.main.crypto_observations",
+   "providers": [
+    "kraken"
+   ],
+   "time": "time_ms",
+   "domain": "crypto",
+   "about": "Kraken one-minute bars, funding, open interest, basis and flow (feed column). time_ms is UTC milliseconds."
+  },
+  {
+   "match": "kraken.main.crypto_liquidations",
+   "providers": [
+    "kraken"
+   ],
+   "domain": "crypto",
+   "about": "Kraken liquidations"
+  },
+  {
+   "match": "hyperliquid.main.crypto_observations",
+   "providers": [
+    "hyperliquid"
+   ],
+   "time": "time_ms",
+   "domain": "crypto",
+   "about": "Hyperliquid one-minute bars, funding, open interest, basis and flow (feed column). time_ms is UTC milliseconds."
+  },
+  {
+   "match": "hyperliquid.main.crypto_liquidations",
+   "providers": [
+    "hyperliquid"
+   ],
+   "domain": "crypto",
+   "about": "Hyperliquid liquidations"
+  },
+  {
+   "match": "deribit.main.deribit_option_chain",
+   "providers": [
+    "deribit"
+   ],
+   "domain": "options",
+   "about": "Deribit option chain snapshots (BTC, ETH)"
+  },
+  {
+   "match": "deribit.main.deribit_*",
+   "providers": [
+    "deribit"
+   ],
+   "domain": "options",
+   "about": "Deribit option instruments, runs, at-the-money volatility and trades"
+  },
+  {
+   "match": "crypto_research.main.crypto_research_*",
+   "providers": [
+    "blockchain_com",
+    "blockchair",
+    "coin_metrics",
+    "coingecko",
+    "defillama",
+    "dydx",
+    "publicnode"
+   ],
+   "domain": "crypto",
+   "about": "Daily network, stablecoin and DeFi metrics"
+  },
+  {
+   "match": "research.*.signals",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "signals",
+   "about": "Derived market signals"
+  },
+  {
+   "match": "research.*.signal_history",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "signals",
+   "about": "History of derived signals"
+  },
+  {
+   "match": "research.*.assessments",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "signals",
+   "about": "Saved oil market assessments"
+  },
+  {
+   "match": "research.*.forecasts",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "signals",
+   "about": "Forecast ledger"
+  },
+  {
+   "match": "research.*.daily_states",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "signals",
+   "about": "Daily market state evidence"
+  },
+  {
+   "match": "research.main.*derived_research_cl_ibkr_continuous_v2",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "futures",
+   "about": "Continuous WTI futures research series"
+  }
+ ],
+ "views": [
+  {
+   "id": "inventory-overview",
+   "path": "/api/inventory-intel/overview",
+   "title": "U.S. petroleum inventories: levels, weekly changes, five-year seasonal comparison and percentiles",
+   "providers": [
+    "eia"
+   ],
+   "domain": "energy",
+   "params": {
+    "window": "3 or 5 prior years"
+   },
+   "page": "/inventory",
+   "rows": {
+    "metrics": "source"
+   }
+  },
+  {
+   "id": "inventory-seasonal",
+   "path": "/api/inventory-intel/seasonal",
+   "title": "Weekly seasonal profile of one inventory metric",
+   "providers": [
+    "eia"
+   ],
+   "domain": "energy",
+   "params": {
+    "metric": "crude, cushing, gasoline, distillate, jet, spr",
+    "window": "prior years",
+    "year": "calendar year"
+   }
+  },
+  {
+   "id": "inventory-signals",
+   "path": "/api/inventory-intel/signals",
+   "title": "Inventory tightness signals",
+   "providers": [
+    "eia"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "natural-gas-fundamentals",
+   "path": "/api/natural-gas-fundamentals",
+   "title": "U.S. natural gas fundamentals score: storage against the five-year seasonal average, supply, demand and weather",
+   "providers": [
+    "eia",
+    "noaa",
+    "cftc",
+    "ibkr"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "oil-fundamentals",
+   "path": "/api/oil-fundamentals",
+   "title": "Oil fundamentals score and its indicators",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "oil-market-assessment",
+   "path": "/api/oil-market",
+   "title": "Current evidence-based oil market assessment",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "supply-demand-overview",
+   "path": "/api/supply-demand/overview",
+   "title": "Oil supply and demand balance",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "steo",
+   "path": "/api/steo",
+   "title": "EIA Short-Term Energy Outlook",
+   "providers": [
+    "eia"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "opec",
+   "path": "/api/opec",
+   "title": "OPEC production and targets",
+   "providers": [
+    "opec"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "energy-overview",
+   "path": "/api/energy/overview",
+   "title": "Energy catalog overview",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "gas-storage-weather",
+   "path": "/api/energy/weather/gas-storage",
+   "title": "Natural gas storage and weather",
+   "providers": [
+    "eia",
+    "noaa"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "rigs",
+   "path": "/api/rigs",
+   "title": "U.S. rig counts",
+   "providers": [
+    "baker_hughes"
+   ],
+   "domain": "energy"
+  },
+  {
+   "id": "positioning-model",
+   "path": "/api/positioning-model",
+   "title": "WTI managed-money positioning model and forecast",
+   "providers": [
+    "cftc",
+    "ibkr",
+    "eia"
+   ],
+   "domain": "positioning"
+  },
+  {
+   "id": "market-structure",
+   "path": "/api/market-structure/overview",
+   "title": "Futures curve structure, calendar spreads and cracks",
+   "providers": [
+    "ibkr",
+    "eia"
+   ],
+   "domain": "futures"
+  },
+  {
+   "id": "pricing",
+   "path": "/api/pricing",
+   "title": "Energy futures prices, curves, cracks and spreads",
+   "providers": [
+    "ibkr",
+    "eia"
+   ],
+   "domain": "futures"
+  },
+  {
+   "id": "commodity-screener",
+   "path": "/api/commodities/snapshot",
+   "title": "Commodity futures screener",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "futures"
+  },
+  {
+   "id": "what-changed",
+   "path": "/api/what-changed",
+   "title": "Ranked recent changes across domains",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "signals"
+  },
+  {
+   "id": "market-signals",
+   "path": "/api/market-signals/ranked",
+   "title": "Ranked market signals",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "signals",
+   "params": {
+    "limit": "rows"
+   }
+  },
+  {
+   "id": "volatility-monitor",
+   "path": "/api/options/research/monitor",
+   "title": "Implied volatility, rank and percentile of every optionable underlying",
+   "providers": [
+    "ibkr",
+    "deribit",
+    "cboe",
+    "yahoo"
+   ],
+   "domain": "options",
+   "params": {
+    "lookback": "1M, 3M, 6M, 1Y, 3Y, 5Y, 10Y"
+   }
+  },
+  {
+   "id": "wti-volatility",
+   "path": "/api/options/volatility",
+   "title": "WTI futures implied volatility index",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options",
+   "params": {
+    "symbol": "CL"
+   }
+  },
+  {
+   "id": "equity-volatility",
+   "path": "/api/equities/volatility",
+   "title": "ETF and equity implied and realized volatility",
+   "providers": [
+    "ibkr"
+   ],
+   "domain": "options"
+  },
+  {
+   "id": "crypto-derivatives",
+   "path": "/api/crypto/derivatives",
+   "title": "Crypto open interest, funding, volume and liquidations across venues",
+   "providers": [
+    "binance",
+    "kraken",
+    "hyperliquid"
+   ],
+   "domain": "crypto"
+  },
+  {
+   "id": "crypto-research",
+   "path": "/api/crypto/research",
+   "title": "Crypto network and DeFi metrics",
+   "providers": [
+    "blockchain_com",
+    "blockchair",
+    "coin_metrics",
+    "coingecko",
+    "defillama",
+    "dydx",
+    "publicnode"
+   ],
+   "domain": "crypto",
+   "params": {
+    "entity": "btc, eth, …",
+    "metric": "metric id"
+   }
+  },
+  {
+   "id": "events-upcoming",
+   "path": "/api/events/upcoming",
+   "title": "Upcoming energy and macro releases",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "macro",
+   "params": {
+    "limit": "rows"
+   }
+  },
+  {
+   "id": "macro-calendar",
+   "path": "/api/macro/calendar",
+   "title": "Economic calendar with actual, consensus and previous values",
+   "providers": [
+    "fmp",
+    "bls",
+    "bea",
+    "census",
+    "fed",
+    "eurostat"
+   ],
+   "domain": "macro"
+  },
+  {
+   "id": "hormuz",
+   "path": "/api/hormuz",
+   "title": "Strait of Hormuz transits and security evidence",
+   "providers": [
+    "portwatch",
+    "nga",
+    "ukmto"
+   ],
+   "domain": "shipping"
+  },
+  {
+   "id": "russian-seaborne",
+   "path": "/api/russian-seaborne",
+   "title": "Russian seaborne exports",
+   "providers": [
+    "portwatch"
+   ],
+   "domain": "shipping"
+  },
+  {
+   "id": "tanker-activity",
+   "path": "/api/tanker-activity",
+   "title": "Observed tanker activity",
+   "providers": [
+    "aisstream"
+   ],
+   "domain": "shipping"
+  },
+  {
+   "id": "physical-market",
+   "path": "/api/physical",
+   "title": "Physical oil market evidence",
+   "providers": [
+    "mixed"
+   ],
+   "domain": "shipping"
+  },
+  {
+   "id": "china-trade",
+   "path": "/api/china-trade",
+   "title": "China oil trade",
+   "providers": [
+    "gacc"
+   ],
+   "domain": "energy"
+  }
+ ],
+ "datasets": [
+  {
+   "id": "us-petroleum-inventories",
+   "name": "U.S. petroleum inventories",
+   "description": "Weekly stocks of crude oil (commercial, Cushing, SPR), gasoline, distillate, jet fuel and propane, with regional detail.",
+   "domain": "energy",
+   "sources": [
+    "eia_weekly"
+   ],
+   "providers": [
+    "eia"
+   ],
+   "tables": [
+    "fundamentals.main.ds_eia_series"
+   ],
+   "views": [
+    "inventory-overview",
+    "inventory-seasonal"
+   ],
+   "tools": [
+    "get_inventories",
+    "query_timeseries",
+    "analyze_series",
+    "compare_series",
+    "create_chart"
+   ],
+   "frequency": "weekly",
+   "page": "/desk/inventories"
+  },
+  {
+   "id": "us-natural-gas-storage",
+   "name": "U.S. natural gas storage",
+   "description": "Weekly working gas in storage, Lower 48 and by region.",
+   "domain": "energy",
+   "sources": [
+    "eia_weekly",
+    "eia_gas_weekly"
+   ],
+   "providers": [
+    "eia"
+   ],
+   "tables": [
+    "fundamentals.main.ds_eia_series"
+   ],
+   "views": [
+    "natural-gas-fundamentals"
+   ],
+   "tools": [
+    "get_inventories",
+    "query_timeseries",
+    "analyze_series",
+    "compare_series",
+    "create_chart"
+   ],
+   "frequency": "weekly",
+   "page": "/commodities/natural-gas"
+  },
+  {
+   "id": "energy-catalog",
+   "name": "Energy and macro series catalog",
+   "description": "Every published time series: production, trade, inventories, refining, prices, rates and official statistics from about 60 publishers. Find one with search_datasets, then use its energy: ID.",
+   "domain": "energy",
+   "providers": [
+    "mixed"
+   ],
+   "tables": [
+    "fundamentals.main.energy_series_derived"
+   ],
+   "tools": [
+    "query_timeseries",
+    "analyze_series",
+    "compare_series",
+    "create_chart"
+   ],
+   "frequency": "daily to annual",
+   "page": "/energy"
+  },
+  {
+   "id": "us-macro",
+   "name": "U.S. macro and rates",
+   "description": "Inflation, labour, growth, Treasury yields and Federal Reserve series from the official publishers.",
+   "domain": "macro",
+   "sources": [
+    "us_macro"
+   ],
+   "providers": [
+    "fed",
+    "us_treasury",
+    "nyfed",
+    "bea",
+    "bls",
+    "census",
+    "dol"
+   ],
+   "tables": [
+    "fundamentals.main.ds_us_macro_observations"
+   ],
+   "tools": [
+    "query_timeseries",
+    "analyze_series",
+    "compare_series",
+    "create_chart"
+   ],
+   "frequency": "daily to quarterly",
+   "page": "/macro"
+  },
+  {
+   "id": "economic-calendar",
+   "name": "Economic calendar",
+   "description": "Scheduled energy and macro releases with status, actual and expected values.",
+   "domain": "macro",
+   "sources": [
+    "macro_calendar"
+   ],
+   "providers": [
+    "mixed"
+   ],
+   "views": [
+    "events-upcoming",
+    "macro-calendar"
+   ],
+   "tools": [
+    "get_economic_calendar"
+   ],
+   "page": "/macro"
+  },
+  {
+   "id": "cot-positioning",
+   "name": "Commitments of Traders",
+   "description": "Weekly positioning by trader category for CFTC and ICE futures markets.",
+   "domain": "positioning",
+   "sources": [
+    "cftc_cot",
+    "ice_cot",
+    "cftc_cot_combined"
+   ],
+   "providers": [
+    "cftc",
+    "ice"
+   ],
+   "tables": [
+    "positioning.main.ds_cftc_disaggregated"
+   ],
+   "views": [
+    "positioning-model"
+   ],
+   "tools": [
+    "get_positioning",
+    "query_timeseries",
+    "analyze_series",
+    "compare_series",
+    "create_chart"
+   ],
+   "frequency": "weekly",
+   "page": "/cot"
+  },
+  {
+   "id": "futures-daily",
+   "name": "Futures daily bars",
+   "description": "Daily bars per listed contract for WTI, Brent, products, natural gas, metals and grains. A front-month series is unadjusted; comparisons use roll-adjusted returns.",
+   "domain": "futures",
+   "sources": [
+    "ibkr_futures_history",
+    "ibkr_futures"
+   ],
+   "providers": [
+    "ibkr"
+   ],
+   "tables": [
+    "ibkr.main.futures_daily_bars"
+   ],
+   "views": [
+    "pricing",
+    "market-structure"
+   ],
+   "tools": [
+    "get_market_snapshot",
+    "query_timeseries",
+    "analyze_series",
+    "compare_series",
+    "create_chart"
+   ],
+   "frequency": "daily",
+   "page": "/pricing"
+  },
+  {
+   "id": "futures-intraday",
+   "name": "Futures intraday bars",
+   "description": "15-minute bars for collected contracts.",
+   "domain": "futures",
+   "sources": [
+    "ibkr_futures_intraday"
+   ],
+   "providers": [
+    "ibkr"
+   ],
+   "tables": [
+    "ibkr.main.futures_intraday_bars"
+   ],
+   "tools": [
+    "execute_readonly_sql"
+   ],
+   "frequency": "15 minutes"
+  },
+  {
+   "id": "equity-daily",
+   "name": "Equities, ETFs and indices",
+   "description": "Daily bars for tracked equities, ETFs and indices.",
+   "domain": "equities",
+   "sources": [
+    "ibkr_equities",
+    "equity_market"
+   ],
+   "providers": [
+    "ibkr",
+    "yahoo",
+    "fmp"
+   ],
+   "tables": [
+    "equities.main.equity_latest_bars"
+   ],
+   "tools": [
+    "query_timeseries",
+    "analyze_series",
+    "compare_series",
+    "create_chart"
+   ],
+   "frequency": "daily",
+   "page": "/equities"
+  },
+  {
+   "id": "equity-fundamentals",
+   "name": "Company fundamentals and ownership",
+   "description": "SEC company periods, insider and 13F ownership, and FINRA short interest.",
+   "domain": "equities",
+   "sources": [
+    "equity_company_research",
+    "equity_ownership"
+   ],
+   "providers": [
+    "sec",
+    "finra"
+   ],
+   "tables": [
+    "equities.main.equity_company_periods",
+    "equities.main.ownership_short_interest"
+   ],
+   "tools": [
+    "query_dataset",
+    "aggregate_data"
+   ],
+   "frequency": "quarterly",
+   "page": "/equities"
+  },
+  {
+   "id": "implied-volatility",
+   "name": "Implied volatility history",
+   "description": "Daily implied and realized volatility per ETF, equity, index, future and crypto asset, with percentile and rank.",
+   "domain": "options",
+   "sources": [
+    "historical_volatility"
+   ],
+   "providers": [
+    "ibkr",
+    "deribit",
+    "cboe",
+    "yahoo"
+   ],
+   "tables": [
+    "options.main.option_daily_volatility",
+    "equities.main.equity_implied_volatility"
+   ],
+   "views": [
+    "volatility-monitor"
+   ],
+   "tools": [
+    "get_volatility_ranking"
+   ],
+   "frequency": "daily",
+   "page": "/options"
+  },
+  {
+   "id": "futures-options",
+   "name": "Commodity futures options",
+   "description": "Option chain snapshots with quotes, implied volatility, Greeks and open interest.",
+   "domain": "options",
+   "sources": [
+    "options",
+    "commodity_options"
+   ],
+   "providers": [
+    "ibkr"
+   ],
+   "tables": [
+    "options.main.option_observations"
+   ],
+   "tools": [
+    "get_options_chain"
+   ],
+   "frequency": "intraday snapshots",
+   "page": "/options"
+  },
+  {
+   "id": "crypto-options",
+   "name": "Crypto options",
+   "description": "Deribit BTC and ETH option chain snapshots and trades.",
+   "domain": "options",
+   "sources": [
+    "crypto_options"
+   ],
+   "providers": [
+    "deribit"
+   ],
+   "tables": [
+    "deribit.main.deribit_option_chain"
+   ],
+   "tools": [
+    "get_options_chain"
+   ],
+   "frequency": "intraday snapshots",
+   "page": "/crypto"
+  },
+  {
+   "id": "crypto-markets",
+   "name": "Crypto spot and derivatives",
+   "description": "One-minute bars, funding, open interest and liquidations on Binance, Kraken and Hyperliquid.",
+   "domain": "crypto",
+   "sources": [
+    "binance",
+    "kraken",
+    "hyperliquid",
+    "crypto_history"
+   ],
+   "providers": [
+    "binance",
+    "kraken",
+    "hyperliquid"
+   ],
+   "tables": [
+    "binance.main.crypto_observations",
+    "kraken.main.crypto_observations",
+    "hyperliquid.main.crypto_observations"
+   ],
+   "views": [
+    "crypto-derivatives"
+   ],
+   "tools": [
+    "get_market_snapshot",
+    "query_timeseries",
+    "analyze_series",
+    "compare_series",
+    "create_chart"
+   ],
+   "frequency": "1 minute",
+   "page": "/crypto"
+  },
+  {
+   "id": "crypto-order-books",
+   "keywords": "btc eth bitcoin ether depth of market levels liquidity history",
+   "name": "Crypto order book archive",
+   "description": "Sampled order book snapshots per exchange and listing in Parquet, plus incremental book changes for pilot listings.",
+   "domain": "crypto",
+   "sources": [
+    "binance",
+    "kraken",
+    "hyperliquid"
+   ],
+   "providers": [
+    "binance",
+    "kraken",
+    "hyperliquid",
+    "coinbase",
+    "okx",
+    "bitstamp"
+   ],
+   "tools": [
+    "get_orderbook_coverage",
+    "get_orderbook_statistics"
+   ],
+   "frequency": "about every 5 seconds",
+   "notes": [
+    "Stored as Parquet files, not database tables.",
+    "The observed level count differs per listing. Ask get_orderbook_coverage."
+   ],
+   "page": "/crypto"
+  },
+  {
+   "id": "depth-archive",
+   "keywords": "crude oil wti brent natural gas gold index futures order book depth of market levels history",
+   "name": "Futures market depth archive",
+   "description": "Historical exchange order book and trade events per futures contract, read from the installed Depth Archive.",
+   "domain": "market-depth",
+   "sources": [
+    "depth_archive"
+   ],
+   "providers": [
+    "depth_archive"
+   ],
+   "tools": [
+    "get_depth_archive_coverage"
+   ],
+   "frequency": "event",
+   "notes": [
+    "Coverage is counted per contract and session. Usable time needs a verified book."
+   ],
+   "page": "/market-depth"
+  },
+  {
+   "id": "crypto-network",
+   "name": "Crypto network and DeFi metrics",
+   "description": "Daily network activity, stablecoin and DeFi metrics.",
+   "domain": "crypto",
+   "sources": [
+    "crypto_research"
+   ],
+   "providers": [
+    "blockchain_com",
+    "blockchair",
+    "coin_metrics",
+    "coingecko",
+    "defillama",
+    "dydx",
+    "publicnode"
+   ],
+   "tables": [
+    "crypto_research.main.crypto_research_daily"
+   ],
+   "views": [
+    "crypto-research"
+   ],
+   "tools": [
+    "query_dataset"
+   ],
+   "frequency": "daily",
+   "page": "/crypto"
+  },
+  {
+   "id": "prediction-markets",
+   "name": "Prediction markets",
+   "description": "Polymarket events, quotes and price history relevant to energy and macro.",
+   "domain": "macro",
+   "providers": [
+    "polymarket"
+   ],
+   "tables": [
+    "polymarket.main.pm_markets"
+   ],
+   "tools": [
+    "query_dataset"
+   ]
+  },
+  {
+   "id": "shipping",
+   "name": "Shipping and chokepoints",
+   "description": "Port calls and chokepoint transits, satellite and incident evidence.",
+   "domain": "shipping",
+   "sources": [
+    "portwatch",
+    "tanker_activity",
+    "nga"
+   ],
+   "providers": [
+    "portwatch",
+    "aisstream",
+    "nga"
+   ],
+   "tables": [
+    "physical.main.ds_clean_portwatch_global_ledger_chokepoints_segment"
+   ],
+   "views": [
+    "hormuz",
+    "physical-market"
+   ],
+   "tools": [
+    "get_research_view"
+   ],
+   "frequency": "daily",
+   "page": "/desk/physical"
+  },
+  {
+   "id": "market-signals",
+   "name": "Derived market signals",
+   "description": "Ranked signals, assessments and forecasts calculated by this installation.",
+   "domain": "signals",
+   "providers": [
+    "mixed"
+   ],
+   "views": [
+    "market-signals",
+    "what-changed",
+    "oil-market-assessment"
+   ],
+   "tools": [
+    "get_market_signals"
+   ],
+   "page": "/"
+  }
+ ]
+}

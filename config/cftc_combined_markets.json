@@ -1,0 +1,29 @@
+{
+  "cl_nymex_fo": {
+    "source": "CFTC",
+    "contract_market_code": "067651",
+    "market_name": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+    "description": "NYMEX WTI physical crude oil futures and options combined (options delta-adjusted)",
+    "report": "disaggregated_futures_options_combined",
+    "futures_only_series": "cl_nymex"
+  },
+  "brent_ice_fo": {
+    "source": "ICE",
+    "market_name": "ICE Brent Crude Futures and Options - ICE Futures Europe",
+    "market_names": [
+      "ICE Brent Crude Futures and Options - ICE Futures Europe",
+      "ICE Brent Crude Futures - ICE Futures Europe"
+    ],
+    "description": "ICE Brent crude futures and options combined (options delta-adjusted); before 12 March 2013 ICE published the combined row under the futures market name",
+    "report": "disaggregated_futures_options_combined",
+    "futures_only_series": "brent_ice"
+  },
+  "wti_ice_fo": {
+    "source": "CFTC",
+    "contract_market_code": "067411",
+    "market_name": "CRUDE OIL, LIGHT SWEET-WTI - ICE FUTURES EUROPE",
+    "description": "ICE Futures Europe WTI crude futures and options combined (reported to the CFTC)",
+    "report": "disaggregated_futures_options_combined",
+    "futures_only_series": "wti_ice"
+  }
+}

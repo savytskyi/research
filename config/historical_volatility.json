@@ -1,0 +1,39 @@
+{
+  "research_etfs": true,
+  "equity_symbols": [
+    "AAPL", "MSFT", "AMZN", "GOOGL", "META", "NVDA", "TSLA", "AMD",
+    "RSP", "VTI", "OIH", "AMLP", "URA", "GDXJ", "COPX", "XME", "IEF",
+    "EEM", "EFA", "FXI", "EWZ", "SMH", "SOXX", "IBIT", "ETHA", "ARKK",
+    "CRM", "AVGO", "JPM", "XOM", "CVX", "LLY", "PLTR", "COIN"
+  ],
+  "equity_ids": ["spx-index", "ndx-index", "rut-index", "indu-index"],
+  "exclude": [],
+  "legacy_etfs": [
+    "AMLP", "CANE", "COPX", "CORN", "EFA", "ETHA", "EWJ", "EWT", "EWY", "EWZ",
+    "FBTC", "FXI", "GDXJ", "IAU", "INDA", "ITA", "KWEB", "LIT", "OIH", "PICK",
+    "REMX", "RSP", "SIL", "SILJ", "SMH", "SOXX", "SOYB", "TIP", "URA", "URNM",
+    "VGK", "WEAT", "XME"
+  ],
+  "publication_cessations": {
+    "index:cboe-vxief": {
+      "effective_session": "2026-12-07",
+      "notice": "https://cdn.cboe.com/resources/indices/governance/Consultation_Results_Regarding_the_Cessation_of_the_VXIEF_and_VXUNG_ETF_Volatility_Indices.pdf"
+    }
+  },
+  "instruments": [
+    {"kind": "index", "id": "cboe-vix", "calendar": "XNYS", "symbol": "VIX", "sources": ["ibkr_index", "yahoo_index"], "enabled": false},
+    {"kind": "index", "id": "cboe-ovx", "calendar": "XNYS", "symbol": "OVX", "sources": ["ibkr_index"], "enabled": false},
+    {"kind": "index", "id": "cboe-vvix", "calendar": "XNYS", "symbol": "VVIX", "sources": ["ibkr_index"], "tenor_days": 30, "enabled": false},
+    {"kind": "index", "id": "cboe-vix9d", "calendar": "XNYS", "symbol": "VIX9D", "sources": ["ibkr_index"], "tenor_days": 9, "enabled": false},
+    {"kind": "index", "id": "cboe-vix3m", "calendar": "XNYS", "symbol": "VIX3M", "sources": ["ibkr_index"], "tenor_days": 93, "enabled": false},
+    {"kind": "index", "id": "cboe-vix6m", "calendar": "XNYS", "symbol": "VIX6M", "sources": ["ibkr_index"], "tenor_days": 184, "enabled": false},
+    {"kind": "future", "id": "CL", "capture": ["13:30", "14:20"], "sources": ["options_archive", "ibkr_future"], "monthly_options": true},
+    {"kind": "future", "id": "NG", "capture": ["12:45", "14:20"], "sources": ["ibkr_future"], "monthly_options": true},
+    {"kind": "future", "id": "GC", "capture": ["12:45", "14:00"], "sources": ["ibkr_future"], "monthly_options": true},
+    {"kind": "future", "id": "ES", "capture": ["12:45", "14:20"], "sources": ["ibkr_future"], "monthly_options": true},
+    {"kind": "future", "id": "NQ", "name": "E-mini Nasdaq-100", "capture": ["12:45", "14:20"], "sources": ["ibkr_future"], "monthly_options": true},
+    {"kind": "future", "id": "RTY", "name": "E-mini Russell 2000", "capture": ["12:45", "14:20"], "sources": ["ibkr_future"], "monthly_options": true, "enabled": false},
+    {"kind": "crypto", "id": "BTC", "calendar": "24/7", "timezone": "UTC", "sources": ["deribit_index"]},
+    {"kind": "crypto", "id": "ETH", "calendar": "24/7", "timezone": "UTC", "sources": ["deribit_index"]}
+  ]
+}

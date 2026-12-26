@@ -1,0 +1,75 @@
+{
+  "ecb_deposit_rate": {
+    "FM.D.U2.EUR.4F.KR.DFR.LEV": {"fred_id": "ECBDFR", "title": "ECB deposit facility rate", "unit": "%", "metric": "rate", "region": "Euro area"}
+  },
+  "imf_commodity_prices": {
+    "G001.PCOPP.USD.M": {"fred_id": "PCOPPUSDM", "title": "Global copper price (IMF monthly benchmark)", "unit": "USD/tonne", "metric": "price", "region": "Global"},
+    "G001.PMAIZMT.USD.M": {"fred_id": "PMAIZMTUSDM", "title": "Global price of corn (IMF monthly benchmark)", "unit": "USD/tonne", "metric": "price", "region": "Global"},
+    "G001.PWHEAMT.USD.M": {"fred_id": "PWHEAMTUSDM", "title": "Global price of wheat (IMF monthly benchmark)", "unit": "USD/tonne", "metric": "price", "region": "Global"},
+    "G001.PSOYB.USD.M": {"fred_id": "PSOYBUSDM", "title": "Global price of soybeans (IMF monthly benchmark)", "unit": "USD/tonne", "metric": "price", "region": "Global"}
+  },
+  "oecd_bond_yields": {
+    "USA.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01USM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "US"},
+    "JPN.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01JPM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "JP"},
+    "GBR.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01GBM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "GB"},
+    "CAN.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01CAM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "CA", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "AUS.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01AUM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "AU"},
+    "CHE.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01CHM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "CH"},
+    "DEU.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01DEM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "DE"},
+    "FRA.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01FRM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "FR", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "ITA.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01ITM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "IT"},
+    "ESP.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01ESM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "ES"},
+    "KOR.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01KRM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "KR"},
+    "MEX.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01MXM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "MX"},
+    "ZAF.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01ZAM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "ZA"},
+    "SWE.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01SEM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "SE"},
+    "NLD.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01NLM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "NL"},
+    "POL.M.IRLT.PA._Z._Z._Z._Z.N": {"fred_id": "IRLTLT01PLM156N", "title": "10-year government bond yield (OECD)", "unit": "%", "metric": "rate", "country": "PL"}
+  },
+  "real_effective_exchange_rates": {
+    "M.R.B.US": {"fred_id": "RBUSBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "US"},
+    "M.R.B.JP": {"fred_id": "RBJPBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "JP"},
+    "M.R.B.GB": {"fred_id": "RBGBBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "GB"},
+    "M.R.B.CA": {"fred_id": "RBCABIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "CA"},
+    "M.R.B.AU": {"fred_id": "RBAUBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "AU"},
+    "M.R.B.CH": {"fred_id": "RBCHBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "CH"},
+    "M.R.B.DE": {"fred_id": "RBDEBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "DE"},
+    "M.R.B.FR": {"fred_id": "RBFRBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "FR"},
+    "M.R.B.IT": {"fred_id": "RBITBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "IT"},
+    "M.R.B.ES": {"fred_id": "RBESBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "ES"},
+    "M.R.B.KR": {"fred_id": "RBKRBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "KR"},
+    "M.R.B.BR": {"fred_id": "RBBRBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "BR"},
+    "M.R.B.CN": {"fred_id": "RBCNBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "CN"},
+    "M.R.B.IN": {"fred_id": "RBINBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "IN"},
+    "M.R.B.MX": {"fred_id": "RBMXBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "MX"},
+    "M.R.B.ZA": {"fred_id": "RBZABIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "ZA"},
+    "M.R.B.SE": {"fred_id": "RBSEBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "SE"},
+    "M.R.B.NL": {"fred_id": "RBNLBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "NL"},
+    "M.R.B.PL": {"fred_id": "RBPLBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "country": "PL"},
+    "M.R.B.XM": {"fred_id": "RBXMBIS", "title": "Real broad effective exchange rate (BIS)", "unit": "index", "metric": "exchange_rate", "region": "Euro area"}
+  },
+  "oecd_unemployment": {
+    "JPN.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M": {"fred_id": "LRHUTTTTJPM156S", "title": "Unemployment rate, age 15+, seasonally adjusted (OECD)", "unit": "%", "metric": "employment", "country": "JP"},
+    "GBR.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M": {"fred_id": "LRHUTTTTGBM156S", "title": "Unemployment rate, age 15+, seasonally adjusted (OECD)", "unit": "%", "metric": "employment", "country": "GB"},
+    "CAN.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M": {"fred_id": "LRHUTTTTCAM156S", "title": "Unemployment rate, age 15+, seasonally adjusted (OECD)", "unit": "%", "metric": "employment", "country": "CA"},
+    "AUS.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M": {"fred_id": "LRHUTTTTAUM156S", "title": "Unemployment rate, age 15+, seasonally adjusted (OECD)", "unit": "%", "metric": "employment", "country": "AU", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "KOR.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M": {"fred_id": "LRHUTTTTKRM156S", "title": "Unemployment rate, age 15+, seasonally adjusted (OECD)", "unit": "%", "metric": "employment", "country": "KR"},
+    "MEX.UNE_LF_M.PT_LF_SUB._Z.Y._T.Y_GE15._Z.M": {"fred_id": "LRHUTTTTMXM156S", "title": "Unemployment rate, age 15+, seasonally adjusted (OECD)", "unit": "%", "metric": "employment", "country": "MX", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."}
+  },
+  "imf_real_gdp": {
+    "JPN.B1GQ.Q.SA.XDC.Q": {"fred_id": "NGDPRSAXDCJPQ", "title": "Real GDP, seasonally adjusted (IMF) (IMF QNEA)", "unit": "million JPY (real)", "metric": "gdp", "country": "JP", "reference_period": "2020", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "GBR.B1GQ.Q.SA.XDC.Q": {"fred_id": "NGDPRSAXDCGBQ", "title": "Real GDP, seasonally adjusted (IMF) (IMF QNEA)", "unit": "million GBP (real)", "metric": "gdp", "country": "GB", "reference_period": "2024", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "CAN.B1GQ.Q.SA.XDC.Q": {"fred_id": "NGDPRSAXDCCAQ", "title": "Real GDP, seasonally adjusted (IMF) (IMF QNEA)", "unit": "million CAD (real)", "metric": "gdp", "country": "CA", "reference_period": "2017", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "AUS.B1GQ.Q.SA.XDC.Q": {"fred_id": "NGDPRSAXDCAUQ", "title": "Real GDP, seasonally adjusted (IMF) (IMF QNEA)", "unit": "million AUD (real)", "metric": "gdp", "country": "AU", "reference_period": "2024-2025", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "KOR.B1GQ.Q.SA.XDC.Q": {"fred_id": "NGDPRSAXDCKRQ", "title": "Real GDP, seasonally adjusted (IMF) (IMF QNEA)", "unit": "million KRW (real)", "metric": "gdp", "country": "KR", "reference_period": "2020", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "BRA.B1GQ.Q.SA.XDC.Q": {"fred_id": "NGDPRSAXDCBRQ", "title": "Real GDP, seasonally adjusted (IMF) (IMF QNEA)", "unit": "million BRL (real)", "metric": "gdp", "country": "BR", "reference_period": "1995", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "MEX.B1GQ.Q.SA.XDC.Q": {"fred_id": "NGDPRSAXDCMXQ", "title": "Real GDP, seasonally adjusted (IMF) (IMF QNEA)", "unit": "million MXN (real)", "metric": "gdp", "country": "MX", "reference_period": "2018", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "ZAF.B1GQ.Q.SA.XDC.Q": {"fred_id": "NGDPRSAXDCZAQ", "title": "Real GDP, seasonally adjusted (IMF) (IMF QNEA)", "unit": "million ZAR (real)", "metric": "gdp", "country": "ZA", "reference_period": "2022", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."}
+  },
+  "oecd_leading_indicators": {
+    "USA.M.LI.IX._Z.AA.IX._Z.H": {"fred_id": "USALOLITOAASTSAM", "title": "Composite Leading Indicator, amplitude adjusted (OECD)", "unit": "index", "metric": "economic_activity", "country": "US", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "DEU.M.LI.IX._Z.AA.IX._Z.H": {"fred_id": "DEULOLITOAASTSAM", "title": "Composite Leading Indicator, amplitude adjusted (OECD)", "unit": "index", "metric": "economic_activity", "country": "DE", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "GBR.M.LI.IX._Z.AA.IX._Z.H": {"fred_id": "GBRLOLITOAASTSAM", "title": "Composite Leading Indicator, amplitude adjusted (OECD)", "unit": "index", "metric": "economic_activity", "country": "GB", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."},
+    "JPN.M.LI.IX._Z.AA.IX._Z.H": {"fred_id": "JPNLOLITOAASTSAM", "title": "Composite Leading Indicator, amplitude adjusted (OECD)", "unit": "index", "metric": "economic_activity", "country": "JP", "edition_note": "Current publisher history. Overlap with the legacy FRED edition differs; no values are carried over from it."}
+  }
+}

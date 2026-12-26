@@ -1,0 +1,210 @@
+{
+  "origins": {
+    "route": "petroleum/move/wimpc",
+    "frequency": "weekly",
+    "unit": "MBBL/D",
+    "facets": {
+      "product": [
+        "EPC0"
+      ]
+    },
+    "metric": "imports",
+    "product": "crude",
+    "sections": [
+      "trade",
+      "supply"
+    ],
+    "status": "preliminary_weekly",
+    "note": "Changing top-country panel; unreported origins are missing, never zero. Shares use same-week national imports, not panel sum.",
+    "release_page": "https://www.eia.gov/dnav/pet/pet_move_wimpc_s1_w.htm"
+  },
+  "production": {
+    "route": "petroleum/crd/crpdn",
+    "frequency": "monthly",
+    "unit": "MBBL/D",
+    "facets": {
+      "product": [
+        "EPC0"
+      ],
+      "process": [
+        "FPF"
+      ]
+    },
+    "metric": "production",
+    "product": "crude",
+    "sections": [
+      "production",
+      "supply"
+    ],
+    "status": "monthly_revisable",
+    "note": "State, federal offshore and national production; includes lease condensate. Monthly estimates incorporate EIA-914 and other sources; not all states are directly surveyed. Dedicated EIA-914 report page discontinued after September 2025.",
+    "release_page": "https://www.eia.gov/dnav/pet/pet_crd_crpdn_adc_mbblpd_m.htm"
+  },
+  "rail": {
+    "route": "petroleum/move/railNA",
+    "frequency": "monthly",
+    "unit": "MBBL",
+    "facets": {
+      "product": [
+        "EPC0"
+      ]
+    },
+    "metric": "shipping_activity",
+    "product": "crude",
+    "sections": [
+      "trade",
+      "supply"
+    ],
+    "status": "monthly_estimate_revisable",
+    "note": "EIA estimates using STB and other information. Destination-origin pairs include overlapping national totals: do not sum all series.",
+    "release_page": "https://www.eia.gov/dnav/pet/pet_move_railNA_a_EPC0_RAIL_mbbl_m.htm"
+  },
+  "stocks": {
+    "route": "petroleum/sum/sndw",
+    "frequency": "weekly",
+    "unit": "MBBL",
+    "facets": {
+      "series": [
+        "WPRSTUS1",
+        "WRESTUS1"
+      ]
+    },
+    "metric": "stocks",
+    "product": "other_products",
+    "sections": [
+      "inventories",
+      "supply"
+    ],
+    "status": "preliminary_weekly",
+    "note": "WPRSTUS1 excludes propylene at terminals. Navigator publishes this definition from January 2015; earlier API rows are excluded from clean history because the API extends the current label backward.",
+    "history_start_by_series": {
+      "WPRSTUS1": "2015-01-02"
+    },
+    "release_page": "https://www.eia.gov/dnav/pet/pet_sum_sndw_a_epllpz_saxp_mbbl_w.htm"
+  },
+  "prices": {
+    "route": "petroleum/pri/gnd",
+    "frequency": "weekly",
+    "unit": "$/GAL",
+    "facets": {
+      "series": [
+        "EMM_EPMR_PTE_NUS_DPG",
+        "EMM_EPM0_PTE_NUS_DPG",
+        "EMD_EPD2D_PTE_NUS_DPG"
+      ]
+    },
+    "metric": "price",
+    "product": "other_products",
+    "sections": [
+      "supply",
+      "prices"
+    ],
+    "status": "weekly_survey",
+    "note": "U.S. regular/all-grades all-formulations gasoline and on-highway No. 2 diesel, dollars per gallon including taxes; Monday observations, separate from Friday petroleum estimates.",
+    "release_page": "https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_nus_w.htm"
+  },
+  "inventory_detail": {
+    "route": "petroleum/sum/sndw",
+    "frequency": "weekly",
+    "unit": "MBBL",
+    "facets": {
+      "series": [
+        "WBCSTUS1",
+        "WCRSTUS1",
+        "WD0ST_NUS_1",
+        "WD1ST_NUS_1",
+        "WDGSTUS1",
+        "WG1ST_NUS_1",
+        "WG3ST_NUS_1",
+        "WG4ST_NUS_1",
+        "WG5ST_NUS_1",
+        "WG6ST_NUS_1",
+        "WGFSTUS1",
+        "WGRSTUS1",
+        "WKJSTUS1",
+        "WO6ST_NUS_1",
+        "WO7ST_NUS_1",
+        "WO9ST_NUS_1",
+        "WTTSTUS1",
+        "WUOSTUS1",
+        "W_EPL0XP_SAE_NUS_MBBL",
+        "W_EPM0CAG55_SAE_NUS_MBBL",
+        "W_EPM0CAL55_SAE_NUS_MBBL",
+        "W_EPOBGRR_SAE_NUS_MBBL",
+        "W_EPOOXE_SAE_NUS_MBBL",
+        "W_EPPA_SAE_NUS_MBBL",
+        "W_EPPK_SAE_NUS_MBBL",
+        "W_EPPO6_SAE_NUS_MBBL"
+      ]
+    },
+    "metric": "stocks",
+    "product": "other_products",
+    "product_by_series": {
+      "WD1ST_NUS_1": "diesel_gasoil",
+      "WD0ST_NUS_1": "diesel_gasoil",
+      "WCRSTUS1": "crude",
+      "WGRSTUS1": "gasoline",
+      "WGFSTUS1": "gasoline",
+      "WG6ST_NUS_1": "gasoline",
+      "WG5ST_NUS_1": "gasoline",
+      "WG4ST_NUS_1": "gasoline",
+      "WG3ST_NUS_1": "gasoline",
+      "WG1ST_NUS_1": "gasoline",
+      "WDGSTUS1": "diesel_gasoil",
+      "WBCSTUS1": "gasoline_blending",
+      "W_EPPO6_SAE_NUS_MBBL": "other_oils_excluding_ethanol",
+      "W_EPPK_SAE_NUS_MBBL": "other_kerosene",
+      "W_EPPA_SAE_NUS_MBBL": "petroleum_bitumen",
+      "W_EPOOXE_SAE_NUS_MBBL": "fuel_ethanol",
+      "W_EPOBGRR_SAE_NUS_MBBL": "gasoline_blending",
+      "W_EPM0CAL55_SAE_NUS_MBBL": "gasoline",
+      "W_EPM0CAG55_SAE_NUS_MBBL": "gasoline",
+      "W_EPL0XP_SAE_NUS_MBBL": "ngl_lrg_excluding_propane_propylene",
+      "WUOSTUS1": "unfinished_oils",
+      "WTTSTUS1": "total_oil",
+      "WO9ST_NUS_1": "gasoline_blending",
+      "WO7ST_NUS_1": "gasoline_blending",
+      "WO6ST_NUS_1": "gasoline_blending",
+      "WKJSTUS1": "jet_kerosene"
+    },
+    "sections": [
+      "inventories",
+      "supply"
+    ],
+    "status": "preliminary_weekly",
+    "distinct_scope_by_series": true,
+    "note": "Native U.S. ending stocks. Overlapping totals, blending components, formulations and sulfur categories remain separate; never sum. Crude and total-oil aggregates include SPR. Source-defined history retained; formulation/sulfur labels and discontinued series must not be treated as interchangeable.",
+    "release_page": "https://www.eia.gov/dnav/pet/pet_sum_sndw_a_ep00_sae_mbbl_w.htm"
+  },
+  "inventory_cover": {
+    "route": "petroleum/sum/sndw",
+    "frequency": "weekly",
+    "unit": "DAYS",
+    "facets": {
+      "series": [
+        "W_EPC0_VSD_NUS_DAYS",
+        "W_EPD0_VSD_NUS_DAYS",
+        "W_EPJK_VSD_NUS_DAYS",
+        "W_EPLLPZ_VSD_NUS_DAYS",
+        "W_EPM0_VSD_NUS_DAYS"
+      ]
+    },
+    "metric": "stocks",
+    "product": "other_products",
+    "product_by_series": {
+      "W_EPC0_VSD_NUS_DAYS": "crude",
+      "W_EPM0_VSD_NUS_DAYS": "gasoline",
+      "W_EPLLPZ_VSD_NUS_DAYS": "propane_propylene",
+      "W_EPJK_VSD_NUS_DAYS": "jet_kerosene",
+      "W_EPD0_VSD_NUS_DAYS": "diesel_gasoil"
+    },
+    "sections": [
+      "inventories",
+      "supply"
+    ],
+    "status": "preliminary_weekly",
+    "distinct_scope_by_series": true,
+    "note": "Source-reported days of supply; retains EIA denominator and stock scope. Changes in days are not physical stock changes; not legal emergency-stock or IEA net-import cover.",
+    "release_page": "https://www.eia.gov/dnav/pet/pet_sum_sndw_a_epc0_vsd_days_w.htm"
+  }
+}

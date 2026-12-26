@@ -1,0 +1,52 @@
+name: savytskyi-research
+services:
+  web:
+    build:
+      context: .
+      args:
+        SR_WEB_BASE: ${SR_WEB_BASE:-/}
+        VITE_SOURCE_URL: ${VITE_SOURCE_URL:-}
+        SR_BUILD_REVISION: ${SR_BUILD_REVISION:-}
+    init: true
+    user: "${SR_RUN_AS:-1000:1000}"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5310/api/health', {signal: AbortSignal.timeout(3000)}).then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 4
+    ports:
+      - "127.0.0.1:${SR_PORT:-5310}:5310"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SR_STORAGE_ROOT: /app
+      SR_PLUGIN_ROOT: /var/lib/sr-plugins/runtime
+      SR_SCHEDULER: ${SR_SCHEDULER:-0}
+      SR_CRYPTO_LIVE: ${SR_CRYPTO_LIVE:-0}
+    volumes:
+      - plugin-runtime:/var/lib/sr-plugins
+      - type: bind
+        source: ./data
+        target: /app/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./state
+        target: /app/state
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./logs
+        target: /app/logs
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./reports
+        target: /app/reports
+        bind:
+          create_host_path: false
+
+volumes:
+  plugin-runtime:

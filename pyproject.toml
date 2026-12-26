@@ -1,0 +1,110 @@
+[project.urls]
+Repository = "https://github.com/savytskyi/research"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "savytskyi-research"
+version = "0.1.0"
+description = "Market data collection, storage and research for Savytskyi Research"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "config/CLDR-LICENSE.txt", "config/licenses/CLDR-48.txt"]
+dependencies = [
+    "cryptography>=46",
+    "requests>=2.32.4",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "python-dotenv>=1.0",
+    "shapely>=2.0",
+    "pyproj>=3.6",
+    "Pillow>=11.0",
+    "beautifulsoup4>=4.12",
+    "xlrd>=2.0,<3",
+    "openpyxl>=3.1,<4",
+    # CVE-2026-156183 fix from upstream, pending a patched PyPI release.
+    "pypdf @ https://github.com/py-pdf/pypdf/archive/2550097432a05e044155ddc3be1266c6b3e181a3.tar.gz",
+    "ib_async>=2.1,<3",
+    "pdfplumber>=0.11,<0.12",
+    "websocket-client>=1.8,<2",
+    # Storage formats and behavior are verified with these releases.
+    "duckdb==2.0.1",
+    "pyarrow==26.0.1",
+    "exchange-calendars>=4.11,<5",
+    "eccodes>=2.44,<3",
+    # AI Research (backend/research_ai): MCP server and model providers.
+    "mcp>=2.4.1,<3",
+    "openai>=3.76,<4",
+    "anthropic>=2.25,<3",
+    "httpx2",
+    "pydantic>=2",
+    "starlette",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+ais-stream = ["websockets>=14,<17"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2,<10",
+    "pytest-xdist>=3.8,<4",
+    "pytest-timeout>=2.4,<3",
+    "ruff>=0.17.7,<0.18",
+]
+
+[tool.uv]
+required-version = "==0.13.15"
+# cryptography ships no Intel macOS wheel. Pin its Python build dependencies.
+build-constraint-dependencies = [
+    "setuptools==84.2.1",
+    "maturin==1.16.0",
+    "cffi==2.1.1",
+    "pycparser==3.12",
+]
+# Native macOS and glibc Linux (including both Compose architectures).
+environments = [
+    "implementation_name == 'cpython' and sys_platform == 'darwin' and (platform_machine == 'arm64' or platform_machine == 'x86_64')",
+    "implementation_name == 'cpython' and sys_platform == 'linux' and (platform_machine == 'aarch64' or platform_machine == 'x86_64')",
+]
+
+[tool.setuptools.packages.find]
+include = ["backend", "backend.*", "scripts", "scripts.*"]
+exclude = ["scripts.maintenance.history_recovery", "scripts.maintenance.history_recovery.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"backend.analytics.market_intelligence" = ["driver_vocabulary.json"]
+"backend.collectors.steo" = ["publication_dates.json"]
+"backend.markets" = ["instrument_specs.json"]
+"backend.storage" = ["schema/**/*.sql", "schema/**/*.retired", "schema/**/*.replaces"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["private_regressions", ".*"]
+python_files = ["test_*.py"]
+pythonpath = ["."]
+addopts = '-m "not integration and not e2e and not live" --strict-markers -ra --durations=10 --durations-min=0.5'
+markers = [
+    "unit: pure logic, calculations, parsing, transformations and business rules (default category)",
+    "integration: DuckDB/SQLite files, repositories, collectors against fakes, API endpoints, subprocesses",
+    "e2e: complete synchronization and application workflows",
+    "live: real external providers, broker connections, credentials or production data (SR_TEST_LIVE=1)",
+]
+timeout = 120
+
+[tool.ruff]
+extend-exclude = ["tests/fixtures"]
+force-exclude = true
+
+[tool.ruff.lint]
+exclude = ["tests/private_regressions/**", "scripts/maintenance/history_recovery/**"]
+# Errors that are bugs or dead code, not style: syntax errors, undefined names, unused imports and variables.
+select = ["E9", "F63", "F7", "F82", "F401", "F841"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests keep some results only to show what a call returns.
+"tests/**" = ["F841"]

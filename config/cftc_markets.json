@@ -1,0 +1,22 @@
+{
+  "cl_nymex": {
+    "source": "CFTC",
+    "contract_market_code": "067651",
+    "market_name": "WTI-PHYSICAL - NEW YORK MERCANTILE EXCHANGE",
+    "description": "NYMEX WTI physical crude oil futures",
+    "report": "disaggregated_futures_only"
+  },
+  "brent_ice": {
+    "source": "ICE",
+    "market_name": "ICE Brent Crude Futures - ICE Futures Europe",
+    "description": "ICE Brent crude futures",
+    "report": "disaggregated_futures_only"
+  },
+  "wti_ice": {
+    "source": "CFTC",
+    "contract_market_code": "067411",
+    "market_name": "CRUDE OIL, LIGHT SWEET-WTI - ICE FUTURES EUROPE",
+    "description": "ICE Futures Europe WTI crude futures (reported to the CFTC)",
+    "report": "disaggregated_futures_only"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "description": "Crude mirror-flow layer (TRADE_MIRROR_FLOWS.md). Reads prepared inputs only; never collects.",
+  "history_start": "2002-01",
+  "priority_exporters": ["RU", "IR", "IQ", "AE", "OM", "QA", "SA", "KW", "NG", "AO", "LY", "DZ", "VE", "BR", "GY", "KZ"],
+  "products": {
+    "crude": "crude petroleum excluding separately identified condensate (HS 2709 headline where the source does not split)",
+    "condensate": "natural-gas condensate where the native tariff line identifies it"
+  },
+  "measure_roles": {
+    "Comext": {"QUANTITY_IN_100KG": "quantity", "VALUE_IN_EUROS": "value"},
+    "Japan Customs": {"quantity2": "quantity", "quantity1": "alternate_quantity", "trade_value": "value"},
+    "India TradeStat": {"quantity": "quantity", "trade_value": "value"},
+    "EPDK regulatory": {"quantity": "quantity"},
+    "UN Comtrade": {"netWgt": "quantity", "qty": "alternate_quantity", "altQty": "alternate_quantity", "primaryValue": "value"},
+    "Census": {"GEN_QY1_MO": "quantity", "QTY_1_MO": "quantity", "GEN_QY2_MO": "alternate_quantity", "QTY_2_MO": "alternate_quantity", "GEN_VAL_MO": "value", "ALL_VAL_MO": "value"},
+    "EIA-814": {"QUANTITY": "quantity"},
+    "JODI": {"OBS_VALUE": "quantity"}
+  },
+  "source_precedence": ["Comext", "Census", "Japan Customs", "India TradeStat", "EIA-814", "UN Comtrade", "EPDK regulatory"],
+  "aggregate_markets": {
+    "EU27_2020": ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "GR", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]
+  },
+  "reference_importers": {
+    "CN": "largest crude importer; GACC publishes national totals only in this repository, no origin detail",
+    "IN": "India TradeStat (country of consignment) and UN Comtrade",
+    "EU27_2020": "Comext extra-EU imports by origin",
+    "US": "US Census customs and EIA-814 company imports",
+    "JP": "Japan Customs",
+    "KR": "UN Comtrade only",
+    "TR": "EPDK regulatory reports",
+    "SG": "UN Comtrade only",
+    "TH": "not collected",
+    "TW": "not collected",
+    "MY": "UN Comtrade only",
+    "AE": "UN Comtrade not collected for AE; Fujairah storage and blending hub"
+  },
+  "suspect_zero_kbd": 100,
+  "eia_country_aliases": {
+    "ABU DHABI": "AE", "ABU ZABY": "AE", "AJMAN": "AE", "ASH SHARIQAH": "AE", "DUBAYY": "AE", "RA'S AL KHAYMAH": "AE",
+    "BAHAMAS, THE": "BS", "BOLIVIA": "BO", "BRUNEI": "BN", "CHINA, PEOPLE'S REP": "CN", "CHINA, PEOPLES REP": "CN",
+    "CONGO (BRAZZAVILLE)": "CG", "CONGO (KINSHASA)": "CD", "COTE D'IVOIRE": "CI", "COTE D'IVOIRE (IVORY COAST)": "CI",
+    "COTE D'IVOIRE(IVORY COAST)": "CI", "IVORY COAST": "CI", "NETHERLANDS": "NL", "REPUBLIC OF SOUTH SUDAN": "SS",
+    "SYRIA": "SY", "TRINIDAD & TOBAGO": "TT", "TURKEY": "TR", "UNITED KINGDOM": "GB", "VENEZUELA": "VE", "VIETNAM": "VN",
+    "VIRGIN ISLANDS, U.S.": "VI", "YEMEN (SANAA)": "YE"
+  },
+  "eia_unmapped": {
+    "NEUTRAL ZONE": "Saudi-Kuwaiti Partitioned Zone; shared production is not assigned to either country",
+    "FORMER U.S.S.R.": "pre-1992 aggregate; not assigned to Russia"
+  }
+}

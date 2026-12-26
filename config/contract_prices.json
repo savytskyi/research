@@ -1,0 +1,85 @@
+{
+  "primary_source": "ibkr",
+  "max_quote_skew_seconds": 60,
+  "sources": [
+    {
+      "id": "ibkr",
+      "type": "ibkr",
+      "enabled": true,
+      "license_reference": "Account holder's own IBKR market-data subscriptions (TWS/IB Gateway, live account); private, non-redistributed dashboard use. Confirm before sharing the dashboard.",
+      "display_permitted": true,
+      "storage_permitted": true,
+      "derived_permitted": true,
+      "client_id": 63,
+      "reuse_option_quotes_seconds": 45,
+      "max_relative_spread": 0.02,
+      "allow_last_fallback": false,
+      "intraday_days": 2,
+      "live_max_age_seconds": 1800,
+      "max_market_data_lines": 40,
+      "schedule": {"open_interval_minutes": 15, "closed_interval_minutes": 180},
+      "history": {
+        "client_id": 67,
+        "what_to_show": "TRADES",
+        "use_rth": false,
+        "initial_duration": "1 Y",
+        "overlap_sessions": 3,
+        "min_interval_hours": 12,
+        "max_requests_per_run": 50,
+        "backfill_expired": ["CL", "HO", "BZ", "NG", "HG", "GC", "SI", "ZC", "ZW", "ZS", "ZQ", "SR3", "ER3", "SO3"],
+        "_backfill_comment": "HO, BZ and enabled non-oil commodities expired contracts are backfilled under the shared optional budget, oil first: after the core and curve contracts, at most backfill_requests_per_run per run and only within max_requests_per_run, newest month first. A deferred backfill never makes a run partial, so it cannot trigger retries or delay core bars. CL keeps its original backfill.",
+        "budgeted_backfill": ["HO", "BZ", "NG", "HG", "GC", "SI", "ZC", "ZW", "ZS"],
+        "backfill_requests_per_run": 10,
+        "_curve_comment": "Forward curve (pricing/forward_curve.py): CL bars are kept for 37 listed months (M+0..M+36) and BZ for 37 listed months (M+0..M+36; IBKR listed 99 unexpired BZ contracts on 2026-11-16, M+36 = BZF0). The deeper months are requested after core contracts (a new contract's first request is the 1 Y backfill), at most curve_requests_per_run per run, and max_requests_per_run stays at the 50-request pacer window.",
+        "curve_months": {"CL": 37, "BZ": 37},
+        "curve_requests_per_run": 13,
+        "pacing": {"max_requests": 50, "window_seconds": 600, "min_interval_seconds": 3, "violation_backoff_seconds": 75}
+      },
+      "equity_history": {
+        "_comment": "Adjusted daily ETF closes for the WTI vs oil equities comparison only (pricing/equity_history.py, pricing/wti_xop.py).",
+        "client_id": 68,
+        "what_to_show": "ADJUSTED_LAST",
+        "use_rth": true,
+        "duration": "2 Y",
+        "close_delay_minutes": 30,
+        "retry_minutes": 30,
+        "symbols": {
+          "XOP": {"exchange": "SMART", "primary_exchange": "ARCA", "currency": "USD", "name": "SPDR S&P Oil & Gas Exploration & Production ETF"}
+        },
+        "pacing": {"max_requests": 50, "window_seconds": 600, "min_interval_seconds": 3, "violation_backoff_seconds": 75}
+      },
+      "intraday": {
+        "_comment": "15-min front-contract TRADES bars, including the weekly CL and BZ views. The rolling request window bounds new pulls. Stored observations are retained. Uses the history pacer.",
+        "client_id": 69,
+        "products": ["CL", "BZ", "NG", "HG", "GC", "SI", "ZC", "ZW", "ZS"],
+        "bar_size": "15 mins",
+        "max_requests_per_run": 12,
+        "request_timeout_seconds": 60
+      },
+      "wait": {
+        "min_wait_seconds": 3,
+        "quiet_seconds": 2,
+        "timeout_seconds": 15
+      },
+      "products": {
+        "CL": {"months": 12},
+        "MCL": {"months": 6},
+        "HO": {"months": 6},
+        "RB": {"months": 6},
+        "BZ": {"months": 6},
+        "NG": {"months": 3, "history_only": true, "enabled": true},
+        "HG": {"months": 3, "history_only": true, "enabled": true},
+        "GC": {"months": 3, "history_only": true, "enabled": true},
+        "SI": {"months": 3, "history_only": true, "enabled": true},
+        "ZC": {"months": 5, "history_only": true, "enabled": true},
+        "ZW": {"months": 5, "history_only": true, "enabled": true},
+        "ZS": {"months": 5, "history_only": true, "enabled": true},
+        "ZQ": {"months": 12, "history_only": true},
+        "SR3": {"months": 9, "history_only": true},
+        "ER3": {"months": 12, "history_only": true},
+        "SO3": {"months": 9, "history_only": true}
+      }
+    }
+  ],
+  "note": "IBKR futures are collected on the TWS host by ibkr_sync.py run (sync_options.py --job futures --if-due, cadence in schedule) and imported on the dashboard host over wire schema 2 (IBKR_SYNC.md); a host with TWS can also run sync_options.py --job futures directly (fast tier). Export sources use snapshot_file and the same schema. See FUTURES_PRICING.md."
+}

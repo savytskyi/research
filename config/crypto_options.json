@@ -1,0 +1,10 @@
+{
+  "enabled": true,
+  "assets": ["BTC", "ETH"],
+  "linear_usdc": true,
+  "live_trades": true,
+  "ticker_samples_per_chain": 2,
+  "initial_trade_minutes": 15,
+  "automatic_archive_days": 7,
+  "archive_pages_per_run": 3
+}

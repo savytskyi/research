@@ -1,0 +1,89 @@
+{
+  "302": {
+    "releases": {
+      "2026-09-30": {
+        "date": "2026-10-28",
+        "session": "after_market",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+        "timing_source": "https://news.microsoft.com/source/2026/10/07/microsoft-announces-quarterly-earnings-release-date-69/"
+      },
+      "2026-06-30": {
+        "date": "2026-07-29",
+        "session": "after_market",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q4/press-release-webcast",
+        "timing_source": "https://news.microsoft.com/source/2026/07/08/microsoft-announces-quarterly-earnings-release-date-68/"
+      },
+      "2026-03-31": {
+        "date": "2026-04-29",
+        "session": "after_market",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q3/press-release-webcast",
+        "timing_source": "https://news.microsoft.com/source/2026/04/08/microsoft-announces-quarterly-earnings-release-date-67/"
+      },
+      "2025-12-31": {
+        "date": "2026-01-28",
+        "session": "after_market",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q2/press-release-webcast",
+        "timing_source": "https://news.microsoft.com/source/2026/01/07/microsoft-announces-quarterly-earnings-release-date-66/"
+      },
+      "2025-09-30": {
+        "date": "2025-10-29",
+        "session": "after_market",
+        "source": "https://www.microsoft.com/en-us/investor/earnings/fy-2026-q1/press-release-webcast",
+        "timing_source": "https://news.microsoft.com/source/2025/10/08/microsoft-announces-quarterly-earnings-release-date-65/"
+      }
+    }
+  },
+  "301": {
+    "releases": {
+      "2026-09-26": {
+        "date": "2026-11-02",
+        "source": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+        "session": "after_market",
+        "timing_source": "https://www.kitco.com/news/off-the-wire/2026-11-02/sp-500-ends-down-apple-dips-ahead-quarterly-report"
+      },
+      "2026-06-27": {
+        "date": "2026-07-30",
+        "source": "https://www.apple.com/newsroom/2026/07/apple-reports-third-quarter-results/"
+      },
+      "2026-03-28": {
+        "date": "2026-04-30",
+        "source": "https://www.apple.com/newsroom/2026/04/apple-reports-second-quarter-results/"
+      }
+    }
+  },
+  "us-acn": {
+    "upcoming": {
+      "date": "2026-12-17",
+      "session": "before_market",
+      "source": "https://newsroom.accenture.com/news/2026/accenture-to-announce-first-quarter-fiscal-2027-results"
+    },
+    "releases": {
+      "2026-08-31": {
+        "date": "2026-10-01",
+        "session": "before_market",
+        "source": "https://newsroom.accenture.com/news/2026/accenture-reports-fourth-quarter-and-full-year-fiscal-2026-results",
+        "timing_source": "https://newsroom.accenture.com/news/2026/accenture-to-announce-fourth-quarter-and-full-year-fiscal-2026-results"
+      }
+    }
+  },
+  "ibkr-9939": {
+    "upcoming": {
+      "date": "2026-12-17",
+      "source": "https://investors.micron.com/news/press-release/2026/Micron-Technology-to-Report-Fiscal-First-Quarter-Results-on-December-17-2026/default.aspx"
+    }
+  },
+  "ibkr-272800": {
+    "upcoming": {
+      "date": "2026-12-14",
+      "session": "after_market",
+      "source": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/"
+    }
+  },
+  "us-nke": {
+    "upcoming": {
+      "date": "2026-12-17",
+      "session": "after_market",
+      "source": "https://investors.nike.com/news-events/press-releases/detail/580/nike-inc-announces-second-quarter-fiscal-2027-earnings-and-conference-call"
+    }
+  }
+}

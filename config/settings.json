@@ -1,0 +1,21 @@
+{
+  "jodi_start_year": 2002,
+  "jodi_revision_years": 2,
+  "eia_revision_days": 70,
+  "jodi_min_coverage_ratio": 0.9,
+  "jodi_min_volume_coverage_ratio": 0.97,
+  "request_timeout_seconds": 90,
+  "important_countries": {
+    "SA": "Saudi Arabia",
+    "RU": "Russia",
+    "US": "United States",
+    "CN": "China",
+    "IN": "India",
+    "AE": "United Arab Emirates",
+    "IQ": "Iraq",
+    "IR": "Iran",
+    "CA": "Canada",
+    "BR": "Brazil",
+    "NO": "Norway"
+  }
+}

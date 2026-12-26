@@ -1,0 +1,830 @@
+{
+  "methodology_id": "ais_activity_v1",
+  "experimental": true,
+  "zones_file": "config/gfw_zones.json",
+  "regions": [
+    {
+      "id": "ru_primorsk",
+      "name": "Primorsk",
+      "terminal_zone": "primorsk_port_area",
+      "anchorage_zone": "primorsk_approaches",
+      "bounding_box": [
+        [
+          60.160000000000004,
+          28.419999999999998
+        ],
+        [
+          60.52,
+          29.02
+        ]
+      ],
+      "note": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "portwatch_id": "port1020",
+      "cargo_context": "crude_and_products",
+      "country": "RUS"
+    },
+    {
+      "id": "ru_ust_luga",
+      "name": "Ust-Luga",
+      "terminal_zone": "ust_luga_port_area",
+      "anchorage_zone": "ust_luga_approaches",
+      "bounding_box": [
+        [
+          59.51,
+          28.099999999999998
+        ],
+        [
+          59.87,
+          28.7
+        ]
+      ],
+      "note": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "portwatch_id": "port1095",
+      "cargo_context": "crude_and_products",
+      "country": "RUS"
+    },
+    {
+      "id": "ru_novorossiysk",
+      "name": "Novorossiysk / Sheskharis",
+      "terminal_zone": "novorossiysk_port_area",
+      "anchorage_zone": "novorossiysk_approaches",
+      "bounding_box": [
+        [
+          44.52,
+          37.53
+        ],
+        [
+          44.88,
+          38.129999999999995
+        ]
+      ],
+      "note": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. CPC offshore terminal and Kazakhstan-origin crude must not be attributed to Russia; port aggregate cannot isolate Sheskharis cargo.",
+      "portwatch_id": "port833",
+      "cargo_context": "mixed_origin_crude_and_products",
+      "country": "RUS"
+    },
+    {
+      "id": "ru_kozmino",
+      "name": "Kozmino",
+      "terminal_zone": "kozmino_port_area",
+      "anchorage_zone": "kozmino_approaches",
+      "bounding_box": [
+        [
+          42.54,
+          132.72
+        ],
+        [
+          42.9,
+          133.32000000000002
+        ]
+      ],
+      "note": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. No verified Kozmino-specific PortWatch ID; Vostochnyy is not substituted.",
+      "portwatch_id": null,
+      "cargo_context": "crude",
+      "country": "RUS"
+    },
+    {
+      "id": "ru_murmansk",
+      "name": "Murmansk",
+      "terminal_zone": "murmansk_port_area",
+      "anchorage_zone": "murmansk_approaches",
+      "bounding_box": [
+        [
+          68.8,
+          32.75
+        ],
+        [
+          69.16000000000001,
+          33.349999999999994
+        ]
+      ],
+      "note": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "portwatch_id": "port779",
+      "cargo_context": "mixed_port_and_transshipment",
+      "country": "RUS"
+    },
+    {
+      "id": "ru_vysotsk",
+      "name": "Vysotsk",
+      "terminal_zone": "vysotsk_port_area",
+      "anchorage_zone": "vysotsk_approaches",
+      "bounding_box": [
+        [
+          60.44,
+          28.27
+        ],
+        [
+          60.8,
+          28.87
+        ]
+      ],
+      "note": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "portwatch_id": "port378",
+      "cargo_context": "products",
+      "country": "RUS"
+    },
+    {
+      "id": "ru_tuapse",
+      "name": "Tuapse",
+      "terminal_zone": "tuapse_port_area",
+      "anchorage_zone": "tuapse_approaches",
+      "bounding_box": [
+        [
+          43.92,
+          38.77
+        ],
+        [
+          44.28,
+          39.37
+        ]
+      ],
+      "note": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "portwatch_id": "port1326",
+      "cargo_context": "crude_and_products",
+      "country": "RUS"
+    }
+  ],
+  "max_gap_seconds": 900,
+  "minimum_dwell_seconds": 300,
+  "maximum_berth_speed_knots": 1.0,
+  "static_max_age_seconds": 86400,
+  "draught_max_age_seconds": 21600,
+  "presence_max_age_seconds": 900,
+  "route_corridors": [],
+  "confirmed_movements_file": "data/raw/russian_seaborne/confirmed_movements.json",
+  "source_permissions": {
+    "aisstream": {
+      "enabled": false,
+      "storage_allowed": false,
+      "redistribution_allowed": false,
+      "rights_reference": "https://aisstream.io/documentation",
+      "reason": "The operator must document access, retention and display permissions before collection."
+    },
+    "dma": {
+      "enabled": false,
+      "storage_allowed": false,
+      "redistribution_allowed": false,
+      "rights_reference": "",
+      "reason": "Danish coverage only; open-data access documented, precise archive reuse terms need verification."
+    },
+    "noaa": {
+      "enabled": true,
+      "storage_allowed": true,
+      "redistribution_allowed": true,
+      "rights_reference": "https://coast.noaa.gov/data/marinecadastre/ais/faq.pdf",
+      "reason": "Historical US coastal/ocean planning research; attributed derived products permitted. Do not resell raw AIS or use for enforcement. No Yanbu coverage."
+    },
+    "local_receiver": {
+      "enabled": false,
+      "storage_allowed": false,
+      "redistribution_allowed": false,
+      "rights_reference": "",
+      "reason": "Operator must document collection, storage and derived-display rights before importing."
+    },
+    "digitraffic": {
+      "enabled": true,
+      "storage_allowed": true,
+      "redistribution_allowed": true,
+      "rights_reference": "https://www.digitraffic.fi/en/terms-of-service/",
+      "reason": "Fintraffic / Digitraffic, CC BY 4.0. Modified: normalized, geographically selected, and classified AIS evidence. Latest positions in Finnish receiver coverage; Russian port coverage is opportunistic and incomplete. No warranty of accuracy or continuity.",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "kystverket": {
+      "enabled": true,
+      "storage_allowed": true,
+      "redistribution_allowed": true,
+      "rights_reference": "https://developer.barentswatch.no/docs/intro/",
+      "reason": "Kystverket / BarentsWatch, NLOD attribution. Selected-MMSI Norwegian transit context only; incomplete reception and unverified identity link."
+    }
+  },
+  "sanctions": {
+    "uk": {
+      "enabled": true,
+      "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+      "rights_reference": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    "ofac": {
+      "enabled": true,
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/download/sdn.xml",
+      "rights_reference": "https://www.copyright.gov/history/copyright-exhibit/lifecycle/"
+    },
+    "eu": {
+      "enabled": false,
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014R0833",
+      "rights_reference": "https://eur-lex.europa.eu/content/legal-notice/legal-notice.html",
+      "reason": "Annex XLII HTML extraction and official-file import implemented. Live EUR-Lex retrieval returned HTTP 202 / verification page; automatic parser validation against a current full annex remains unavailable. Financial asset-freeze list is insufficient."
+    }
+  },
+  "zone_snapshots": {
+    "primorsk_port_area": {
+      "id": "primorsk_port_area",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.65,
+              60.30500000000001
+            ],
+            [
+              28.79,
+              60.30500000000001
+            ],
+            [
+              28.79,
+              60.375
+            ],
+            [
+              28.65,
+              60.375
+            ],
+            [
+              28.65,
+              60.30500000000001
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "primorsk_approaches": {
+      "id": "primorsk_approaches",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.57,
+              60.260000000000005
+            ],
+            [
+              28.869999999999997,
+              60.260000000000005
+            ],
+            [
+              28.869999999999997,
+              60.42
+            ],
+            [
+              28.57,
+              60.42
+            ],
+            [
+              28.57,
+              60.260000000000005
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "ust_luga_port_area": {
+      "id": "ust_luga_port_area",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.33,
+              59.655
+            ],
+            [
+              28.47,
+              59.655
+            ],
+            [
+              28.47,
+              59.724999999999994
+            ],
+            [
+              28.33,
+              59.724999999999994
+            ],
+            [
+              28.33,
+              59.655
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "ust_luga_approaches": {
+      "id": "ust_luga_approaches",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.25,
+              59.61
+            ],
+            [
+              28.549999999999997,
+              59.61
+            ],
+            [
+              28.549999999999997,
+              59.769999999999996
+            ],
+            [
+              28.25,
+              59.769999999999996
+            ],
+            [
+              28.25,
+              59.61
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "novorossiysk_port_area": {
+      "id": "novorossiysk_port_area",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37.76,
+              44.665000000000006
+            ],
+            [
+              37.9,
+              44.665000000000006
+            ],
+            [
+              37.9,
+              44.735
+            ],
+            [
+              37.76,
+              44.735
+            ],
+            [
+              37.76,
+              44.665000000000006
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. CPC offshore terminal and Kazakhstan-origin crude must not be attributed to Russia; port aggregate cannot isolate Sheskharis cargo.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "novorossiysk_approaches": {
+      "id": "novorossiysk_approaches",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37.68,
+              44.620000000000005
+            ],
+            [
+              37.98,
+              44.620000000000005
+            ],
+            [
+              37.98,
+              44.78
+            ],
+            [
+              37.68,
+              44.78
+            ],
+            [
+              37.68,
+              44.620000000000005
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. CPC offshore terminal and Kazakhstan-origin crude must not be attributed to Russia; port aggregate cannot isolate Sheskharis cargo.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "kozmino_port_area": {
+      "id": "kozmino_port_area",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              132.95000000000002,
+              42.685
+            ],
+            [
+              133.09,
+              42.685
+            ],
+            [
+              133.09,
+              42.754999999999995
+            ],
+            [
+              132.95000000000002,
+              42.754999999999995
+            ],
+            [
+              132.95000000000002,
+              42.685
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. No verified Kozmino-specific PortWatch ID; Vostochnyy is not substituted.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "kozmino_approaches": {
+      "id": "kozmino_approaches",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              132.87,
+              42.64
+            ],
+            [
+              133.17000000000002,
+              42.64
+            ],
+            [
+              133.17000000000002,
+              42.8
+            ],
+            [
+              132.87,
+              42.8
+            ],
+            [
+              132.87,
+              42.64
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading. No verified Kozmino-specific PortWatch ID; Vostochnyy is not substituted.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "murmansk_port_area": {
+      "id": "murmansk_port_area",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.98,
+              68.94500000000001
+            ],
+            [
+              33.12,
+              68.94500000000001
+            ],
+            [
+              33.12,
+              69.015
+            ],
+            [
+              32.98,
+              69.015
+            ],
+            [
+              32.98,
+              68.94500000000001
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "murmansk_approaches": {
+      "id": "murmansk_approaches",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.9,
+              68.9
+            ],
+            [
+              33.199999999999996,
+              68.9
+            ],
+            [
+              33.199999999999996,
+              69.06
+            ],
+            [
+              32.9,
+              69.06
+            ],
+            [
+              32.9,
+              68.9
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "vysotsk_port_area": {
+      "id": "vysotsk_port_area",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.5,
+              60.585
+            ],
+            [
+              28.64,
+              60.585
+            ],
+            [
+              28.64,
+              60.654999999999994
+            ],
+            [
+              28.5,
+              60.654999999999994
+            ],
+            [
+              28.5,
+              60.585
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "vysotsk_approaches": {
+      "id": "vysotsk_approaches",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.42,
+              60.54
+            ],
+            [
+              28.72,
+              60.54
+            ],
+            [
+              28.72,
+              60.699999999999996
+            ],
+            [
+              28.42,
+              60.699999999999996
+            ],
+            [
+              28.42,
+              60.54
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "tuapse_port_area": {
+      "id": "tuapse_port_area",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.0,
+              44.065000000000005
+            ],
+            [
+              39.14,
+              44.065000000000005
+            ],
+            [
+              39.14,
+              44.135
+            ],
+            [
+              39.0,
+              44.135
+            ],
+            [
+              39.0,
+              44.065000000000005
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    },
+    "tuapse_approaches": {
+      "id": "tuapse_approaches",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.92,
+              44.02
+            ],
+            [
+              39.22,
+              44.02
+            ],
+            [
+              39.22,
+              44.18
+            ],
+            [
+              38.92,
+              44.18
+            ],
+            [
+              38.92,
+              44.02
+            ]
+          ]
+        ]
+      },
+      "geometry_method": "Analyst port-area rectangle; not surveyed berth boundaries. Geofence exits are apparent movements, not independently confirmed port departures or oil loading.",
+      "references": [
+        {
+          "url": "https://portwatch.imf.org/",
+          "purpose": "Existing port catalog context; rectangle coordinates are analyst selections, not official port limits."
+        }
+      ]
+    }
+  },
+  "digitraffic": {
+    "enabled": true,
+    "minimum_poll_seconds": 60,
+    "overlap_seconds": 3600,
+    "initial_lookback_seconds": 86400,
+    "metadata_lookback_seconds": 86400,
+    "max_response_bytes": 10000000
+  },
+  "source_review": {
+    "digitraffic": {
+      "status": "implemented",
+      "coverage": "Finnish terrestrial AIS and opportunistic eastern Gulf of Finland reception. No Black Sea, Arctic or Pacific coverage.",
+      "history": "Latest records only; local retained snapshots from first poll, not a historical track API.",
+      "automation": "Public documented REST/MQTT APIs; gzip required, identify client, rate limits apply.",
+      "license": "CC BY 4.0",
+      "url": "https://www.digitraffic.fi/en/marine-traffic/"
+    },
+    "dma": {
+      "status": "not_integrated",
+      "coverage": "Danish waters and Baltic exit corridors, not Russian port departures.",
+      "history": "Public CSV ZIP archives; provider policy retains real-time data up to 24 months and older open archives for a limited period. Exact accessible bounds unverified: archive host timed out on review.",
+      "automation": "Download access documented. Archive-specific reuse licence and stable automation contract not verified; no bulk downloader enabled.",
+      "license": "Precise archive licence unverified",
+      "url": "https://www.dma.dk/safety-at-sea/navigational-information/ais-data"
+    },
+    "kystverket": {
+      "status": "implemented_credentials_required",
+      "coverage": "Norwegian EEZ, Svalbard and Jan Mayen; transit context, not Murmansk loading observations.",
+      "history": "BarentsWatch open API no older than 14 days; multi-year history separately in Kystdatahuset.",
+      "automation": "Sequential OAuth track adapter implemented; BARENTSWATCH_CLIENT_ID and BARENTSWATCH_CLIENT_SECRET absent on live environment check. Five one-day windows per hourly run, overlap and per-vessel resumable cursors. No account creation or live track validation performed.",
+      "license": "NLOD; credit Kystverket",
+      "url": "https://developer.barentswatch.no/docs/AIS/live-ais-api/"
+    },
+    "crea": {
+      "status": "not_integrated",
+      "coverage": "Russian seaborne fossil-fuel estimates, including multiple vessels/trades.",
+      "history": "Published tracker methodology includes 2022 onward revisions; current API history bounds unverified.",
+      "automation": "Current methodology verified as Kpler-derived. The official archived R repository points to a main repository that returned 404 on 2026-10-13. No verified current bulk API contract or shipment redistribution permission; collector remains disabled.",
+      "license": "Underlying Kpler-derived shipment reuse rights unverified",
+      "url": "https://www.russiafossiltracker.com/methodology/"
+    },
+    "equasis": {
+      "status": "automation_prohibited",
+      "coverage": "Global vessel safety / identity registry; no cargo loading confirmation.",
+      "history": "Historical availability not verified",
+      "automation": "Official FAQ forbids bulk downloads and automated extraction; manual research only.",
+      "license": "Provider-owned data, restricted extraction",
+      "url": "https://www.equasis.org/EquasisWeb/Static/MOA/FAQ/faq.html"
+    },
+    "uk_ofac": {
+      "status": "implemented",
+      "coverage": "Exact valid IMO matches; UK and OFAC live lists. EU full-annex HTML import supported separately; no EU snapshot currently retained.",
+      "history": "Retained retrieval snapshots, not reconstructed designation history.",
+      "automation": "Official machine-readable list downloads; daily refresh and last-good retention.",
+      "license": "UK OGL / US federal public information",
+      "url": "https://ofac.treasury.gov/sanctions-list-service"
+    },
+    "imo_gisis": {
+      "status": "manual_registry_context",
+      "coverage": "Global IMO ship and company particulars; identity context, not loading evidence.",
+      "history": "Historical particulars may exist; accessible bounds and bulk licence unverified.",
+      "automation": "Public modules require an IMO web account. No verified permitted bulk extraction contract; automated enrichment disabled.",
+      "license": "Bulk reuse rights unverified",
+      "url": "https://www.imo.org/en/knowledgecentre/pages/findinformation.aspx"
+    },
+    "gfw": {
+      "status": "implemented",
+      "coverage": "Seven analyst-selected Russian port/approach areas; delayed AIS and incomplete vessel type coverage. Not complete Russian exports.",
+      "history": "Existing resumable per-region/product windows. Current coverage is reported by the GFW shipping dashboard; new areas backfill incrementally.",
+      "automation": "Existing authorized noncommercial API and token. Live Tuapse presence window committed on 2026-10-13 with an empty completed response; completion does not prove zero activity. Routine collection materializes one regional ledger at a time and retains untouched immutable partitions.",
+      "license": "Existing GFW CC BY-NC 4.0 usage scope",
+      "url": "https://globalfishingwatch.org/our-apis/"
+    },
+    "eu": {
+      "status": "implemented_official_file_import_live_unavailable",
+      "coverage": "Exact valid IMO matches against imported full English consolidated Annex XLII; does not reconstruct historical designation status.",
+      "history": "Versioned retrieval snapshots, available only after an official document is supplied.",
+      "automation": "Conservative HTML table parser and --eu-annex-html / --eu-source-url import. No challenge bypass or amendment merging. Live EUR-Lex returned verification response on 2026-10-13.",
+      "license": "EU legal-document reuse; source attribution",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02014R0833"
+    }
+  },
+  "reviewed_on": "2026-10-13",
+  "kystverket": {
+    "enabled": true,
+    "minimum_poll_seconds": 3600,
+    "max_requests": 5,
+    "initial_lookback_days": 14,
+    "overlap_seconds": 300,
+    "max_response_bytes": 10000000,
+    "mmsis": []
+  }
+}

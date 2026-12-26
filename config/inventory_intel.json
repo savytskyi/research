@@ -1,0 +1,790 @@
+{
+  "_comment": "Inventory Intelligence (INVENTORY_INTELLIGENCE.md). Metrics are read from stored observations only: EIA weekly series from the energy catalog, OECD commercial stocks from archived STEO releases. A scope label names what a series measures; series with different scopes are never compared as equivalent. definition_breaks lists dates from which a series' definition changed; seasonal history never spans a break.",
+  "seasonal": {
+    "windows": [5, 10, 15],
+    "default_window": 5,
+    "range_years": 5,
+    "align_tolerance_days": 3,
+    "percentile_neighbour_weeks": 2,
+    "change_sample_min": {"weekly": 15, "monthly": 12},
+    "quantile_min_years": 8,
+    "trend_periods": {"weekly": 4, "monthly": 3}
+  },
+  "thresholds": {
+    "unusual_z": 1.5,
+    "extreme_z": 2.5,
+    "directional_z": 1.0,
+    "level_low_pct": 20,
+    "level_high_pct": 80
+  },
+  "metrics": [
+    {"id": "crude", "label": "US commercial crude", "group": "crude", "source": "EIA", "source_series_id": "WCESTUS1",
+     "scope": "US commercial crude oil, excluding SPR", "wpsr_metric": "crude_inventories", "link": "/eia/crude-stocks", "tightness": true,
+     "why": "The headline WPSR number. Draws against the same-season norm point to a tighter domestic crude balance; builds to a looser one."},
+    {"id": "cushing", "label": "Cushing crude", "group": "crude", "source": "EIA", "source_series_id": "W_EPC0_SAX_YCUOK_MBBL",
+     "scope": "Crude stocks at Cushing, Oklahoma (a subset of US commercial crude, not additive to it)", "wpsr_metric": "cushing_inventories", "link": "/eia/cushing", "tightness": true,
+     "why": "Cushing is the delivery point of the NYMEX WTI contract. Its stocks are the barrels that physically settle expiring futures, so low or falling Cushing stocks pressure prompt WTI spreads toward backwardation, and high stocks toward contango, more directly than national totals."},
+    {"id": "gasoline", "label": "US total motor gasoline", "group": "products", "source": "EIA", "source_series_id": "WGTSTUS1",
+     "scope": "US total motor gasoline stocks (finished gasoline and blending components)", "wpsr_metric": "gasoline_inventories", "link": "/eia/gasoline", "tightness": true,
+     "why": "Gasoline stocks reflect refinery output against road-fuel demand. They drive RBOB cracks and refinery margins, which feed back into crude demand through runs."},
+    {"id": "distillate", "label": "US distillate fuel oil", "group": "products", "source": "EIA", "source_series_id": "WDISTUS1",
+     "scope": "US distillate fuel oil stocks (diesel and heating oil, all sulfur grades)", "wpsr_metric": "distillate_inventories", "link": "/eia/distillates", "tightness": true,
+     "why": "Distillate stocks reflect diesel and heating-oil balance, including exports. They drive ULSD cracks and are the product most sensitive to freight, industry and winter demand."},
+    {"id": "jet", "label": "US kerosene-type jet fuel", "group": "products", "source": "EIA", "source_series_id": "WKJSTUS1",
+     "scope": "US kerosene-type jet fuel stocks", "wpsr_metric": null, "link": "/eia/jet-fuel", "tightness": false,
+     "why": "A smaller product pool; shown for context, not counted in the tightness panel."},
+    {"id": "crude_cover", "label": "Crude oil", "group": "cover", "source": "EIA", "source_series_id": "W_EPC0_VSD_NUS_DAYS",
+     "scope": "US commercial crude excluding SPR", "tightness": false, "why": "Weekly EIA days of supply for this stock category."},
+    {"id": "gasoline_cover", "label": "Gasoline", "group": "cover", "source": "EIA", "source_series_id": "W_EPM0_VSD_NUS_DAYS",
+     "scope": "US total motor gasoline", "tightness": false, "why": "Weekly EIA days of supply for this stock category."},
+    {"id": "distillate_cover", "label": "Distillate fuel oil", "group": "cover", "source": "EIA", "source_series_id": "W_EPD0_VSD_NUS_DAYS",
+     "scope": "US distillate fuel oil", "tightness": false, "why": "Weekly EIA days of supply for this stock category."},
+    {"id": "jet_cover", "label": "Kerosene-type jet fuel", "group": "cover", "source": "EIA", "source_series_id": "W_EPJK_VSD_NUS_DAYS",
+     "scope": "US kerosene-type jet fuel", "tightness": false, "why": "Weekly EIA days of supply for this stock category."},
+    {"id": "propane_cover", "label": "Propane / propylene", "group": "cover", "source": "EIA", "source_series_id": "W_EPLLPZ_VSD_NUS_DAYS",
+     "scope": "US propane and propylene", "tightness": false, "why": "Weekly EIA days of supply for this stock category."},
+    {"id": "spr", "label": "US Strategic Petroleum Reserve", "group": "strategic", "source": "EIA", "source_series_id": "WCSSTUS1",
+     "scope": "Government-owned crude in the SPR; not commercial stocks", "wpsr_metric": null, "link": "/eia/spr", "tightness": false,
+     "why": "SPR changes are policy decisions (sales, exchanges, refills). They move barrels into or out of the commercial system but are not a market signal of supply and demand, so they are kept apart from commercial stocks and never added to them here."},
+    {"id": "oecd", "label": "OECD commercial crude and other liquids", "group": "oecd", "source": "STEO", "steo_series": "pasc_oecd_t3",
+     "scope": "OECD end-of-period commercial crude oil and other liquids inventories, as reported history in EIA STEO table 3a", "link": "/eia/global-balance", "tightness": true,
+     "stale_after_days": 120,
+     "why": "The broadest measured commercial stock pool in stored data. It moves slowly and is reported with a lag of one to three months, so it describes the regime rather than the latest week."}
+  ],
+  "unavailable": [
+    {"id": "global", "label": "Global (world) inventories",
+     "reason": "No stored source measures a world stock level. STEO publishes a world implied stock change (supply minus consumption), which is a balance estimate, not an observed inventory. JODI country stocks have uneven coverage and definitions and are not summed into a world total. The section \"World oil stocks: building or drawing?\" splits that implied change into observed OECD stocks and the unobserved remainder (GLOBAL_STOCK_CHANGE.md)."}
+  ],
+  "flows": [
+    {"id": "utilization", "label": "Refinery utilization", "source_series_id": "WPULEUS3", "unit_kind": "percent", "link": "/eia/refinery-inputs",
+     "effect": "Higher runs draw crude stocks and build products; lower runs do the reverse."},
+    {"id": "crude_inputs", "label": "Refiner net crude input", "source_series_id": "WCRRIUS2", "unit_kind": "rate", "link": "/eia/refinery-inputs",
+     "effect": "Crude consumed by refineries; the main weekly crude outflow."},
+    {"id": "production", "label": "Crude production", "source_series_id": "WCRFPUS2", "unit_kind": "rate", "link": "/eia/production",
+     "effect": "Weekly field production is a model-based estimate, rounded and re-benchmarked to monthly survey data."},
+    {"id": "imports", "label": "Crude imports", "source_series_id": "WCRIMUS2", "unit_kind": "rate", "link": "/eia/imports",
+     "effect": "Imports add to US crude stocks; weekly figures are volatile with tanker timing."},
+    {"id": "exports", "label": "Crude exports", "source_series_id": "WCREXUS2", "unit_kind": "rate", "link": "/eia/imports",
+     "effect": "Exports remove barrels from US stocks; weekly figures are volatile with tanker timing."},
+    {"id": "gasoline_demand", "label": "Gasoline product supplied", "source_series_id": "WGFUPUS2", "unit_kind": "rate", "link": "/eia/supply-demand",
+     "effect": "Implied demand: disappearance from primary stocks, not retail sales."},
+    {"id": "distillate_demand", "label": "Distillate product supplied", "source_series_id": "WDIUPUS2", "unit_kind": "rate", "link": "/eia/supply-demand",
+     "effect": "Implied demand: disappearance from primary stocks, not end use."},
+    {"id": "jet_demand", "label": "Jet fuel product supplied", "source_series_id": "WKJUPUS2", "unit_kind": "rate", "link": "/eia/supply-demand",
+     "effect": "Implied demand: disappearance from primary stocks."}
+  ],
+  "crude_balance": {
+    "_comment": "Weekly flow identity checked against total crude stocks including the SPR, because flows do not distinguish commercial from strategic barrels. The residual collects EIA's adjustment, transfers to crude supply and rounding.",
+    "total_stocks_series_id": "WCRSTUS1",
+    "inflows": ["production", "imports"],
+    "outflows": ["exports", "crude_inputs"]
+  },
+  "us_detail": {
+    "_comment": "US petroleum inventory detail on Market Pulse (seasonal charts, INVENTORY_INTELLIGENCE.md). Each chart is a sum (and difference) of stored EIA weekly ending-stock series for the same week ending; a week missing any component is left out, never filled. includes_spr marks series that already hold SPR barrels: a chart's net SPR count must be 0 or 1, so the SPR is never counted twice.",
+    "series": {
+      "crude": {"id": "WCESTUS1", "label": "Commercial crude (excl. SPR)", "includes_spr": false},
+      "spr": {"id": "WCSSTUS1", "label": "SPR crude", "includes_spr": true},
+      "crude_total": {"id": "WCRSTUS1", "label": "Crude incl. SPR", "includes_spr": true},
+      "gasoline": {"id": "WGTSTUS1", "label": "Total motor gasoline", "includes_spr": false},
+      "distillate": {"id": "WDISTUS1", "label": "Distillate fuel oil", "includes_spr": false},
+      "jet": {"id": "WKJSTUS1", "label": "Kerosene-type jet fuel", "includes_spr": false},
+      "petroleum_total": {"id": "WTTSTUS1", "label": "Crude oil and petroleum products incl. SPR", "includes_spr": true}
+    },
+    "_history_comment": "Every chart carries one line per calendar year from history_first_year (null: the first stored week) so the page can overlay 5, 10 or all prior years; which lines are drawn is a display choice. The average, range and percentile always use the average_years calendar years before the latest week, whatever is drawn.",
+    "history_first_year": null,
+    "average_years": 5,
+    "total_petroleum": {"_comment": "Total petroleum charts must be the EIA aggregate (WTTSTUS1), optionally minus the SPR, never a sum of product categories (that would be Big Four or an overlapping partial total).", "aggregate": "petroleum_total", "spr": "spr"},
+    "middle_distillates": {"_comment": "Jet fuel, distillate and their sum: only the EIA kerosene-type jet fuel and distillate fuel oil totals, each at most once (the categories do not overlap). Never a broader aviation, kerosene or sulfur-grade subtotal.", "allowed": {"jet": "WKJSTUS1", "distillate": "WDISTUS1"}},
+    "charts": [
+      {"id": "big4_incl_spr", "group": "big_four", "title": "Crude Oil, Gasoline, Distillate and Jet Fuel Stocks Including SPR", "add": ["crude", "spr", "gasoline", "distillate", "jet"]},
+      {"id": "big4_ex_spr", "group": "big_four", "title": "Crude Oil, Gasoline, Distillate and Jet Fuel Stocks Excluding SPR", "add": ["crude", "gasoline", "distillate", "jet"]},
+      {"id": "crude_incl_spr", "group": "seasonal", "title": "US Crude Oil Inventories (Including SPR)", "add": ["crude_total"]},
+      {"id": "crude", "group": "seasonal", "title": "US Commercial Crude Inventories (Excluding SPR)", "add": ["crude"]},
+      {"id": "gasoline", "group": "seasonal", "title": "US Gasoline Inventories", "add": ["gasoline"]},
+      {"id": "jet", "group": "middle_distillates", "title": "U.S. Kerosene-Type Jet Fuel Inventories", "add": ["jet"], "note": "EIA WPSR Table 4 \"Kerosene-Type Jet Fuel\" ending stocks (WKJSTUS1). Naphtha-type jet fuel and non-jet kerosene are not included (EIA reports them in other oils)."},
+      {"id": "distillate", "group": "middle_distillates", "title": "U.S. Distillate Fuel Oil Inventories", "add": ["distillate"], "note": "EIA WPSR Table 4 \"Distillate Fuel Oil\" ending stocks (WDISTUS1): diesel and heating oil of every sulfur grade (0–15 ppm, 15–500 ppm, over 500 ppm; WD0ST_NUS_1 + WD1ST_NUS_1 + WDGSTUS1 equals WDISTUS1 within 1 kb rounding). Jet fuel and kerosene are separate EIA categories, not part of distillate."},
+      {"id": "distillate_jet", "group": "middle_distillates", "title": "U.S. Distillate and Jet Fuel Inventories", "add": ["distillate", "jet"], "note": "EIA publishes no combined series; derived as WDISTUS1 + WKJSTUS1 for the same week ending. The two EIA categories do not overlap, so no barrel is counted twice."},
+      {"id": "petroleum_ex_spr", "group": "total_petroleum", "title": "U.S. Total Petroleum Inventories Excluding SPR (crude oil + all petroleum products)", "add": ["petroleum_total"], "subtract": ["spr"], "note": "EIA Table 1 \"Total Stocks (Excluding SPR)\": crude oil and every petroleum product (motor gasoline, fuel ethanol, jet fuel, distillate, residual fuel, propane/propylene, other oils, unfinished oils). EIA publishes it as WTESTUS1, which is not collected; it is derived as WTTSTUS1 − WCSSTUS1 for the same week, EIA's own identity (equal to WTESTUS1 in every week since 2000, checked 2026-11-08)."},
+      {"id": "petroleum_incl_spr", "group": "total_petroleum", "title": "U.S. Total Petroleum Inventories Including SPR (crude oil + all petroleum products)", "add": ["petroleum_total"], "note": "EIA Table 1 \"Total Stocks (Including SPR)\": the official aggregate WTTSTUS1, crude oil (commercial and SPR) plus every petroleum product. Not summed from components."}
+    ]
+  },
+  "wti_big_four": {
+    "_comment": "WTI price vs U.S. Big Four inventories on Market Pulse (inventory_intel/wti_big_four.py). Monthly: last RWTC spot session of each completed month paired with the newest Big Four week released by that session's 14:30 ET settlement; ln(price) = a + b * stocks (billion bbl), fitted per chart.",
+    "start_month": "2015-01",
+    "charts": ["big4_incl_spr", "big4_ex_spr"],
+    "outlier_z": 2.5,
+    "_comment_realtime": "Look-ahead-free comparisons: month i is compared with the fit on months before it once at least realtime_min_months (3 years) precede it. The latest residual's percentile among those real-time residuals is shown only while the autocorrelation-adjusted effective sample size is at least percentile_min_effective_n.",
+    "realtime_min_months": 36,
+    "percentile_min_effective_n": 10
+  },
+  "china_balance": {
+    "_comment": "Market Pulse China Crude Balance (inventory_intel/china_balance.py). GACC imports, NBS production and processing, JODI exports. Implied stock change is a model residual, not reported inventory.",
+    "start": "2019-08",
+    "barrels_per_tonne": 7.32,
+    "factor_source": "UN Statistics Division crude oil conversion factor, as used for GACC kb/d (data/clean/gacc/metadata.json)",
+    "excluded_series": [
+      {"source": "JODI", "series": "CN CRUDEOIL REFINOBS", "reason": "Calculated, not measured: since 2021 it equals production + imports − exports within 0.3 kb/d every month."},
+      {"source": "JODI", "series": "CN CRUDEOIL CLOSTLV / STOCKCH", "reason": "Closing stocks are empty in every stored month; stock change ends in September 2020 and is the same balancing item."}
+    ]
+  },
+  "regional_products": {
+    "_comment": "Regional weekly product inventories (Market Pulse, REGIONAL_PRODUCT_INVENTORIES.md): the tracked storage hubs (US / ARA / Singapore / Fujairah / Japan) plus China's weekly commercial survey. A panel is one native weekly series of one category; nothing is summed, converted or filled. Categories are a fixed taxonomy: a broader native category (Singapore light/middle distillates) is never mapped onto a narrower one (gasoline, diesel/gasoil, jet). Levels compare across regions only in the same category, frequency and unit; seasonal position (percentile, range) only in the same category and frequency. Monthly JODI/Eurostat stocks are never a weekly substitute. The weekly summary is a fixed basket of the collected hubs only, never global inventories: regions are summed only for the same category and unit, aligned reporting weeks, non-stale observations and scopes that do not overlap.",
+    "average_years": 5,
+    "same_week_years": 5,
+    "history_first_year": 2006,
+    "units": {
+      "kb": "thousand barrels",
+      "kt": "thousand metric tonnes"
+    },
+    "categories": {
+      "crude": {
+        "label": "Crude oil",
+        "definition": "Crude oil only; no products, NGL or other feedstocks."
+      },
+      "gasoline": {
+        "label": "Gasoline",
+        "definition": "Motor gasoline including blending components; no naphtha."
+      },
+      "diesel_gasoil": {
+        "label": "Diesel / gasoil",
+        "definition": "Diesel and heating oil / gasoil of every sulfur grade; no jet fuel or kerosene."
+      },
+      "jet": {
+        "label": "Jet fuel",
+        "definition": "Kerosene-type jet fuel (ARA reports jet and kerosene together)."
+      },
+      "residual_fuel": {
+        "label": "Residual fuel / fuel oil",
+        "definition": "Residual fuel oil, including bunker grades (Singapore: residues; Fujairah: heavy distillates and residues)."
+      },
+      "propane": {
+        "label": "Propane / propylene",
+        "definition": "Propane and propylene (an NGL/LPG category)."
+      },
+      "naphtha": {
+        "label": "Naphtha",
+        "definition": "Naphtha (petrochemical feedstock and gasoline blending)."
+      },
+      "light_distillates": {
+        "label": "Light distillates (gasoline + naphtha + reformate)",
+        "definition": "Native aggregate reported by Singapore (gasoline, naphtha, reformate) and Fujairah (gasoline, naphtha). Broader than gasoline; never shown as gasoline.",
+        "contains": [
+          "gasoline",
+          "naphtha"
+        ]
+      },
+      "middle_distillates": {
+        "label": "Middle distillates (gasoil + jet/kerosene)",
+        "definition": "Native aggregate of gasoil/diesel and jet/kerosene reported by Singapore and Fujairah. Broader than either; never shown as diesel or jet.",
+        "contains": [
+          "diesel_gasoil",
+          "jet"
+        ]
+      }
+    },
+    "regions": [
+      {
+        "id": "us",
+        "name": "United States",
+        "status": "collected",
+        "frequency": "weekly",
+        "unit": "kb",
+        "scope": "U.S. total (all PADDs): primary stocks at refineries, bulk terminals and pipelines (crude also at leases, tank farms and in transit by water/pipeline). Secondary and tertiary stocks (retail stations, end users) are excluded. Commercial crude excludes the SPR.",
+        "source": {
+          "publisher": "U.S. Energy Information Administration (EIA)",
+          "product": "Weekly Petroleum Status Report (WPSR), Tables 1 and 4",
+          "url": "https://www.eia.gov/petroleum/supply/weekly/",
+          "release": "Wednesdays 10:30 ET for the week ending the previous Friday (Thursday after Monday holidays)",
+          "licence": "U.S. government data, public domain; acknowledge EIA",
+          "access": "EIA API v2 (already collected by eia_weekly and eia_petroleum)"
+        },
+        "panels": [
+          {
+            "id": "us_crude",
+            "category": "crude",
+            "series_id": "WCESTUS1",
+            "title": "Commercial crude oil (excl. SPR)",
+            "sources": [
+              "eia_weekly"
+            ],
+            "definition": "EIA WCESTUS1: U.S. crude oil ending stocks excluding the Strategic Petroleum Reserve."
+          },
+          {
+            "id": "us_gasoline",
+            "category": "gasoline",
+            "series_id": "WGTSTUS1",
+            "title": "Total motor gasoline",
+            "sources": [
+              "eia_weekly"
+            ],
+            "definition": "EIA WGTSTUS1: finished motor gasoline plus gasoline blending components."
+          },
+          {
+            "id": "us_distillate",
+            "category": "diesel_gasoil",
+            "series_id": "WDISTUS1",
+            "title": "Distillate fuel oil",
+            "sources": [
+              "eia_weekly"
+            ],
+            "definition": "EIA WDISTUS1: diesel and heating oil of every sulfur grade (0–15, 15–500, over 500 ppm). Jet fuel and kerosene are separate."
+          },
+          {
+            "id": "us_jet",
+            "category": "jet",
+            "series_id": "WKJSTUS1",
+            "title": "Kerosene-type jet fuel",
+            "sources": [
+              "eia_petroleum"
+            ],
+            "definition": "EIA WKJSTUS1: kerosene-type jet fuel only; naphtha-type jet and non-jet kerosene are in other oils."
+          },
+          {
+            "id": "us_residual",
+            "category": "residual_fuel",
+            "series_id": "WRESTUS1",
+            "title": "Residual fuel oil",
+            "sources": [
+              "eia_petroleum"
+            ],
+            "definition": "EIA WRESTUS1: residual fuel oil (No. 5, No. 6, bunker C)."
+          },
+          {
+            "id": "us_propane",
+            "category": "propane",
+            "series_id": "WPRSTUS1",
+            "title": "Propane / propylene",
+            "sources": [
+              "eia_petroleum"
+            ],
+            "definition": "EIA WPRSTUS1: propane and propylene excluding propylene at terminals; this definition starts January 2015."
+          }
+        ],
+        "max_age_days": 13,
+        "overlaps": [],
+        "week_basis": "Week ending Friday (stocks at 7:00 a.m. that day)"
+      },
+      {
+        "id": "china",
+        "name": "China (survey)",
+        "status": "collected",
+        "frequency": "weekly",
+        "unit": "kt",
+        "scope": "Commercial gasoline and diesel inventories in the Longzhong (Mysteel) weekly sample survey of Chinese refiners and traders. A survey of sampled commercial tanks: not national total stocks, not state or strategic reserves, no crude oil and no jet fuel.",
+        "week_basis": "Survey (reference) date, normally a Thursday; published the same afternoon Beijing time",
+        "max_age_days": 10,
+        "overlaps": [],
+        "source": {
+          "publisher": "Mysteel / Longzhong (隆众资讯)",
+          "product": "中国成品油商业库存周数据统计 (China refined-product commercial inventory weekly statistics)",
+          "url": "https://www.mysteel.com/oilchem/article/b2xsbp/",
+          "release": "Thursdays, afternoon Beijing time, for the survey date",
+          "licence": "Public article pages, already collected by the existing Mysteel integration (MYSTEEL_CONFIGURATION.md) and shown on the China Products page; no new rights are assumed. Native unit 万吨 (10,000 t), stored as tonnes and read here as kt.",
+          "access": "Already collected (mysteel/90_sync_all_mysteel.py → energy catalog source Mysteel); history from 2023-10-19."
+        },
+        "panels": [
+          {
+            "id": "china_gasoline",
+            "category": "gasoline",
+            "series_id": "china_gasoline_commercial_inventory_weekly",
+            "catalog_source": "Mysteel",
+            "title": "Gasoline commercial inventory (survey)",
+            "sources": [
+              "mysteel"
+            ],
+            "definition": "Mysteel/Longzhong 汽油商业库存: gasoline in the surveyed commercial tanks of refiners and traders; not total China gasoline stocks."
+          },
+          {
+            "id": "china_diesel",
+            "category": "diesel_gasoil",
+            "series_id": "china_diesel_commercial_inventory_weekly",
+            "catalog_source": "Mysteel",
+            "title": "Diesel commercial inventory (survey)",
+            "sources": [
+              "mysteel"
+            ],
+            "definition": "Mysteel/Longzhong 柴油商业库存: diesel in the surveyed commercial tanks of refiners and traders; not total China diesel stocks."
+          }
+        ]
+      },
+      {
+        "id": "ara",
+        "name": "ARA (Amsterdam–Rotterdam–Antwerp)",
+        "status": "not_collected",
+        "frequency": "weekly",
+        "unit": "kt",
+        "scope": "Product stocks in independent (third-party) storage in the ARA hub; refinery and own-account tanks are excluded.",
+        "native_categories": [
+          "gasoline",
+          "diesel_gasoil",
+          "jet",
+          "residual_fuel",
+          "naphtha"
+        ],
+        "source": {
+          "publisher": "Insights Global (data copyright PJK International B.V.)",
+          "product": "Weekly ARA independent storage report",
+          "url": "https://www.insights-global.com/",
+          "release": "Thursdays (week ending Wednesday/Thursday)",
+          "licence": "Commercial subscription; republished copies carry \"any unauthorised use, duplication or disclosure of ARA stocks data is prohibited without the prior approval of PJK International B.V.\"",
+          "access": "Subscriber report / data feed; no free API or bulk file."
+        },
+        "gap": "Not collected: proprietary weekly survey, subscription only. No purchase or scraping without approval.",
+        "alternatives": [
+          {
+            "name": "Insights Global subscription",
+            "frequency": "weekly",
+            "note": "Official source; paid. Requires a subscription."
+          },
+          {
+            "name": "Trade press summaries",
+            "frequency": "weekly",
+            "note": "Weekly figures are reported, but republication rights belong to PJK International."
+          },
+          {
+            "name": "Eurostat nrg_stk_oilm (NL, BE) — already collected",
+            "frequency": "monthly",
+            "note": "Monthly national-territory stocks in kt, including emergency stocks and refinery tanks: a different scope and frequency, so not an ARA weekly substitute."
+          }
+        ],
+        "overlaps": []
+      },
+      {
+        "id": "singapore",
+        "name": "Singapore",
+        "status": "not_collected",
+        "frequency": "weekly",
+        "unit": "kb",
+        "scope": "Onshore product stocks at surveyed Singapore terminals (Jurong Island and mainland); excludes floating storage and does not cover every terminal.",
+        "native_categories": [
+          "light_distillates",
+          "middle_distillates",
+          "residual_fuel"
+        ],
+        "source": {
+          "publisher": "Enterprise Singapore",
+          "product": "Weekly onshore oil product stocks (StatLink)",
+          "url": "https://statlink.enterprisesg.gov.sg/",
+          "release": "Thursdays, for the week ending Wednesday",
+          "licence": "StatLink is a subscription service; its terms limit use to personal, non-commercial internal purposes and require written consent to redistribute (https://statlink.enterprisesg.gov.sg/TermsOfUse.aspx).",
+          "access": "Login-gated StatLink reports; no public API or open bulk file found. Not on data.gov.sg (only the annual EMA stock-change table)."
+        },
+        "gap": "Not collected: no free feed with rights to store the weekly history. Researched before (INTERNATIONAL_INVENTORIES.md, ASIAN_OIL_SOURCE_RESEARCH.md); no login, scraping or third-party mirror is used.",
+        "alternatives": [
+          {
+            "name": "StatLink subscription with written consent",
+            "frequency": "weekly",
+            "note": "The only route to the official series; requires a licence that allows storing it."
+          },
+          {
+            "name": "Trade press summaries",
+            "frequency": "weekly",
+            "note": "Quote the weekly totals, but the publishers' terms do not licence building a database from them."
+          },
+          {
+            "name": "JODI Oil (Singapore)",
+            "frequency": "monthly",
+            "note": "No numeric Singapore product stocks in the stored JODI files; monthly anyway, so not a weekly substitute."
+          },
+          {
+            "name": "EMA Stock Change of Energy Products (data.gov.sg)",
+            "frequency": "annual",
+            "note": "Annual stock change, not stock levels."
+          }
+        ],
+        "overlaps": []
+      },
+      {
+        "id": "fujairah",
+        "name": "Fujairah",
+        "status": "not_collected",
+        "frequency": "weekly",
+        "unit": "kb",
+        "scope": "Product stocks at the terminals inside the Fujairah Oil Industry Zone (FOIZ), UAE. Light distillates (gasoline, naphtha), middle distillates (gasoil, jet/kerosene) and heavy distillates and residues; crude is not reported.",
+        "native_categories": [
+          "light_distillates",
+          "middle_distillates",
+          "residual_fuel"
+        ],
+        "overlaps": [],
+        "source": {
+          "publisher": "Fujairah Energy Data Committee (FEDCom) with S&P Global Commodity Insights (Platts)",
+          "product": "FEDCom weekly Fujairah inventories",
+          "url": "https://foiz.gov.ae/fedcom/",
+          "release": "Wednesdays, for stocks as of Monday (e.g. stock levels as of 2 Nov 2026)",
+          "licence": "The FEDCom page itself states: \"Redistribution of FEDCom/Platts Fujairah Inventory Data is not permitted without a license.\" The site's Terms & Conditions and Copyright pages were empty when checked on 2026-11-16.",
+          "access": "A client-rendered page shows only the latest week plus three earlier weeks (Mbbl, three categories); no download, API or history. The older /statistics path returns 404."
+        },
+        "gap": "Not collected: the official page prohibits redistribution without a Platts/FEDCom licence and exposes only the last four weeks, so no seasonal history could be built from it. Collecting it, even for private display, probably needs a licence.",
+        "alternatives": [
+          {
+            "name": "FEDCom/Platts data licence",
+            "frequency": "weekly",
+            "note": "The only route to a licensed weekly history since January 2017. Paid."
+          },
+          {
+            "name": "Capture the four-week FEDCom table weekly, LAN-only (like API weekly)",
+            "frequency": "weekly",
+            "note": "Technically simple and the history would grow from today, but storing it contradicts the page's licence notice; not implemented."
+          },
+          {
+            "name": "Trade press articles",
+            "frequency": "weekly",
+            "note": "Quote the weekly totals; their terms do not licence building a database."
+          },
+          {
+            "name": "JODI Oil (United Arab Emirates)",
+            "frequency": "monthly",
+            "note": "National, monthly and partly missing; never a weekly substitute and not Fujairah-only."
+          }
+        ]
+      },
+      {
+        "id": "japan",
+        "name": "Japan",
+        "status": "not_collected",
+        "frequency": "weekly",
+        "unit": "kb",
+        "scope": "Stocks held by PAJ member refiners and importers: crude oil and products (gasoline, naphtha, jet, kerosene, gasoil, fuel oil A, fuel oil B/C). Excludes government (national) stockpiles.",
+        "native_categories": [
+          "crude",
+          "gasoline",
+          "naphtha",
+          "jet",
+          "diesel_gasoil",
+          "residual_fuel"
+        ],
+        "overlaps": [],
+        "source": {
+          "publisher": "Petroleum Association of Japan (PAJ)",
+          "product": "PAJ Oil Statistics Weekly",
+          "url": "https://stats.paj.gr.jp/en/",
+          "release": "Wednesdays for members (week ending Saturday); free non-member page at noon the next day",
+          "licence": "PAJ terms (stats.paj.gr.jp/en/guidelines, effective 2003): disclosing past data \"in the form of database, statistics report ... by cumulating a part or all of the information\" to any third party is not permitted without PAJ approval; only the current free page may be quoted.",
+          "access": "A free non-member page shows the current week only; history is in the paid member courses. Units are kilolitres (1 kl = 6.2898 bbl), so a barrel series would also need a conversion."
+        },
+        "gap": "Not collected: PAJ prohibits accumulating weekly history into a database without approval, and earlier work (ASIAN_OIL_SOURCE_RESEARCH.md) disabled PAJ at your request. Previously captured PAJ files stay excluded from the catalog.",
+        "alternatives": [
+          {
+            "name": "PAJ member course (Data for Analyzing)",
+            "frequency": "weekly",
+            "note": "Paid; history and permitted use depend on the PAJ agreement."
+          },
+          {
+            "name": "METI Petroleum Statistics via e-Stat (already collected)",
+            "frequency": "monthly",
+            "note": "Official monthly stocks; a different frequency, so it is never shown as weekly here."
+          },
+          {
+            "name": "Trade press summaries",
+            "frequency": "weekly",
+            "note": "Quote the weekly figures; their terms do not licence building a database."
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "week_tolerance_days": 3,
+      "note": "Tracked-hub basket: only the regions collected here, never global or national totals. Commercial stocks only; strategic reserves are excluded everywhere. A basket total exists only when every member reports the same category in the same unit for reporting weeks within {days} days of each other, none is stale, and no two members' storage scopes overlap."
+    }
+  },
+  "eu_crude": {
+    "_comment": "EU-27 crude oil inventories, seasonal (/inventories, EU_CRUDE_INVENTORIES.md; inventory_intel/eu_crude.py). Sum of the 27 member states' Eurostat nrg_stk_oilm crude (O4100_TOT) closing stocks for the same month. A month enters only when every member reports a number: a missing member is never a zero (Eurostat's own EU27_2020 aggregate is the partial sum in such months). Monthly only, never interpolated into weeks. Converted from thousand tonnes with one fixed factor.",
+    "dataset": "nrg_stk_oilm",
+    "product": "O4100_TOT",
+    "unit": "THS_T",
+    "members": ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "EL", "ES", "FI", "FR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"],
+    "membership": "EU-27 (2020 composition): the 27 current member states in every month, also before 2020; the United Kingdom is never included",
+    "barrels_per_tonne": 7.32,
+    "factor_source": "UN Statistics Division crude oil conversion factor (7.32 bbl/t), as used for GACC and the China crude balance",
+    "factor_url": "https://unstats.un.org/unsd/energy/yearbook/conversion.htm",
+    "windows": [5, 10, 15],
+    "default_window": 5,
+    "min_year_share": 0.8,
+    "scopes": [
+      {
+        "id": "national_territory",
+        "stk_flow": "STKCL_NAT",
+        "label": "Total on national territory",
+        "short": "All holders, incl. emergency stocks",
+        "definition": "Closing stocks of crude oil physically on each member state's national territory, every holder: government, central stockholding entities (agencies), companies, stocks held for other countries under official agreements, stocks with a known foreign destination and cargoes on incoming vessels in port. Includes EU emergency stocks. The same basis JODI reports in barrels."
+      },
+      {
+        "id": "company_held",
+        "stk_flow": "STKCL_NAT_OTH",
+        "label": "Company-held",
+        "short": "Excl. government and agency stocks",
+        "definition": "Eurostat's 'other holders' on national territory: stocks held by companies. Excludes government and central stockholding entity (agency) stocks, and stocks held for other countries, with a known foreign destination or on incoming vessels. Includes the emergency stocks companies hold under their stockholding obligation, so it is not a purely commercial inventory."
+      }
+    ],
+    "breakdown": {
+      "_comment": "EU-27 crude oil: commercial vs EU emergency stocks (/inventories, EU_CRUDE_INVENTORIES.md 'Commercial and emergency breakdown'; inventory_intel/eu_crude_breakdown.py). Both components are reported directly by Eurostat (MOS questionnaire Table 5c and Table 5b category EU-a), national-territory basis, crude oil only, summed over the 27 members like the scopes above. They are never added together: the total is the reported STKCL_NAT and the difference is shown as a reconciliation.",
+      "components": [
+        {
+          "id": "commercial",
+          "stk_flow": "STKCL_EUE_NAT_CEO_DIR",
+          "label": "Commercial",
+          "short": "Not required under Directive 2009/119/EC",
+          "eurostat_label": "Closing stock - EU emergency - commercial stocks held by Economic Operators on national territory under Directive 2009/119/EC",
+          "questionnaire": "MOS Table 5c",
+          "definition": "Commercial stocks as defined by Directive 2009/119/EC Art. 2(k): crude oil held by economic operators on the member state's territory that is not a requirement under the Directive, reported monthly under Art. 14. Excludes every emergency stock, including those companies hold under their stockholding obligation. Despite the 'EU emergency' prefix in Eurostat's label, this is the commercial (non-emergency) category."
+        },
+        {
+          "id": "emergency",
+          "stk_flow": "STKCL_EUE_NAT",
+          "label": "EU emergency",
+          "short": "Directive 2009/119/EC emergency stocks, every holder",
+          "eurostat_label": "Closing stock - EU emergency - national territory",
+          "questionnaire": "MOS Table 5b, category EU-a",
+          "definition": "Emergency crude stocks physically on the member state's territory that count towards an EU stockholding obligation under Directive 2009/119/EC, whoever holds them: government (EU-g), the central stockholding entity (EU-h), obligated or delegated economic operators (EU-ie), stocks held for other member states (EU-b) and stocks with a known EU destination (EU-c). Physical tonnes, not days of cover. Ownership does not decide the category: obligated company stocks are emergency stocks, and a member's stocks held in another member state are counted once, in the host country."
+        },
+        {
+          "id": "total",
+          "stk_flow": "STKCL_NAT",
+          "label": "Total",
+          "short": "All crude on national territory, every holder",
+          "eurostat_label": "Closing stock - national territory",
+          "questionnaire": "MOS Table 5, category a",
+          "definition": "All crude oil stocks physically on the member state's territory, every holder (the headline series of the seasonal chart above). Includes emergency and commercial stocks and stocks held for or destined to other countries."
+        }
+      ],
+      "reconciliation_flows": {
+        "held_for_others": "STKCL_C_OTH_OA",
+        "known_foreign_destination": "STKCL_KFD",
+        "eu_held_for_others": "STKCL_EUE_EU_OTH_OA",
+        "eu_known_foreign_destination": "STKCL_EUE_KFDEU"
+      },
+      "window": 5,
+      "stable_mb": 1.0,
+      "stale_after_months": 5,
+      "change_months": 24
+    }
+  },
+  "regional_crude": {
+    "_comment": "Regional crude inventory comparison on /inventories (REGIONAL_CRUDE_INVENTORIES.md; inventory_intel/regional_crude.py). Each region keeps its own source, scope and native frequency and is compared only with its own five-year same-season history. Regions are never summed; China has no observed level; OECD is context only (crude + products, contains the other regions).",
+    "window": 5,
+    "barrels_per_kl": 6.28981,
+    "china_min_year_share": 0.8,
+    "regions": [
+      {
+        "id": "us",
+        "label": "United States",
+        "benchmark": "WTI",
+        "relevance": "US commercial crude, and Cushing within it, is the physical balance behind NYMEX WTI and the WTI–Brent spread.",
+        "commercial": {"source": "eia", "metric": "crude", "label": "Commercial crude", "scope": "US commercial crude oil excluding the SPR (EIA WPSR WCESTUS1); includes lease stocks and crude in transit by pipeline", "basis": "barrels as reported", "source_label": "EIA WPSR", "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCESTUS1&f=W", "stale_after_days": 14, "quality_notes": []},
+        "strategic": {"source": "eia", "metric": "spr", "label": "SPR", "scope": "US Strategic Petroleum Reserve, government-owned crude (WCSSTUS1)", "basis": "barrels as reported", "source_label": "EIA WPSR", "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCSSTUS1&f=W", "stale_after_days": 14, "quality_notes": []}
+      },
+      {
+        "id": "eu",
+        "label": "EU-27",
+        "benchmark": "Brent",
+        "relevance": "European crude stocks reflect the Atlantic Basin balance that Dated Brent and the Brent futures curve price.",
+        "commercial": {"source": "eurostat", "stk_flow": "STKCL_EUE_NAT_CEO_DIR", "label": "Commercial crude", "scope": "EU-27 commercial crude: operators' stocks not required under Directive 2009/119/EC (Eurostat nrg_stk_oilm STKCL_EUE_NAT_CEO_DIR, MOS Table 5c), sum of all 27 members", "basis": "tonnes × 7.32 bbl/t", "source_label": "Eurostat nrg_stk_oilm", "source_url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_oilm/default/table", "stale_after_days": 150, "quality_notes": ["Commercial + emergency do not reconcile exactly with total EU stocks (NL ~1.6 Mt counted in both; see the breakdown below)"]},
+        "strategic": {"source": "eurostat", "stk_flow": "STKCL_EUE_NAT", "label": "EU emergency", "scope": "EU-27 emergency crude under Directive 2009/119/EC, every holder: government, agencies and obligated companies (STKCL_EUE_NAT, MOS Table 5b EU-a). Not government-only.", "basis": "tonnes × 7.32 bbl/t", "source_label": "Eurostat nrg_stk_oilm", "source_url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_stk_oilm/default/table", "stale_after_days": 150, "quality_notes": ["Includes obligated company stocks, so it is not comparable with the US SPR or Japan's government stockpile"]}
+      },
+      {
+        "id": "japan",
+        "label": "Japan",
+        "benchmark": "Dubai / Asian crude",
+        "relevance": "Japanese stocks show East Asian import demand for Middle East crude (Dubai/Oman-linked); context for global balances, not a direct WTI or Brent driver.",
+        "commercial": {"source": "meti", "product": "crude", "meti_scope": "meti:crude_survey", "label": "Commercial crude", "scope": "METI Petroleum Statistics surveyed crude inventory: refiners and crude producers, end of month. Company-held; includes part of the private obligated stockpile and excludes crude held outside the survey.", "basis": "kilolitres × 6.29 bbl/kl", "source_label": "METI Petroleum Statistics", "source_url": "https://www.e-stat.go.jp/en/statistics/00550030", "stale_after_days": 100, "quality_notes": ["Surveyed refiners' and producers' crude only; ANRE's private-sector stockpile crude is about twice as large"]},
+        "strategic": {"source": "anre", "code": "国家備蓄/physical_原油", "label": "Government stockpile", "scope": "Japan national (government) stockpile, physical crude (ANRE monthly stockpiling report 国家備蓄 原油)", "basis": "kilolitres × 6.29 bbl/kl", "source_label": "ANRE stockpiling report (e-Stat)", "source_url": "https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/", "stale_after_days": 120, "quality_notes": ["Report capture date is used as an upper bound for the publication lag"]}
+      },
+      {
+        "id": "china",
+        "label": "China",
+        "benchmark": "Asian crude",
+        "relevance": "China is the largest crude importer; its stock building or drawing changes the call on seaborne crude priced off Dubai, Brent and WTI.",
+        "commercial": {"source": "china_balance", "label": "Implied stock change (estimate)", "scope": "Model residual: GACC imports + NBS production − NBS refinery processing − JODI exports. Commercial and strategic not separated.", "source_label": "GACC, NBS, JODI (China crude balance)", "level_reason": "China publishes no crude stock level; JODI China closing stocks are empty in every stored month", "stale_after_days": 120, "quality_notes": ["Estimate, not an observed inventory change"]},
+        "strategic": {"source": null, "label": "Strategic reserve", "reason": "Not published: China's state reserve (NFSRA) levels are not reported on any free source we collect"}
+      }
+    ],
+    "oecd": {"metric": "oecd", "label": "OECD commercial crude and other liquids", "scope": "EIA STEO table 3a, OECD end-of-period commercial inventories of crude oil and other liquids (includes refined products)", "note": "Context only. Includes products, and contains the United States, the European OECD members and Japan, so it is neither a row of this table nor added to it."},
+    "method": [
+      "Each region is compared with its own five-year same-season history: same week (± 3 days) for weekly EIA data, same calendar month for monthly data. All five prior years are required.",
+      "Seasonal percentile: rank in the same week ± 2 weeks (weekly) or month ± 1 month (monthly) of the five completed prior calendar years.",
+      "Trend: change over the last 4 weeks or 3 months; stable when smaller than a quarter of the standard deviation of same-season changes. 'Relative to normal' is that change's z-score against same-season changes (|z| ≥ 1).",
+      "Below / above norm: seasonal percentile ≤ 20 / ≥ 80, the same thresholds as the US inventory cards.",
+      "Volumes in million barrels: EU tonnes × 7.32 bbl/t, Japan kilolitres × 6.28981 bbl/kl. The factor does not affect percent deviations or percentiles.",
+      "The common observation month uses the latest calendar month every region has reached; for the US weekly series it uses the week ending nearest that month's last day.",
+      "Separate from the Inventory Tightness score above, which is unchanged."
+    ],
+    "not_possible": [
+      "China crude stock levels (commercial or strategic): not published; only an implied balance residual exists.",
+      "A global or multi-region inventory total: scopes, holders and dates differ, and OECD already contains the US, European OECD members and Japan.",
+      "Weekly comparisons outside the US: EU and Japan data are monthly with a one- to four-month lag.",
+      "Like-for-like strategic stocks: the US SPR and Japan's stockpile are government-held; EU emergency stocks include obligated company stocks.",
+      "Japan's total commercial crude: the METI survey covers refiners and producers only.",
+      "OECD crude-only commercial stocks: STEO reports crude and other liquids together."
+    ]
+  },
+  "build_draw": {
+    "_comment": "Inventory build/draw seasonality on /seasonality (INVENTORY_BUILD_DRAW.md; inventory_intel/build_draw.py). One dataset = one stored stock series (or a documented identity of two) in its native geography, product and frequency. Changes are period over period between consecutive reporting periods only (7 days apart, or adjacent months); a gap leaves the change missing, never zero. Week of year = the n-th week ending in the calendar year (1-53). Baselines use the N calendar years before the latest observation's year. Sources are never summed with each other; country-level stocks come from JODI only, the US from EIA only (JODI US repeats EIA's monthly data), Europe from the Eurostat EU-27 member sum only.",
+    "windows": [5, 10],
+    "default_window": 5,
+    "min_year_share": 0.8,
+    "band_percentiles": [10, 90],
+    "band_min_years": 8,
+    "percentile_min_years": 8,
+    "pattern_window": 10,
+    "pattern_share": 0.7,
+    "products": [
+      {"id": "crude", "label": "Crude", "definition": "Crude oil only (US: commercial, excluding the SPR; elsewhere every holder on national territory)."},
+      {"id": "spr", "label": "SPR crude", "definition": "US Strategic Petroleum Reserve. Releases and refills follow policy, not seasons."},
+      {
+        "id": "gasoline",
+        "label": "Gasoline",
+        "definition": "Motor gasoline (EIA: total incl. blending components; JODI: motor + aviation gasoline; Eurostat: motor gasoline)."
+      },
+      {"id": "distillates", "label": "Distillates", "definition": "Distillate fuel oil / gas and diesel oil, every sulfur grade; no jet fuel."},
+      {"id": "jet", "label": "Jet fuel", "definition": "Kerosene-type jet fuel."},
+      {"id": "propane", "label": "Propane", "definition": "Propane/propylene (EIA WPRSTUS1 excludes propylene at terminals)."},
+      {"id": "residual", "label": "Residual fuel", "definition": "Residual fuel oil."},
+      {"id": "total_products", "label": "Total products", "definition": "All refined petroleum products, no crude (JODI TOTPRODS; Eurostat O4600)."},
+      {"id": "total_petroleum_ex_spr", "label": "Total petroleum excl. SPR", "definition": "US crude oil and petroleum products, excluding the SPR."},
+      {"id": "total_petroleum", "label": "Total petroleum incl. SPR", "definition": "US crude oil and petroleum products, including the SPR."}
+    ],
+    "geographies": {
+      "us": {"label": "United States", "group": "region"},
+      "padd2": {"label": "PADD 2 (Midwest)", "group": "us_region", "within": "us"},
+      "cushing": {"label": "Cushing, OK", "group": "us_region", "within": "padd2"},
+      "padd3": {"label": "PADD 3 (Gulf Coast)", "group": "us_region", "within": "us"},
+      "eu27": {"label": "EU-27", "group": "region"},
+      "jodi_reporting": {"label": "Reporting countries (JODI)", "group": "aggregate"}
+    },
+    "eia": [
+      {
+        "id": "eia_us_crude",
+        "geography": "us",
+        "product": "crude",
+        "series": "WCESTUS1",
+        "label": "US commercial crude",
+        "scope": "U.S. ending stocks of crude oil excluding the SPR (EIA WPSR, WCESTUS1).",
+        "freshness": "eia_weekly"
+      },
+      {
+        "id": "eia_cushing_crude",
+        "geography": "cushing",
+        "product": "crude",
+        "series": "W_EPC0_SAX_YCUOK_MBBL",
+        "label": "Cushing crude",
+        "scope": "Crude oil stocks at tank farms and pipelines in Cushing, Oklahoma (W_EPC0_SAX_YCUOK_MBBL); part of PADD 2.",
+        "freshness": "eia_weekly"
+      },
+      {
+        "id": "eia_padd2_crude",
+        "geography": "padd2",
+        "product": "crude",
+        "series": "WCESTP21",
+        "label": "PADD 2 crude",
+        "scope": "Midwest (PADD 2) crude oil stocks excluding the SPR (WCESTP21); includes Cushing.",
+        "freshness": "eia_weekly"
+      },
+      {
+        "id": "eia_padd3_crude",
+        "geography": "padd3",
+        "product": "crude",
+        "series": "WCESTP31",
+        "label": "PADD 3 crude",
+        "scope": "Gulf Coast (PADD 3) crude oil stocks excluding the SPR (WCESTP31).",
+        "freshness": "eia_weekly"
+      },
+      {
+        "id": "eia_us_spr",
+        "geography": "us",
+        "product": "spr",
+        "series": "WCSSTUS1",
+        "label": "US SPR crude",
+        "scope": "U.S. crude oil in the Strategic Petroleum Reserve (WCSSTUS1).",
+        "freshness": "eia_weekly"
+      },
+      {
+        "id": "eia_us_gasoline",
+        "geography": "us",
+        "product": "gasoline",
+        "series": "WGTSTUS1",
+        "label": "US gasoline",
+        "scope": "U.S. total motor gasoline ending stocks incl. blending components (WGTSTUS1).",
+        "freshness": "eia_weekly"
+      },
+      {
+        "id": "eia_us_distillates",
+        "geography": "us",
+        "product": "distillates",
+        "series": "WDISTUS1",
+        "label": "US distillates",
+        "scope": "U.S. distillate fuel oil ending stocks, every sulfur grade (WDISTUS1).",
+        "freshness": "eia_weekly"
+      },
+      {
+        "id": "eia_us_jet",
+        "geography": "us",
+        "product": "jet",
+        "series": "WKJSTUS1",
+        "label": "US jet fuel",
+        "scope": "U.S. kerosene-type jet fuel ending stocks (WKJSTUS1).",
+        "freshness": "eia_petroleum"
+      },
+      {
+        "id": "eia_us_propane",
+        "geography": "us",
+        "product": "propane",
+        "series": "WPRSTUS1",
+        "label": "US propane",
+        "scope": "U.S. propane/propylene ending stocks excluding propylene at terminals (WPRSTUS1); history from 2015.",
+        "freshness": "eia_petroleum"
+      },
+      {
+        "id": "eia_us_residual",
+        "geography": "us",
+        "product": "residual",
+        "series": "WRESTUS1",
+        "label": "US residual fuel",
+        "scope": "U.S. residual fuel oil ending stocks (WRESTUS1).",
+        "freshness": "eia_petroleum"
+      },
+      {
+        "id": "eia_us_total_ex_spr",
+        "geography": "us",
+        "product": "total_petroleum_ex_spr",
+        "series": "WTTSTUS1",
+        "label": "US total petroleum excl. SPR",
+        "scope": "U.S. crude oil and petroleum products incl. SPR (WTTSTUS1) minus SPR crude (WCSSTUS1), the same week ending. Equals EIA WTESTUS1 in every week since 2000; WTESTUS1 itself is not collected.",
+        "freshness": "eia_petroleum",
+        "subtract": ["WCSSTUS1"]
+      },
+      {
+        "id": "eia_us_total",
+        "geography": "us",
+        "product": "total_petroleum",
+        "series": "WTTSTUS1",
+        "label": "US total petroleum incl. SPR",
+        "scope": "U.S. ending stocks of crude oil and petroleum products including the SPR (WTTSTUS1).",
+        "freshness": "eia_petroleum"
+      }
+    ],
+    "eurostat": {
+      "_comment": "EU-27 sums of member-state Eurostat nrg_stk_oilm closing stocks on national territory (STKCL_NAT, every holder incl. emergency stocks), only for months all 27 members report (inventory_intel/eu_crude.py rules). Crude in million barrels with the eu_crude factor; products stay in thousand tonnes (no product density is assumed).",
+      "flow": "STKCL_NAT",
+      "products": [
+        {"product": "crude", "siec": "O4100_TOT", "unit": "mb", "label": "EU-27 crude"},
+        {"product": "gasoline", "siec": "O4652", "unit": "kt", "label": "EU-27 motor gasoline"},
+        {"product": "distillates", "siec": "O4671", "unit": "kt", "label": "EU-27 gas/diesel oil"},
+        {"product": "jet", "siec": "O4661", "unit": "kt", "label": "EU-27 kerosene-type jet fuel"},
+        {"product": "residual", "siec": "O4680", "unit": "kt", "label": "EU-27 fuel oil"},
+        {"product": "total_products", "siec": "O4600", "unit": "kt", "label": "EU-27 oil products"}
+      ]
+    },
+    "jodi": {
+      "_comment": "JODI country closing stocks (CLOSTLV, kbbl). A country-product is listed only when it reports a non-zero stock in at least listing_share of the months of the listing_years calendar years before the newest JODI year, and its latest value is at most max_lag_months behind the newest JODI month. Zero closing stocks in a series that otherwise reports stocks are read as not reported (JODI placeholders). The US is EIA's (excluded). Reporting countries = the fixed-membership basket of energy/inventories.py (window 10), never a world total.",
+      "codes": {"crude": "CRUDEOIL", "gasoline": "GASOLINE", "distillates": "GASDIES", "jet": "JETKERO", "residual": "RESFUEL", "total_products": "TOTPRODS"},
+      "basket_products": {"crude": "crude", "total_products": "products"},
+      "basket_window": 10,
+      "exclude_countries": ["US"],
+      "listing_years": 5,
+      "listing_share": 0.8,
+      "max_lag_months": 12
+    },
+    "stale_after_days": {"EIA": 14, "JODI": 120, "Eurostat": 150}
+  }
+}

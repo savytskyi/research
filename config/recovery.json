@@ -1,0 +1,69 @@
+{
+  "_doc": "Manual data recovery (docs/data-recovery.md). 'reports' with an 'adapter' accept manual uploads through the source's own collector pipeline; 'tracking' sources only get failure tracking from orchestration/source_status.py.",
+  "max_upload_bytes": 104857600,
+  "max_zip_members": 2000,
+  "max_zip_uncompressed_bytes": 1073741824,
+  "processing_timeout_minutes": 60,
+  "recent_days": 14,
+  "reports": [
+    {
+      "source": "opec",
+      "report": "momr",
+      "source_name": "OPEC",
+      "name": "OPEC — Monthly Oil Market Report",
+      "scheduler_source": "opec",
+      "period_kind": "month",
+      "manual_only": true,
+      "file_types": ["pdf"],
+      "official_url": "https://www.opec.org/monthly-oil-market-report.html",
+      "adapter": "backend.collectors.opec.recovery:MomrAdapter"
+    },
+    {
+      "source": "baker_hughes",
+      "report": "north_america",
+      "source_name": "Baker Hughes",
+      "name": "Baker Hughes — North America Rig Count",
+      "scheduler_source": "baker_hughes",
+      "period_kind": "month",
+      "manual_only": true,
+      "file_types": ["xlsx"],
+      "official_url": "https://rigcount.bakerhughes.com/na-rig-count/",
+      "adapter": "backend.collectors.rigs.recovery:RigWorkbookAdapter"
+    },
+    {
+      "source": "ice_cot",
+      "report": "yearly",
+      "source_name": "ICE",
+      "name": "ICE Futures Europe — Commitments of Traders",
+      "period_kind": "month",
+      "manual_only": true,
+      "file_types": ["csv"],
+      "official_url": "https://www.ice.com/report/122",
+      "adapter": "backend.collectors.cftc.recovery:IceCotAdapter"
+    }
+  ],
+  "tracking": [
+    {"source": "steo", "source_name": "EIA", "name": "Short-Term Energy Outlook", "official_url": "https://www.eia.gov/outlooks/steo/outlook.php",
+     "file_types": ["xlsx"], "adapter_note": "steo.collector.parse_release already parses the release workbook; a recovery adapter around steo/sync.py is future work."},
+    {"source": "jodi", "source_name": "JODI", "name": "JODI Oil World Database", "official_url": "https://www.jodidata.org/oil/",
+     "file_types": ["zip", "csv"], "adapter_note": "The JODI scripts read their bulk CSV files directly; they have no single-file entry point yet."},
+    {"source": "gacc", "source_name": "GACC", "name": "China Customs monthly tables", "official_url": "http://english.customs.gov.cn/statics/report/monthly.html",
+     "file_types": [], "adapter_note": "Collected from HTML tables, not files."},
+    {"source": "energy_institute", "source_name": "Energy Institute", "name": "Statistical Review workbook", "official_url": "https://www.energyinst.org/statistical-review/resources-and-data-downloads",
+     "file_types": ["xlsx"], "adapter_note": "energy_institute.sync.sync(workbook=...) already imports a local workbook; the energy registry publication step still needs wiring."},
+    {"source": "australia", "source_name": "DCCEEW", "name": "Australian Petroleum Statistics", "official_url": "https://www.energy.gov.au/publications/australian-petroleum-statistics-2026",
+     "file_types": ["xlsx"], "adapter_note": "official_inventories/sync.py --import-workbook already accepts a browser download; adapter not wired."},
+    {"source": "desnz", "source_name": "DESNZ", "name": "UK Energy Trends section 3 (oil)", "official_url": "https://www.gov.uk/government/statistics/oil-and-oil-products-section-3-energy-trends",
+     "file_types": ["xlsx"], "adapter_note": "No single-file entry point."},
+    {"source": "statcan", "source_name": "Statistics Canada", "name": "Statistics Canada tables", "official_url": null,
+     "file_types": ["zip"], "adapter_note": "No single-file entry point."},
+    {"source": "official_production", "source_name": "National agencies", "name": "Official national production", "official_url": null,
+     "file_types": ["csv", "xlsx", "zip"], "adapter_note": "Several publishers in one job; no single-file entry point."},
+    {"source": "asian_oil", "source_name": "NBS / PPAC / METI", "name": "Asian oil statistics", "official_url": null,
+     "file_types": ["pdf", "xlsx"], "adapter_note": "Parsers exist per publisher; no single-file entry point."},
+    {"source": "eurostat", "source_name": "Eurostat", "name": "Eurostat oil datasets", "official_url": "https://ec.europa.eu/eurostat/databrowser/",
+     "file_types": [], "adapter_note": "API/bulk download through the energy registry; no file adapter."},
+    {"source": "petroleum_trade", "source_name": "Census / Comext", "name": "Customs petroleum trade", "official_url": null,
+     "file_types": [], "adapter_note": "API collection; no file adapter."}
+  ]
+}

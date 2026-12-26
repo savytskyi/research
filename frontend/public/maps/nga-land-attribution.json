@@ -1,0 +1,9 @@
+{
+  "source": "Natural Earth 1:50m land",
+  "url": "https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/",
+  "license": "public domain",
+  "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "original_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson",
+  "original_sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b",
+  "simplification_degrees": 0.015
+}

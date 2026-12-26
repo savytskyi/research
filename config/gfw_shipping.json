@@ -1,0 +1,58 @@
+{
+  "experimental": true,
+  "use": "noncommercial",
+  "history_start": "2012-01-01",
+  "regions_file": "config/gfw_shipping_regions.json",
+  "chunk_days": 7,
+  "revision_days": 30,
+  "identity_cache_days": 30,
+  "max_chunks": 55,
+  "max_requests": 500,
+  "page_size": 5000,
+  "max_pages": 100,
+  "report_poll_attempts": 6,
+  "report_poll_seconds": 5,
+  "products": {
+    "ais_presence": {
+      "dataset": "public-global-presence:latest",
+      "delay_hours": 96,
+      "available_start": "2012-01-01",
+      "availability_status": "documented",
+      "availability_source": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/key-concepts",
+      "availability_note": "Presence: documented 2012 onward; query completion does not establish reception."
+    },
+    "port_visits": {
+      "dataset": "public-global-port-visits-events:latest",
+      "delay_hours": 96,
+      "available_start": "2012-01-01",
+      "availability_status": "provisional",
+      "availability_source": "https://globalfishingwatch.org/our-apis/assets/APIs_gfwr_and_Data_Downloads_Products_Differences.pdf",
+      "availability_note": "Official July 2025 comparison states 2012 onward. Current resolved-version bounds require live verification."
+    },
+    "loitering": {
+      "dataset": "public-global-loitering-events:latest",
+      "delay_hours": 96,
+      "available_start": "2012-01-01",
+      "availability_status": "provisional",
+      "availability_source": "https://globalfishingwatch.org/our-apis/assets/APIs_gfwr_and_Data_Downloads_Products_Differences.pdf",
+      "availability_note": "Official July 2025 comparison states 2012 onward. Current resolved-version bounds require live verification."
+    },
+    "ais_gaps": {
+      "dataset": "public-global-gaps-events:latest",
+      "delay_hours": 96,
+      "available_start": null,
+      "availability_status": "unknown",
+      "availability_source": "https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/key-concepts",
+      "availability_note": "Prototype: earliest history and current publication latency unverified. Empty queries are not proof of availability."
+    },
+    "encounters": {
+      "dataset": "public-global-encounters-events:latest",
+      "delay_hours": 96,
+      "available_start": "2012-01-01",
+      "availability_status": "provisional",
+      "availability_source": "https://globalfishingwatch.org/our-apis/assets/APIs_gfwr_and_Data_Downloads_Products_Differences.pdf",
+      "availability_note": "Official July 2025 comparison states 2012 onward. Current resolved-version bounds require live verification."
+    }
+  },
+  "max_identity_batches": 10
+}
