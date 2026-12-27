@@ -1,5 +1,7 @@
 # Savytskyi Research
 
+![Animated ANSI financial terminal with a scrolling ticker, candlesticks, market depth, and a wireframe globe](docs/images/research-terminal-ansi.gif)
+
 Savytskyi Research is an open-source, self-hosted application for financial market research.
 
 Collect historical and live data from your chosen providers, explore financial markets, compare datasets, and build a personalized research workspace. The application stores collected data on your own infrastructure.
@@ -14,10 +16,6 @@ Collect historical and live data from your chosen providers, explore financial m
 [![AGPL-3.0 License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE)
 
 [Source repository](https://github.com/savytskyi/research) · [Installation](docs/installation.md) · [Documentation](docs/README.md) · [Data Sources](docs/data-sources.md)
-
-![WTI managed-money positioning](docs/images/wti-managed-money-positioning.webp)
-
-*WTI managed-money positioning. Source: CFTC.*
 
 ## Getting started
 
@@ -52,6 +50,10 @@ See the [installation guide](docs/installation.md) for native installation, firs
 Historical research uses publication or revision evidence where available.
 Options strategy screening and market-depth replay depend on the data you collect
 or import. See [historical research](docs/historical-research.md) for cutoff rules.
+
+![WTI managed-money positioning](docs/images/wti-managed-money-positioning.webp)
+
+*WTI managed-money positioning. Source: CFTC.*
 
 ## Your data
 
