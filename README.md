@@ -4,6 +4,14 @@ Savytskyi Research is an open-source, self-hosted application for financial mark
 
 Collect historical and live data from your chosen providers, explore financial markets, compare datasets, and build a personalized research workspace. The application stores collected data on your own infrastructure.
 
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?logo=duckdb&logoColor=000000)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+[![AGPL-3.0 License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE)
+
 [Source repository](https://github.com/savytskyi/research) · [Installation](docs/installation.md) · [Documentation](docs/README.md) · [Data Sources](docs/data-sources.md)
 
 ![WTI managed-money positioning](docs/images/wti-managed-money-positioning.webp)
