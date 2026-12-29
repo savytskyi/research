@@ -144,3 +144,11 @@ id_ed25519 export-ignore
 *.orc export-ignore
 *.pkl export-ignore
 *.pickle export-ignore
+
+# GitHub language statistics (Linguist).
+# SQL counts as data by default; the storage schemas are source code.
+*.sql linguist-language=SQL linguist-detectable
+# JavaScript and HTML here are only browser tests, tool configs and page shells.
+*.js -linguist-detectable
+*.mjs -linguist-detectable
+*.html -linguist-detectable
