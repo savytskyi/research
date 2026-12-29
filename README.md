@@ -15,7 +15,8 @@ Collect historical and live data from your chosen providers, explore financial m
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 [![AGPL-3.0 License](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE)
 
-[Source repository](https://github.com/savytskyi/research) · [Installation](docs/installation.md) · [Documentation](docs/README.md) · [Data Sources](docs/data-sources.md)
+
+[Website](https://research.savytskyi.com) · [Source repository](https://github.com/savytskyi/research) · [Installation](docs/installation.md) · [Documentation](docs/README.md) · [Data Sources](docs/data-sources.md)
 
 ## Getting started
 
