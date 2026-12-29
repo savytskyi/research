@@ -113,6 +113,22 @@ Additional research, development and operational guides are available in the [do
 
 Run the terminal for a single trusted operator on loopback or behind an authenticated private proxy.
 
+## 📜 Project History
+
+Savytskyi Research began as a private financial research platform, originally developed for my own market analysis, quantitative research, and investment workflows.
+
+Over time, it evolved from a collection of specialized research tools into an integrated platform covering equities, commodities, macroeconomics, and cryptocurrencies.
+
+| Period | Milestone |
+| :--- | :--- |
+| 2020 | Initial development as a private research project |
+| 2020–2026 | Continued development and expansion of research capabilities |
+| December 2026 | Architecture refinement and public open-source release |
+
+The public repository was created specifically for the open-source release, with a clean Git history, revised architecture, and without private configurations or proprietary market data.
+
+The repository creation date therefore reflects the public release, not the beginning of the project.
+
 ## Disclaimer
 
 Savytskyi Research is for research and information only. It does not provide financial, investment or trading advice. Data can be delayed, incomplete, revised or wrong, and calculations can contain errors. Verify results independently before you rely on them.
