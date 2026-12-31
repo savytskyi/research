@@ -62,6 +62,8 @@ def test_allows_reviewed_source_and_build_assets():
     assert issue(screenshot, 100, "archive") is None
     assert issue(screenshot, 100, "build")
     assert issue("docs/images/vendor-capture.webp", 100, "archive")
+    assert issue("docs/images/research-terminal-ansi.gif", 100, "archive") is None
+    assert issue("docs/images/vendor-capture.gif", 100, "archive")
 
 
 def test_allows_only_the_reviewed_federal_reference_files():

@@ -12,7 +12,7 @@ description = "Market data collection, storage and research for Savytskyi Resear
 readme = "README.md"
 requires-python = ">=3.12"
 license = "AGPL-3.0-only"
-license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "config/CLDR-LICENSE.txt", "config/licenses/CLDR-48.txt"]
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "config/CLDR-LICENSE.txt", "config/licenses/CLDR-48.txt"]
 dependencies = [
     "cryptography>=46",
     "requests>=2.32.4",

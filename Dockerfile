@@ -35,7 +35,7 @@ COPY backend/ ./backend/
 COPY config/ ./config/
 COPY scripts/ ./scripts/
 COPY docs/data-sources.md docs/provider-reference.md ./docs/
-COPY LICENSE THIRD_PARTY_NOTICES.md ./
+COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md ./
 COPY --from=frontend /app/frontend/package.json ./frontend/package.json
 COPY --from=frontend /app/frontend/node_modules/ ./frontend/node_modules/
 COPY --from=frontend /app/frontend/dist/ ./frontend/dist/

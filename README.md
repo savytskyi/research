@@ -137,7 +137,9 @@ Savytskyi Research is an independent project. It is not affiliated with, sponsor
 
 ## Third-party data and licensing
 
-The [AGPL-3.0-only license](LICENSE) covers the project software. Copyright (C) 2026 Kyrylo Savytskyi. It grants no rights to third-party data. The source distribution excludes collected databases, credentials and subscriptions. Bundled example images and reference files have separate provenance. You obtain your own access and are responsible for following each provider's terms. Bundled components and reference materials retain their [third-party notices](THIRD_PARTY_NOTICES.md). The [dependency inventory](docs/dependency-inventory.md) lists package licenses.
+The [AGPL-3.0-only license](LICENSE) covers the project software. Copyright (C) 2026 Kyrylo Savytskyi. It grants no rights to third-party data. The source distribution excludes collected databases, credentials and subscriptions. Bundled example images and reference files have separate provenance. You obtain your own access and are responsible for following each provider's terms. Bundled components and reference materials retain their [third-party notices](THIRD_PARTY_NOTICES.md). The [dependency inventory](docs/dependency-inventory.md) lists package licenses. [NOTICE](NOTICE) covers attribution and trademarks.
+
+Self-hosting and commercial use of the software are permitted under the AGPL. [Commercial use](COMMERCIAL.md) also describes alternative arrangements with MOVA.IO d.o.o. Neither includes rights to market data. Contributors keep their ownership and additionally license their own work under Apache-2.0, see the [contribution terms](CONTRIBUTION_TERMS.md).
 
 Before enabling a collector or importing a file, check the terms for your dataset, access method and intended use. Permission to retrieve data can differ from permission to retain history, calculate indicators, use results for trading or redistribute data. See [Data Sources](docs/data-sources.md) and the [provider reference](docs/provider-reference.md).
 

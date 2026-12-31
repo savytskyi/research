@@ -26,6 +26,10 @@ The Federal Reserve Board's H.15 selected interest rates, shown as a comparison 
 
 The terminal renders a synthetic 30-day example. All displayed prices, open-interest values and coverage counts are invented.
 
+## README animation
+
+[`research-terminal-ansi.gif`](images/research-terminal-ansi.gif) is original project artwork with invented figures, under the project license. [`readme_terminal.py`](../scripts/maintenance/readme_terminal.py) draws every frame, including the lettering, and uses FFmpeg to write the file.
+
 ## Run locally
 
 Use Node.js 24 and run the following from the repository root. Open [http://127.0.0.1:5311/](http://127.0.0.1:5311/) after startup.

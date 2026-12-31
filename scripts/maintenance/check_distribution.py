@@ -138,6 +138,8 @@ REVIEWED = {
     "docs/images/synthetic-crypto-open-interest.webp",
     "docs/images/us-treasury-yield-curve.webp",
     "docs/images/wti-managed-money-positioning.webp",
+    # README animation with invented figures, drawn entirely by scripts/maintenance/readme_terminal.py.
+    "docs/images/research-terminal-ansi.gif",
     *(f"frontend/public/{path}" for path in STATIC),
     "backend/analytics/market_intelligence/driver_vocabulary.json",
     "backend/markets/instrument_specs.json",
