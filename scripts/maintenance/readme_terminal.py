@@ -13,10 +13,46 @@ SCALE, FPS, FRAMES = 2, 20, 200
 CANDLE_STEP, CANDLE_FRAMES = 5, 5
 # A closed series in cents. The final candle opens into the first.
 CRUDE = (
-    7808, 7804, 7816, 7822, 7825, 7820, 7810, 7806, 7798, 7794,
-    7801, 7808, 7823, 7817, 7830, 7841, 7847, 7840, 7843, 7854,
-    7861, 7858, 7848, 7841, 7833, 7838, 7820, 7810, 7800, 7788,
-    7782, 7774, 7779, 7769, 7784, 7789, 7796, 7804, 7814, 7806,
+    7808,
+    7804,
+    7816,
+    7822,
+    7825,
+    7820,
+    7810,
+    7806,
+    7798,
+    7794,
+    7801,
+    7808,
+    7823,
+    7817,
+    7830,
+    7841,
+    7847,
+    7840,
+    7843,
+    7854,
+    7861,
+    7858,
+    7848,
+    7841,
+    7833,
+    7838,
+    7820,
+    7810,
+    7800,
+    7788,
+    7782,
+    7774,
+    7779,
+    7769,
+    7784,
+    7789,
+    7796,
+    7804,
+    7814,
+    7806,
 )
 BIDS = (20, 34, 27, 39, 31, 16, 13, 8)
 ASKS = (13, 21, 32, 25, 37, 22, 16, 10)
@@ -27,14 +63,21 @@ DITHER = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
 def book_levels(frame):
     phase = math.tau * (frame // 3 * 3) / FRAMES
     return tuple(
-        (bid + round(5 * math.sin(phase * 5 + i)), ask + round(6 * math.cos(phase * 4 - i)))
+        (
+            bid + round(5 * math.sin(phase * 5 + i)),
+            ask + round(6 * math.cos(phase * 4 - i)),
+        )
         for i, (bid, ask) in enumerate(zip(BIDS, ASKS))
     )
 
 
 def bid_share():
-    levels = [level for frame in range(FLOW_START, FLOW_END) for level in book_levels(frame)]
-    return round(100 * sum(bid for bid, _ in levels) / sum(bid + ask for bid, ask in levels))
+    levels = [
+        level for frame in range(FLOW_START, FLOW_END) for level in book_levels(frame)
+    ]
+    return round(
+        100 * sum(bid for bid, _ in levels) / sum(bid + ask for bid, ask in levels)
+    )
 
 
 FLOW_RESULT = f"BID MIX {bid_share()}%"
@@ -50,7 +93,9 @@ class MarketFrame:
 
     @property
     def feed_opacity(self):
-        return max(0, min(16, 2 * (self.frame - FEED_START), 2 * (FRAMES - 1 - self.frame)))
+        return max(
+            0, min(16, 2 * (self.frame - FEED_START), 2 * (FRAMES - 1 - self.frame))
+        )
 
     @property
     def candle_index(self):
@@ -73,7 +118,9 @@ class MarketFrame:
 
     @property
     def equity(self):
-        return (572138 + round(190 * math.sin(self.phase) + 32 * math.cos(self.phase * 4))) / 100
+        return (
+            572138 + round(190 * math.sin(self.phase) + 32 * math.cos(self.phase * 4))
+        ) / 100
 
     @property
     def yield_rate(self):
@@ -92,32 +139,76 @@ class MarketFrame:
 FONT = {
     key: bytes.fromhex(rows)
     for key, rows in (
-        ("A", "0e11111f111111"), ("B", "1e11111e11111e"), ("C", "0f10101010100f"),
-        ("D", "1e11111111111e"), ("E", "1f10101e10101f"), ("F", "1f10101e101010"),
-        ("G", "0f10101711110f"), ("H", "1111111f111111"), ("I", "0e04040404040e"),
-        ("J", "0702020212120c"), ("K", "11121418141211"), ("L", "1010101010101f"),
-        ("M", "111b1515111111"), ("N", "11191915131311"), ("O", "0e11111111110e"),
-        ("P", "1e11111e101010"), ("Q", "0e11111115120d"), ("R", "1e11111e141211"),
-        ("S", "0f10100e01011e"), ("T", "1f040404040404"), ("U", "1111111111110e"),
-        ("V", "11111111110a04"), ("W", "11111115151b11"), ("X", "11110a040a1111"),
-        ("Y", "11110a04040404"), ("Z", "1f01020408101f"),
-        ("0", "0e11131519110e"), ("1", "040c040404040e"), ("2", "0e11010204081f"),
-        ("3", "1e01010601111e"), ("4", "02060a121f0202"), ("5", "1f10101e01011e"),
-        ("6", "0608101e11110e"), ("7", "1f010204080808"), ("8", "0e11110e11110e"),
+        ("A", "0e11111f111111"),
+        ("B", "1e11111e11111e"),
+        ("C", "0f10101010100f"),
+        ("D", "1e11111111111e"),
+        ("E", "1f10101e10101f"),
+        ("F", "1f10101e101010"),
+        ("G", "0f10101711110f"),
+        ("H", "1111111f111111"),
+        ("I", "0e04040404040e"),
+        ("J", "0702020212120c"),
+        ("K", "11121418141211"),
+        ("L", "1010101010101f"),
+        ("M", "111b1515111111"),
+        ("N", "11191915131311"),
+        ("O", "0e11111111110e"),
+        ("P", "1e11111e101010"),
+        ("Q", "0e11111115120d"),
+        ("R", "1e11111e141211"),
+        ("S", "0f10100e01011e"),
+        ("T", "1f040404040404"),
+        ("U", "1111111111110e"),
+        ("V", "11111111110a04"),
+        ("W", "11111115151b11"),
+        ("X", "11110a040a1111"),
+        ("Y", "11110a04040404"),
+        ("Z", "1f01020408101f"),
+        ("0", "0e11131519110e"),
+        ("1", "040c040404040e"),
+        ("2", "0e11010204081f"),
+        ("3", "1e01010601111e"),
+        ("4", "02060a121f0202"),
+        ("5", "1f10101e01011e"),
+        ("6", "0608101e11110e"),
+        ("7", "1f010204080808"),
+        ("8", "0e11110e11110e"),
         ("9", "0e11110f01020c"),
-        (" ", "00000000000000"), (".", "00000000000606"), (":", "00060600060600"),
-        ("-", "0000001f000000"), ("+", "0004041f040400"), (">", "10080402040810"),
-        ("/", "01010204081010"), ("%", "191a0204080b13"), ("|", "04040404040404"),
-        ("=", "00001f001f0000"), ("[", "0e08080808080e"), ("]", "0e02020202020e"),
+        (" ", "00000000000000"),
+        (".", "00000000000606"),
+        (":", "00060600060600"),
+        ("-", "0000001f000000"),
+        ("+", "0004041f040400"),
+        (">", "10080402040810"),
+        ("/", "01010204081010"),
+        ("%", "191a0204080b13"),
+        ("|", "04040404040404"),
+        ("=", "00001f001f0000"),
+        ("[", "0e08080808080e"),
+        ("]", "0e02020202020e"),
     )
 }
 
 # Background, panel, phosphor shadow, frame, text, highlight, rise, fall,
 # secondary data, deep raster, mid raster, bright raster, and dark fall.
 PALETTE = (
-    "080911", "11121e", "272539", "625672", "e5b55d", "ffe59a", "a6dc83",
-    "f08677", "7cc8ca", "1a2038", "2b3552", "514168", "623b46",
-    "0c0e18", "181b2b", "fff2c2",
+    "080911",
+    "11121e",
+    "272539",
+    "625672",
+    "e5b55d",
+    "ffe59a",
+    "a6dc83",
+    "f08677",
+    "7cc8ca",
+    "1a2038",
+    "2b3552",
+    "514168",
+    "623b46",
+    "0c0e18",
+    "181b2b",
+    "fff2c2",
 )
 
 
@@ -137,7 +228,7 @@ class Screen:
         stripe = bytes([ink]) * (right - left)
         for row in range(max(0, y), min(HEIGHT, y + h)):
             start = row * WIDTH + left
-            self.pixels[start:start + len(stripe)] = stripe
+            self.pixels[start : start + len(stripe)] = stripe
 
     def line(self, x0, y0, x1, y1, ink, every=1):
         dx, dy = abs(x1 - x0), -abs(y1 - y0)
@@ -183,11 +274,11 @@ class Screen:
         pixels = bytearray(stride * HEIGHT * SCALE)
         row = bytearray(stride)
         for y in range(HEIGHT):
-            source = self.pixels[y * WIDTH:(y + 1) * WIDTH]
+            source = self.pixels[y * WIDTH : (y + 1) * WIDTH]
             row[::2] = source
             row[1::2] = source
             start = y * stride * SCALE
-            pixels[start:start + stride * SCALE] = row * SCALE
+            pixels[start : start + stride * SCALE] = row * SCALE
         # The unused palette entries are transparent for GIF delta encoding.
         colors = [0xFF000000 | int.from_bytes(color, "big") for color in self.palette]
         return pixels + struct.pack("=256I", *colors, *([0] * (256 - len(colors))))
@@ -217,8 +308,10 @@ def ticker(screen, y, market):
     screen.fill(8, y + 1, 13, 11, 5)
     screen.text(12, y + 3, ">", 1)
     entries = (
-        (f"SPX {int(market.equity)}", 6), (f"CL {market.wti}", 7),
-        (f"10Y {market.yield_rate}", 8), (f"ETH {market.eth}", 6),
+        (f"SPX {int(market.equity)}", 6),
+        (f"CL {market.wti}", 7),
+        (f"10Y {market.yield_rate}", 8),
+        (f"ETH {market.eth}", 6),
         (f"OI {market.open_interest}", 4),
     )
     pitch = sum((len(label) + 2) * 6 for label, _ in entries)
@@ -276,15 +369,16 @@ def globe(screen, cx, cy, rx, ry, spin, front=4):
         y = math.sin(lat)
         z = math.cos(lat) * math.cos(lon)
         tilt = 0.30
-        return (round(cx + rx * x), round(cy - ry * (y * math.cos(tilt) + z * math.sin(tilt))),
-                z * math.cos(tilt) - y * math.sin(tilt))
+        return (
+            round(cx + rx * x),
+            round(cy - ry * (y * math.cos(tilt) + z * math.sin(tilt))),
+            z * math.cos(tilt) - y * math.sin(tilt),
+        )
 
     arcs = [
-        [projected(lat, lon) for lon in range(0, 361, 6)]
-        for lat in range(-60, 61, 20)
+        [projected(lat, lon) for lon in range(0, 361, 6)] for lat in range(-60, 61, 20)
     ] + [
-        [projected(lat, lon) for lat in range(-90, 91, 6)]
-        for lon in range(0, 360, 30)
+        [projected(lat, lon) for lat in range(-90, 91, 6)] for lon in range(0, 360, 30)
     ]
     marker = [projected(lat, 60) for lat in range(-90, 91, 6)]
     for near in (False, True):
@@ -292,29 +386,45 @@ def globe(screen, cx, cy, rx, ry, spin, front=4):
             ink = 15 if arc is marker else front
             for (x0, y0, z0), (x1, y1, z1) in zip(arc, arc[1:]):
                 if ((z0 + z1) >= 0) == near:
-                    screen.line(x0, y0, x1, y1, ink if near else 3, every=1 if near else 2)
+                    screen.line(
+                        x0, y0, x1, y1, ink if near else 3, every=1 if near else 2
+                    )
 
 
 def progress(screen, x, y, length, active):
     for i in range(length):
-        screen.fill(x + i * 4, y, 3, 5, (5 if i == active - 1 else 4) if i < active else 2)
+        screen.fill(
+            x + i * 4, y, 3, 5, (5 if i == active - 1 else 4) if i < active else 2
+        )
 
 
 def status(screen, y, market):
     frame = market.frame
     if frame < FEED_START:
         message, marker, active = "INIT LOCAL TERMINAL", "BOOT", frame // 4
-        message = message[:frame * 2]
+        message = message[: frame * 2]
     elif frame < FLOW_START:
-        message, marker, active = "PROCESSING MARKET DATA", "COVERAGE OK", (frame - FEED_START) * 11 // (FLOW_START - FEED_START)
+        message, marker, active = (
+            "PROCESSING MARKET DATA",
+            "COVERAGE OK",
+            (frame - FEED_START) * 11 // (FLOW_START - FEED_START),
+        )
     elif frame < FLOW_END:
-        message, marker, active = "ANALYZING ORDER FLOW", "DEPTH REPLAY", 10 + (frame - FLOW_START) * 6 // (FLOW_END - FLOW_START)
+        message, marker, active = (
+            "ANALYZING ORDER FLOW",
+            "DEPTH REPLAY",
+            10 + (frame - FLOW_START) * 6 // (FLOW_END - FLOW_START),
+        )
     elif frame < 164:
         message, marker, active = "RESEARCH COMPLETE", FLOW_RESULT, 16
     elif frame < REWIND:
         message, marker, active = "MONITORING FEEDS", "BUFFER READY", 16
     else:
-        message, marker, active = "REPLAY BUFFER", "REWIND", (FRAMES - frame) * 16 // (FRAMES - REWIND)
+        message, marker, active = (
+            "REPLAY BUFFER",
+            "REWIND",
+            (FRAMES - frame) * 16 // (FRAMES - REWIND),
+        )
 
     screen.fill(7, y, 306, 15, 14)
     screen.fill(7, y, 306, 1, 3)
@@ -407,10 +517,26 @@ def render(frame):
 
 def export_gif(ffmpeg, path):
     command = [
-        ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
-        "-f", "rawvideo", "-pixel_format", "pal8",
-        "-video_size", f"{WIDTH * SCALE}x{HEIGHT * SCALE}", "-framerate", str(FPS),
-        "-i", "pipe:0", "-loop", "0", "-gifflags", "+offsetting+transdiff", str(path),
+        ffmpeg,
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-y",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "pal8",
+        "-video_size",
+        f"{WIDTH * SCALE}x{HEIGHT * SCALE}",
+        "-framerate",
+        str(FPS),
+        "-i",
+        "pipe:0",
+        "-loop",
+        "0",
+        "-gifflags",
+        "+offsetting+transdiff",
+        str(path),
     ]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
         assert encoder.stdin is not None
